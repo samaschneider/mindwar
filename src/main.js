@@ -1750,7 +1750,7 @@ function openBattleConfirm(index, { replay = false } = {}) {
     if (replay) {
       copy.textContent = "Replay this secured checkpoint?";
     } else {
-      const brief = briefingFor(zoneState.zone);
+      const brief = briefingFor(zoneState.zone, enemies.totalFor(zoneState));
       copy.textContent = brief || "Deploy into this stronghold now?";
     }
   }

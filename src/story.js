@@ -7,21 +7,21 @@
 const REGION_BRIEFS = {
   beginning: [
     "Let's test you against these people first.",
-    "Second drill. Grenades, the knife and cover. Six hostiles."
+    "Good. now let's give you a bigger test."
   ],
   farm: [
-    "The Protocol does not need a tower, Captain. It lives in their skulls. Clear the garrison.",
-    "Every one of them went through a clinic. They cannot stop. We still have to put them down.",
-    "Farm country, one gun at a time. Every one of them between us and Vex."
+    "These people are controlled by chips planted in their brains.",
+    "Ready? we are about to fight some mindless drones",
+    "Let's take them on one at a time until we clear these farms."
   ],
   suburb: [
-    "Cedar's Vill. Every basement clinic is one of his conversion houses.",
-    "These people were neighbours before Vex made them his. They will not thank us for this.",
-    "Clear the street. They do not surrender."
+    "Let's get started.",
+    "Battle time!",
+    "How many are left now? oh right. {count}"
   ],
   front: [
-    "The warfront. Open ground, artillery and armour. Use the wrecks for cover.",
-    "This is where the Chorus keeps its heavy metal. Clear the guns and we advance.",
+    "Finally, open battlefields.",
+    "Get ready! We're going in!",
     "Meridian is beyond this line. Everything here is meant to stop us."
   ],
   city: [
@@ -41,11 +41,15 @@ const ZONE_BRIEFS = {
   34: "The Director's tower. Vex is waiting at the top."
 };
 
-export function briefingFor(zone) {
+export function briefingFor(zone, count = null) {
   if (!zone) return "";
-  if (ZONE_BRIEFS[zone.index]) return ZONE_BRIEFS[zone.index];
-  const pool = REGION_BRIEFS[zone.region] || REGION_BRIEFS.farm;
-  return pool[zone.index % pool.length];
+  let line = ZONE_BRIEFS[zone.index];
+  if (!line) {
+    const pool = REGION_BRIEFS[zone.region] || REGION_BRIEFS.farm;
+    line = pool[zone.index % pool.length];
+  }
+  if (count != null) line = line.replaceAll("{count}", String(count));
+  return line;
 }
 
 const BEATS = {
