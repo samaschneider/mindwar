@@ -194,9 +194,11 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
 - **The Warfront**: three large battlefields — **Railyard**, **New Haven** and **Ashmarket** —
   between Cedar's Vill and Meridian. Scorched open ground, dirt tracks, bunkers, sandbag lines,
   **six drivable armoured vehicles** (Warden APCs and Breaker tanks) and **six artillery pieces**.
-  Press **E** near a vehicle to drive, **E** again to exit; health and ammunition are preserved
-  while mounted. Vehicles are locked to a **120 m battlefield boundary** and cannot be driven into
-  the city. Artillery fires over the field while a battle is active.
+  Press **E** near a vehicle to drive, **WASD** to move, the mouse to look, **LMB** to fire the
+  mounted cannon, and **E** again to exit; health and ammunition are preserved while mounted and
+  hand-held weapons are stowed. The Warden APC fires faster with a smaller blast; the Breaker tank
+  hits harder with a wider blast. Vehicles are locked to a **120 m battlefield boundary** and
+  cannot be driven into the city. Artillery fires over the field while a battle is active.
 - **The Beginning + 33 strongholds**: a new world deploys in the training yard. Two tutorial
   stages run before Harrow Fields. Stage 1 fields
   four conscripts and teaches movement, aiming, firing and reloading; stage 2 fields six
@@ -462,6 +464,9 @@ The game was driven in Chromium at 1600 x 900 during development:
   vehicles and 6 artillery pieces; pressing E entered a Warden APC, driving moved it 11.2 m in
   0.7 s, E exited cleanly, and the hull stopped at 119.9 m from its checkpoint with the
   `BATTLEFIELD BOUNDARY` warning instead of crossing into the city;
+- vehicle weapons verified: LMB fired the APC cannon with a 0.8 s cooldown and damaged a target
+  inside the blast for 68.6; middle-mouse knife input while mounted left both the punch timer and
+  camera shake at zero;
 - five-world archive verified: starting WORLD 02 made it the active world and saved there, loading
   it restored that world, and clearing it left WORLD 01 untouched;
 - all 34 future checkpoints are marked LOCKED on the map at the start of a new operation;

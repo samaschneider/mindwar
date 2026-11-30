@@ -28,11 +28,13 @@ const MAT = {
 const VEHICLE_TYPES = [
   {
     id: "apc", name: "WARDEN APC", speed: 16, sprint: 23,
-    body: MAT.apcBody, armor: MAT.apcArmor
+    body: MAT.apcBody, armor: MAT.apcArmor,
+    fireDelay: 0.8, damage: 90, blast: 4.5, recoil: 0.018
   },
   {
     id: "tank", name: "BREAKER TANK", speed: 12, sprint: 18,
-    body: MAT.tankBody, armor: MAT.tankArmor
+    body: MAT.tankBody, armor: MAT.tankArmor,
+    fireDelay: 1.6, damage: 240, blast: 7, recoil: 0.04
   }
 ];
 
@@ -92,7 +94,10 @@ function createVehicleModel(type) {
     antenna.position.set(-1.0, 2.15, 1.25);
     group.add(antenna);
   }
-  return group;
+  const muzzle = new THREE.Object3D();
+  muzzle.position.set(0, type.id === "apc" ? 1.9 : 1.62, type.id === "apc" ? -2.1 : -4.05);
+  group.add(muzzle);
+  return { group, muzzle };
 }
 
 function createArtilleryModel() {
@@ -126,6 +131,8 @@ export class VehicleManager {
     this.artillery = [];
     this.driving = null;
     this.cooldown = 0;
+    this.fireCooldown = 0;
+    this.prevFire = false;
     this.lastBoundaryWarning = 0;
     this.time = 0;
     this.spawn();
@@ -158,12 +165,12 @@ export class VehicleManager {
   spawnVehicle(zone, index, angle, offset) {
     const type = VEHICLE_TYPES[index % VEHICLE_TYPES.length];
     const pos = this.findSpot(zone, angle, offset, 4.5);
-    const group = createVehicleModel(type);
+    const { group, muzzle } = createVehicleModel(type);
     group.position.copy(pos);
     group.rotation.y = Math.atan2(-(zone.x - pos.x), -(zone.z - pos.z));
     this.scene.add(group);
     const vehicle = {
-      type, zone, pos: pos.clone(), group,
+      type, zone, pos: pos.clone(), group, muzzle,
       yaw: group.rotation.y, occupied: false
     };
     this.vehicles.push(vehicle);
@@ -194,7 +201,7 @@ export class VehicleManager {
   }
 
   getPrompt() {
-    if (this.driving) return "E EXIT VEHICLE";
+    if (this.driving) return "LMB FIRE // E EXIT VEHICLE";
     const vehicle = this.nearestVehicle();
     return vehicle ? `E DRIVE ${vehicle.type.name}` : null;
   }
@@ -223,7 +230,9 @@ export class VehicleManager {
     this.player.weapons.root.visible = false;
     this.player.updateCamera(0);
     this.cooldown = 0.55;
-    this.hud.toast("VEHICLE ACQUIRED", `${vehicle.type.name} // WASD DRIVE // E EXIT // BATTLEFIELD LOCK`, "green");
+    this.fireCooldown = 0;
+    this.prevFire = true;
+    this.hud.toast("VEHICLE ACQUIRED", `${vehicle.type.name} // WASD DRIVE // LMB FIRE // E EXIT`, "green");
     this.audio.ui();
   }
 
@@ -245,6 +254,7 @@ export class VehicleManager {
     this.player.updateCamera(0);
     this.driving = null;
     this.cooldown = 0.5;
+    this.prevFire = false;
     if (!forced) {
       this.hud.toast("VEHICLE SECURED", "BATTLEFIELD LOCK RELEASED", "amber");
       this.audio.ui();
@@ -265,6 +275,7 @@ export class VehicleManager {
   update(dt, input) {
     this.time += dt;
     this.cooldown = Math.max(0, this.cooldown - dt);
+    this.fireCooldown = Math.max(0, this.fireCooldown - dt);
     if (this.driving) {
       const v = this.driving;
       v.yaw = this.player.yaw;
@@ -295,6 +306,9 @@ export class VehicleManager {
       this.player.pos.set(v.pos.x, v.pos.y + 1.0, v.pos.z);
       this.player.vel.set(0, 0, 0);
       this.player.grounded = true;
+      const trigger = !!input.fire;
+      if (trigger && !this.prevFire && this.fireCooldown <= 0) this.fireCannon();
+      this.prevFire = trigger;
       return;
     }
 
@@ -322,6 +336,42 @@ export class VehicleManager {
     }
 
     this.updateArtillery(dt);
+  }
+
+  fireCannon() {
+    const v = this.driving;
+    if (!v) return;
+    this.fireCooldown = v.type.fireDelay;
+    const camera = this.player.camera;
+    const origin = new THREE.Vector3();
+    camera.getWorldPosition(origin);
+    const dir = new THREE.Vector3();
+    camera.getWorldDirection(dir);
+    const wall = this.world.raycast(origin, dir, 220);
+    const maxDist = wall ? wall.dist : 220;
+    const hits = this.enemies.raycast(origin, dir, maxDist);
+    const impact = hits.length
+      ? hits[0].point
+      : wall
+        ? wall.point
+        : origin.clone().addScaledVector(dir, 220);
+    const muzzle = new THREE.Vector3();
+    v.muzzle.getWorldPosition(muzzle);
+    this.effects.tracer(muzzle, impact, 0xffd27a, 0.16, 2);
+    this.effects.muzzle(muzzle, 0xffd27a, 1.8);
+    this.effects.explosion(impact, v.type.blast > 5 ? 1.7 : 1.2);
+    this.audio.explosion();
+    let kills = 0;
+    for (const e of this.enemies.enemies) {
+      if (e.dead || e.removed) continue;
+      const d = e.pos.distanceTo(impact);
+      if (d > v.type.blast + 1) continue;
+      const falloff = Math.max(0.35, 1 - d / (v.type.blast * 1.6));
+      if (this.enemies.damage(e, v.type.damage * falloff, { explosion: true, source: "vehicle" })) kills++;
+    }
+    this.hud.hitmarker(kills > 0, false);
+    this.player.addRecoil(v.type.recoil);
+    this.player.shake = Math.max(this.player.shake, 0.04);
   }
 
   updateArtillery(dt) {

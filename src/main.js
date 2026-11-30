@@ -2318,7 +2318,7 @@ window.addEventListener("mousedown", (e) => {
     input.fire = true;
   } else if (e.button === 1) {
     e.preventDefault();
-    player.weapons.punch();
+    if (!vehicles.driving) player.weapons.punch();
   } else if (e.button === 2) {
     mouseAds = true;
     input.ads = true;
