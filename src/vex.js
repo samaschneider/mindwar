@@ -20,8 +20,8 @@ const LINES = {
     "You pulled them back. How stubborn. How temporary.",
     "The Chorus does not forget a mind. Neither do I.",
     "Another breath for {name}. Spend it wisely.",
-    "You cannot keep them. You will never succeed.",
-    "A rescue. How sentimental. I will simply take them again."
+    "You can't keep them, I will actually remove them later.",
+    "A rescue. How sentimental. They are doomed."
   ]
 };
 

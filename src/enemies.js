@@ -1442,10 +1442,6 @@ const SQUAD_NAMES = [
 // The Captain plus David; no other AI squadmates.
 const SQUAD_LIMIT = 1;
 const VILLAIN_LINES = [
-  "Every soldier you kill is a neighbour you failed to save.",
-  "There is no cure, Captain. The Chorus does not let go.",
-  "My army does not fear death. I removed that feature.",
-  "Thirty-three gates. Thirty-three chances to kneel.",
   "Your little squad are cattle with rifles. They will die like the rest.",
   "The sprawl is a nervous system. I am its mind.",
   "You are like a loose thread in a tapestry.",
