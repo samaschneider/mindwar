@@ -1031,7 +1031,8 @@ class CoopClient {
       `${String(name).toUpperCase()} // +${Math.round(this.dealBonus * 100)}% DAMAGE · -${Math.round(this.takeBonus * 100)}% TAKEN${zone ? ` // ${zone.name.toUpperCase()} SECURED` : ""}`,
       "green"
     );
-    this.deps.hud.comms("DAVID", davidLine("upgrade"), 5200);
+    const line = davidLine("upgrade");
+    if (line) this.deps.hud.comms("DAVID", line, 5200);
   }
 
   /* -------------------------------- sharing ------------------------------- */

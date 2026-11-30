@@ -100,21 +100,9 @@ const LINES = {
     "Health and ammo. The two things nobody has enough of.",
     "Nice. Now keep moving before Vex notices the generosity."
   ],
-  upgrade: [
-    "Battle's over. Field refit's in - more damage out, less coming back.",
-    "Checkpoint secured. I've tuned the next load. You hit harder and bleed less.",
-    "Requisition's in. Better rounds, better plates. Same war.",
-    "The Chorus is learning. So are we. Damage up, incoming down.",
-    "Every battle leaves something behind. I'm spending it on you.",
-    "I've pushed the next load through. More punch, more protection, no tradeoff.",
-    "Another garrison down. Another edge for us.",
-    "Field refit installed. Everyone gets it. No exceptions."
-  ],
   boss: [
-    "That's a command signature. Big, loud and surrounded. Clear the escort before you commit.",
     "Boss on the field. I'm marking the guards too. Do not let them flank you.",
     "Command unit confirmed. Take the head and the rest of the Chorus will stumble.",
-    "I've never seen command like that. Cut the head off.",
     "He's not hiding anymore. Good. Make him regret it.",
     "That's Voss, Vex's captain. He holds the inner gate. Put him down and the tower opens.",
     "That's him. Vex is on the field. Cut the head off and the Chorus loses its architect."
