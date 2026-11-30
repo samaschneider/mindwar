@@ -203,10 +203,12 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   you and fires its mounted cannon, and the artillery shells the field. Shoot the driver to
   **decommission** the vehicle, then press **E** to capture and drive it yourself; captured
   vehicles keep firing on the enemy. Driver kills count toward the checkpoint's hostile total.
-  While mounted the hull **absorbs 80% of incoming damage** (750 points on the Warden APC, 1,400
+  While mounted the hull **absorbs 80% of incoming damage** (base 750 points on the Warden APC, 1,400
   on the Breaker tank); only shots through the open hatch reach you, and the driving prompt shows
-  **HULL %**. A depleted hull no longer protects until it self-repairs after 7 seconds out of
-  combat, and hulls are restored at the start of each battle.
+  **HULL %**. Hull strength scales with the threat level: **Recruit 1.25x** (APC 938 / tank 1,750),
+  **Soldier 1x** (750 / 1,400), **Veteran 0.75x** (563 / 1,050) and **Nightmare 0.5x** (375 / 700).
+  A depleted hull no longer protects until it self-repairs after 7 seconds out of combat, at 55
+  hull/s scaled by the same multiplier, and hulls are restored at the start of each battle.
 - **The Beginning + 33 strongholds**: a new world deploys in the training yard. Two tutorial
   stages run before Harrow Fields. Stage 1 fields
   four conscripts and teaches movement, aiming, firing and reloading; stage 2 fields six
@@ -234,8 +236,9 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   enemy damage, enemy health, enemy drop rate and field regeneration; harder levels give hostiles
   more health so they take less damage, drop less health and ammo, and Nightmare removes soldier
   health drops entirely. Recruit runs 25% gentler, and Veteran and Nightmare run 25% harsher,
-  across enemy count, damage, health and the simultaneous cap. The choice is saved with that
-  world. Co-op difficulty remains host-controlled.
+  across enemy count, damage, health and the simultaneous cap. Warfront vehicle hulls scale too:
+  1.25x on Recruit, 1x on Soldier, 0.75x on Veteran and 0.5x on Nightmare. The choice is saved with
+  that world. Co-op difficulty remains host-controlled.
 - **Field regeneration**: avoiding damage for a few seconds restores health at a
   difficulty-specific rate and ceiling: **Recruit** 60 HP/s up to 1,200 after 3.5 s (carrying
   past 1,000 into overcharge), **Soldier** 40 HP/s up to 1,000 after 5 s, **Veteran** 28 HP/s up
@@ -487,6 +490,11 @@ The game was driven in Chromium at 1600 x 900 during development:
   next hit dealt the full 100; the hull repaired 550 points in 10 seconds out of combat, held at
   300 inside the 7-second delay, and returned to 750 at battle start; on foot the same 100 damage
   dealt the full 100;
+- vehicle armour scaling verified: switching threat level set the APC/tank hull maximums to
+  938/1,750 on Recruit, 750/1,400 on Soldier, 563/1,050 on Veteran and 375/700 on Nightmare, with
+  repair rates 68.75/55/41.25/27.5 hull per second; a damaged hull kept its 50% fraction across a
+  difficulty switch, and a 100-damage hit on Recruit cost 20 health and 80 of 938 hull with the
+  prompt reading `HULL 91%`; the threat panel shows `vehicle armour 1.25x`;
 - five-world archive verified: starting WORLD 02 made it the active world and saved there, loading
   it restored that world, and clearing it left WORLD 01 untouched;
 - all 34 future checkpoints are marked LOCKED on the map at the start of a new operation;

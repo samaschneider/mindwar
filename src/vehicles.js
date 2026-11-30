@@ -139,6 +139,8 @@ export class VehicleManager {
     this.prevFire = false;
     this.lastBoundaryWarning = 0;
     this.time = 0;
+    this.protection = 1;
+    this.repairRate = 55;
     this.player.damageFilter = (amount, source) => this.filterDamage(amount, source);
     this.spawn();
   }
@@ -240,6 +242,17 @@ export class VehicleManager {
       obj.enemyDriver = null;
       obj.crewDead = false;
       obj.fireTimer = 0;
+    }
+  }
+
+  setProtection(mult = 1) {
+    const next = Math.max(0.1, Number(mult) || 1);
+    this.protection = next;
+    this.repairRate = 55 * next;
+    for (const v of this.vehicles) {
+      const ratio = v.maxHull > 0 ? v.hull / v.maxHull : 0;
+      v.maxHull = Math.max(1, Math.round(v.type.hull * next));
+      v.hull = Math.max(0, Math.min(v.maxHull, Math.round(v.maxHull * ratio)));
     }
   }
 
@@ -434,7 +447,7 @@ export class VehicleManager {
     this.fireCooldown = Math.max(0, this.fireCooldown - dt);
     for (const v of this.vehicles) {
       if (v.hull < v.maxHull && this.time - v.hullHitAt > 7) {
-        v.hull = Math.min(v.maxHull, v.hull + 55 * dt);
+        v.hull = Math.min(v.maxHull, v.hull + this.repairRate * dt);
         if (v.hull >= v.maxHull) v.breached = false;
       }
     }

@@ -23,22 +23,26 @@ const THREAT_ORDER = ["recruit", "soldier", "veteran", "nightmare"];
 const GAME_MODES = {
   recruit: {
     name: "RECRUIT", count: 0.65, damage: 0.65, alive: 0.7, drops: 1.25, toughness: 0.85,
+    armor: 1.25,
     regen: { delay: 3.5, rate: 60, cap: 1200 },
     desc: "Fewer hostiles. Their fire is forgiving and their armour is thin."
   },
   soldier: {
     name: "SOLDIER", count: 1, damage: 1, alive: 1, drops: 1, toughness: 1,
+    armor: 1,
     regen: { delay: 5, rate: 40, cap: 1000 },
     desc: "The intended operation. Standard enemy count and damage."
   },
   veteran: {
     name: "VETERAN", count: 1.45, damage: 1.3, alive: 1.35, drops: 0.45, toughness: 1.25,
+    armor: 0.75,
     healthChance: 0.005, ammoChance: 0.0405,
     regen: { delay: 6.5, rate: 28, cap: 650 },
     desc: "More hostiles. Every burst hits harder and their armour holds."
   },
   nightmare: {
     name: "NIGHTMARE", count: 2.0, damage: 1.7, alive: 1.7, drops: 0.4, healthDrops: 0, toughness: 1.5,
+    armor: 0.5,
     regen: { delay: 8, rate: 18, cap: 300 },
     desc: "Maximum waves. Every shot is meant to kill. One wrong step, and you're pumped full of lead. Tough armour, scarce supplies, no health drops."
   }
@@ -1137,6 +1141,7 @@ function modeMultipliers(cfg = modeConfig()) {
     return {
       count: cfg.count, damage: cfg.damage, alive: cfg.alive,
       drops: cfg.drops, healthDrops, toughness: cfg.toughness,
+      armor: cfg.armor ?? 1,
       healthChance: cfg.healthChance, ammoChance: cfg.ammoChance
     };
   }
@@ -1149,6 +1154,7 @@ function modeMultipliers(cfg = modeConfig()) {
     drops: cfg.drops,
     healthDrops,
     toughness: COOP_BASE_HEALTH * cfg.toughness,
+    armor: cfg.armor ?? 1,
     healthChance: cfg.healthChance,
     ammoChance: cfg.ammoChance
   };
@@ -1202,7 +1208,7 @@ function updateThreatUI() {
       ? `${(drop.health * 100).toFixed(2)}% health`
       : "no health";
     info.textContent =
-      `${cfg.desc} // ${cfg.count.toFixed(2)}x hostiles // ${cfg.damage.toFixed(2)}x damage // ${cfg.toughness.toFixed(2)}x AI health // drops ${healthText} / ${(drop.ammo * 100).toFixed(2)}% ammo // regen ${cfg.regen.rate}/s to ${cfg.regen.cap}`;
+      `${cfg.desc} // ${cfg.count.toFixed(2)}x hostiles // ${cfg.damage.toFixed(2)}x damage // ${cfg.toughness.toFixed(2)}x AI health // vehicle armour ${(cfg.armor ?? 1).toFixed(2)}x // drops ${healthText} / ${(drop.ammo * 100).toFixed(2)}% ammo // regen ${cfg.regen.rate}/s to ${cfg.regen.cap}`;
   }
   const note = $("pause-threat-note");
   if (note) {
@@ -1220,6 +1226,7 @@ function applyGameMode(mode, { save = true, announce = false } = {}) {
   localStorage.setItem(THREAT_KEY, gameMode);
   player.setRegenConfig(cfg.regen);
   const mults = modeMultipliers(cfg);
+  vehicles.setProtection(mults.armor);
   const oldDamage = enemies.enemyDamageMultiplier || 1;
   const ratio = mults.damage / oldDamage;
   for (const e of enemies.enemies) {
@@ -1282,8 +1289,10 @@ function applyHostGameMode(mode, mult) {
   const drops = pick("drops", fallback.drops);
   const healthDrops = pick("healthDrops", fallback.healthDrops);
   const toughness = pick("toughness", fallback.toughness);
+  const armor = pick("armor", fallback.armor);
   const healthChance = pick("healthChance", fallback.healthChance);
   const ammoChance = pick("ammoChance", fallback.ammoChance);
+  vehicles.setProtection(armor);
   enemies.enemyCountMultiplier = count;
   enemies.enemyDamageMultiplier = damage;
   enemies.enemyHealthMultiplier = toughness;
