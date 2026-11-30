@@ -82,30 +82,20 @@ const BEATS = {
     chapter: "ACT II",
     title: "CEDAR'S VILL",
     lines: [
-      { speaker: "DAVID", text: "The farms are behind us. Cedar's Vill has a clinic in every basement, and every one of them is his. What he does there does not come out." },
-      { speaker: "DIRECTOR VEX", text: "You cannot undo them. You can only bury them. That is what you are doing, isn't it?" }
-    ]
-  },
-  12: {
-    lines: [
-      { speaker: "DAVID", text: "The Chorus does not kill people. It keeps them. They do not switch off, and neither do the orders." }
+      { speaker: "DAVID", text: "The clinics used to be at pharmacies and malls, with long lines stretching into the parking lots." },
+      { speaker: "DIRECTOR VEX", text: "Ha! There is no coming back from them! Now I will make you regret trying to stop me." }
     ]
   },
   15: {
     lines: [
       { speaker: "CAPTAIN VOSS", text: "Captain Voss. You are approaching my district. The Protocol makes us certain. Turn back and I will make it quick." },
-      { speaker: "DAVID", text: "Voss. Vex's hand. He is not bluffing, but neither are we." }
-    ]
-  },
-  18: {
-    lines: [
-      { speaker: "DAVID", text: "They poisoned the reservoir. The survivors are still compliant. Vex calls it sanitation." }
+      { speaker: "DAVID", text: "Well, we'll see about that..." }
     ]
   },
   20: {
     lines: [
       { speaker: "CAPTAIN VOSS", text: "You have a good squad, Captain. I had one too. Vex took them." },
-      { speaker: "DAVID", text: "He is trying to make you hesitate. Do not." }
+      { speaker: "DAVID", text: "He is trying to make you hesitate. Don't listen to him." }
     ]
   },
   22: {
@@ -113,29 +103,30 @@ const BEATS = {
     title: "MERIDIAN",
     lines: [
       { speaker: "DAVID", text: "Meridian. Vex's tower is on the horizon. He is the architect; the nation is the machine now. Voss holds the gate." },
-      { speaker: "CAPTAIN VOSS", text: "You are not the first free Echo to come this far. You are just the loudest." }
+      { speaker: "CAPTAIN VOSS", text: "You are not the first free person to come this far. You are just the loudest." }
     ]
   },
   24: {
     lines: [
-      { speaker: "DAVID", text: "They are casting new armour in the foundry. For his soldiers, not for us. Vex is preparing for something." }
+      { speaker: "DAVID", text: "There is a receipt on the floor. It says a very high-tech armour shipment just took place. If we were here sooner, we could have intercepted it." }
     ]
   },
   27: {
     lines: [
-      { speaker: "DIRECTOR VEX", text: "You were the first mind I offered the Protocol, Captain. You refused. That is why you are still loud." },
-      { speaker: "DAVID", text: "Whatever he is selling, do not buy it. He needs you to believe it." }
+      { speaker: "DIRECTOR VEX", text: "You were the first mind I offered the Protocol, Captain. You refused. That is why you are still loud." }
     ]
   },
   29: {
     lines: [
-      { speaker: "DAVID", text: "Null Sector. No signal, no rescue. Just his orders and the people still following them. Whatever Vex says in the tower, it is a weapon." }
+      { speaker: "DAVID", text: "Vex was not expecting us to come this far." }
     ]
   },
   31: {
     lines: [
-      { speaker: "DIRECTOR VEX", text: "I gave you a war you could win. Every gate, a breadcrumb. You never asked who set the table." },
-      { speaker: "DAVID", text: "He fears you and the hope you have" }
+      { speaker: "DIRECTOR VEX", text: "I was expecting you." },
+      { speaker: "DAVID", text: "No you weren't. We received a transmission saying that they would never make it past the battlefield." },
+      { speaker: "DIRECTOR VEX", text: ". . ." },
+      { speaker: "DAVID", text: "Attack!" }
     ]
   },
   33: {
@@ -143,7 +134,7 @@ const BEATS = {
     title: "VOSS'S GATE",
     lines: [
       { speaker: "CAPTAIN VOSS", text: "Kill me if you must. His orders will still be in me. Ask Vex what happens when the architect dies." },
-      { speaker: "DAVID", text: "He is stalling. Do not let him inside your head. Vex is next." }
+      { speaker: "DAVID", text: "He's trying to stall, take him out, and grab the keys. Let's go." }
     ]
   }
 };
@@ -155,8 +146,8 @@ export function debriefFor(zone) {
 
 // Post-credits hook: the war ends, but the free camps have found each other.
 export const EPILOGUE_LINES = [
-  { speaker: "DAVID", text: "Captain. New signal. Clean channel. No Chorus handshake." },
-  { speaker: "COLONEL WREN", text: "Echo Company, this is Colonel Wren. The tower is dark. The orders have stopped. If you are still free, answer." },
+  { speaker: "DAVID", text: "We are receiving a transmission, one moment." },
+  { speaker: "COLONEL PHILLIPS", text: "Echo Company, this is Colonel Phillips. The tower is dark. The orders have stopped. If you are still free, answer." },
   { speaker: "DAVID", text: "There are others who refused. Free camps in the hills, the coast, the old mines. More than we thought." },
-  { speaker: "COLONEL WREN", text: "We are gathering at the north relay. Bring everyone you can. We are going to rebuild — and the next war will not find us divided." }
+  { speaker: "COLONEL PHILLIPS", text: "Are you coming? We will need all the help rebuilding that we can get." }
 ];

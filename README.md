@@ -231,8 +231,8 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   short Act banner, without pausing or asking for input; ordinary clears stay in the HUD radio.
   The battle confirmation includes a David briefing, and co-op receives the same beats as radio.
 - **Post-credits signal**: after the mountain settles, choosing **WALK THE PEACE** opens a new
-  unsecured channel. **Colonel Wren** reveals other groups who refused the Protocol and is
-  gathering the free camps at the north relay to rebuild, with a clear sequel hook.
+  unsecured channel. **Colonel Phillips** reveals other groups who refused the Protocol and asks
+  whether Echo Company is coming to help rebuild, with a clear sequel hook.
 - **15 achievements**: a global service record that persists across all five worlds, shown as a
   **3 × 5 grid of medal badges**. Unlocked medals are gold with a star; locked medals are gunmetal.
   First Blood, Headhunter, Close Quarters, Frag Out, Rocket Science, Long Shot, Sniper Hunter,
@@ -595,8 +595,8 @@ The game was driven in Chromium at 1600 x 900 during development:
   and a full milestone run (25 headshots, 10 knife/grenade/sniper kills, 5 bazooka kills, a 150 m
   kill, 11 checkpoints, Vex and a revive) unlocked 15/15, which survived a reload;
 - post-credits signal verified: clicking WALK THE PEACE played the EPILOGUE / THE NEXT SIGNAL
-  banner and the David / Colonel Wren radio sequence, naming the free camps and the north relay
-  rebuild without console errors;
+  banner and the David / Colonel Phillips radio sequence, naming the free camps and the rebuild
+  request without console errors;
 - threat levels verified: Nightmare applied 2.5x enemy count, 2.13x damage, 1.88x AI health and a
   30-alive cap in the tutorial zone; Veteran applied 1.81x count, 1.63x damage, 1.56x AI health
   and a 24-alive cap; switching to Recruit from the pause menu applied 0.49x count/damage, 0.64x
