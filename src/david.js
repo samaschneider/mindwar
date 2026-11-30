@@ -65,32 +65,32 @@ const LINES = {
     "One more name for Vex to answer for. {count} of 35."
   ],
   lowHealth: [
-    "You're bleeding bad, Captain. Find cover and let the squad work.",
-    "Your vitals are in the red. I can hear it in your voice. Get behind something.",
-    "That's too much blood. Fall back and breathe.",
-    "I'm not losing you to a stray round. Pull back.",
-    "You're hit hard. Let someone else take the next doorway.",
-    "Captain, your vitals are spiking. Get to cover before the next burst.",
-    "You're running on fumes. Share a supply or find a cache.",
-    "Stay with me. I've got the channel but I can't stop the bleeding from here."
+    "Captain, you're bleeding bad. Get behind something.",
+    "You're hit. I can hear it. Please get down.",
+    "That's too much blood. Fall back. Now.",
+    "I'm not losing you. Pull back!",
+    "You're hit hard. Let someone else take the next door.",
+    "Captain, stay down! You're not okay.",
+    "You're running on empty. Find a cache. I'll cover you.",
+    "I'm still here. I can't stop the bleeding. Just hold on."
   ],
   downed: [
-    "You're down. Stay with me. A teammate can hold E and pull you back.",
-    "Don't move. I'm marking your position. Someone get to the Captain.",
-    "Vitals are weak but alive. Hold on. Help is close.",
-    "You're on the ground. Breathe. They're coming for you.",
-    "I've still got your vitals. Hold on, Captain.",
-    "Stay awake. I need you to stay awake."
+    "You're down. Stay with me. Someone hold E and get them up!",
+    "Don't move. I'm marking you. Someone get to the Captain!",
+    "You're still alive. I can see it. Hold on.",
+    "Stay on the ground. Breathe. They're coming.",
+    "I've got you on the scope. Hold on, Captain.",
+    "Don't close your eyes. Please. Stay awake."
   ],
   revived: [
-    "There you are. On your feet. We're not done.",
-    "I've got you. Breathe. Then get back in the fight.",
-    "Good. You're back. Try to keep your blood inside next time.",
-    "That was close. Too close. Move.",
-    "You're up. The squad held the line while you were out.",
+    "There you are. Get up. We're not done.",
+    "I've got you. Breathe. Then get back in it.",
+    "You're back. Try to keep your blood inside next time.",
+    "That was too close. Move.",
+    "You're up. I held the line. Mostly.",
     "Back from the edge. Let's finish this.",
     "I thought I lost you. Don't do that again.",
-    "Your vitals are climbing. Take a second, then take the next corner."
+    "You're climbing. Take a second. Then we go."
   ],
   share: [
     "Good. Keep each other supplied.",
