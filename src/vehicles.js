@@ -29,12 +29,12 @@ const VEHICLE_TYPES = [
   {
     id: "apc", name: "WARDEN APC", speed: 16, sprint: 23,
     body: MAT.apcBody, armor: MAT.apcArmor,
-    fireDelay: 0.8, damage: 90, blast: 4.5, recoil: 0.018
+    fireDelay: 0.8, damage: 90, blast: 4.5, recoil: 0.008
   },
   {
     id: "tank", name: "BREAKER TANK", speed: 12, sprint: 18,
     body: MAT.tankBody, armor: MAT.tankArmor,
-    fireDelay: 1.6, damage: 240, blast: 7, recoil: 0.04
+    fireDelay: 1.6, damage: 240, blast: 7, recoil: 0.018
   }
 ];
 
@@ -228,6 +228,8 @@ export class VehicleManager {
     this.player.vel.set(0, 0, 0);
     this.player.grounded = true;
     this.player.weapons.root.visible = false;
+    this.player.shake = 0;
+    this.player.recoil = 0;
     this.player.updateCamera(0);
     this.cooldown = 0.55;
     this.fireCooldown = 0;
@@ -251,6 +253,8 @@ export class VehicleManager {
     this.player.vel.set(0, 0, 0);
     this.player.grounded = this.player.supported();
     this.player.weapons.root.visible = true;
+    this.player.shake = 0;
+    this.player.recoil = 0;
     this.player.updateCamera(0);
     this.driving = null;
     this.cooldown = 0.5;
@@ -371,7 +375,7 @@ export class VehicleManager {
     }
     this.hud.hitmarker(kills > 0, false);
     this.player.addRecoil(v.type.recoil);
-    this.player.shake = Math.max(this.player.shake, 0.04);
+    this.player.shake = Math.min(this.player.shake, 0.06);
   }
 
   updateArtillery(dt) {

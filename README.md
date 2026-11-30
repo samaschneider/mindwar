@@ -465,8 +465,9 @@ The game was driven in Chromium at 1600 x 900 during development:
   0.7 s, E exited cleanly, and the hull stopped at 119.9 m from its checkpoint with the
   `BATTLEFIELD BOUNDARY` warning instead of crossing into the city;
 - vehicle weapons verified: LMB fired the APC cannon with a 0.8 s cooldown and damaged a target
-  inside the blast for 68.6; middle-mouse knife input while mounted left both the punch timer and
-  camera shake at zero;
+  inside the blast for 68.6; its shot produced only 0.02 shake and 0.018 pitch recoil, both of
+  which decayed to zero within 0.9 s; middle-mouse knife input while mounted left the punch timer,
+  recoil and camera shake at zero;
 - five-world archive verified: starting WORLD 02 made it the active world and saved there, loading
   it restored that world, and clearing it left WORLD 01 untouched;
 - all 34 future checkpoints are marked LOCKED on the map at the start of a new operation;

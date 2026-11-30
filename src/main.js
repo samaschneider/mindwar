@@ -2631,6 +2631,10 @@ function animate(now = performance.now()) {
       player.grounded = true;
       player.timeSinceDamage += dt;
       player.applyRegen(dt);
+      player.shake *= Math.exp(-dt * 9);
+      player.recoil *= Math.exp(-dt * 7.5);
+      if (player.shake < 0.0005) player.shake = 0;
+      if (Math.abs(player.recoil) < 0.0005) player.recoil = 0;
       player.updateCamera(dt);
       hud.setPrompt(vehicles.getPrompt());
     } else {
