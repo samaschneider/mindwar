@@ -519,6 +519,10 @@ export class AudioEngine {
   // synthesised piano voice rather than a sustained synth tone.
   pianoNote(freq, t0, dur, vol = 0.1, dest = null, dark = 0) {
     const target = dest || this.musicGain;
+    // Tiny per-note timing and pitch drift keep the loop from sounding
+    // machine-perfect without ever reading as out of tune.
+    const onset = t0 + (Math.random() - 0.5) * 0.012;
+    const drift = (Math.random() - 0.5) * 2.4;
     const partials = [
       [1, 1, 1.0],
       [2.002, 0.4, 0.62],
@@ -532,17 +536,17 @@ export class AudioEngine {
       const filt = this.ctx.createBiquadFilter();
       const g = this.ctx.createGain();
       osc.type = ratio === 1 ? "triangle" : "sine";
-      osc.frequency.setValueAtTime(freq * ratio, t0);
-      osc.detune.setValueAtTime((Math.random() - 0.5) * 3.5, t0);
+      osc.frequency.setValueAtTime(freq * ratio, onset);
+      osc.detune.setValueAtTime(drift + (Math.random() - 0.5) * 2.2, onset);
       filt.type = "lowpass";
-      filt.frequency.setValueAtTime(cutoff, t0);
+      filt.frequency.setValueAtTime(cutoff, onset);
       const peak = Math.max(0.0002, vol * amp);
-      g.gain.setValueAtTime(0.0001, t0);
-      g.gain.exponentialRampToValueAtTime(peak, t0 + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * decay);
+      g.gain.setValueAtTime(0.0001, onset);
+      g.gain.exponentialRampToValueAtTime(peak, onset + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, onset + dur * decay);
       osc.connect(filt).connect(g).connect(target);
-      osc.start(t0);
-      osc.stop(t0 + dur * decay + 0.05);
+      osc.start(onset);
+      osc.stop(onset + dur * decay + 0.05);
     }
   }
 

@@ -382,6 +382,8 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   built from Vex's material. The finale rotates four arrangements every four bars —
   **Last Stand**, **Vex's Choir**, **Breaking Sky** and **The Architect** — changing the lead,
   answer, arpeggio and ostinato while holding the same harmony. No drums or synth pads are used.
+  Every piano note carries a tiny random onset (±6 ms) and detune (about ±2 cents) so repeated
+  passes breathe instead of sounding machine-quantised.
   The title theme starts as soon as the page loads where the browser allows autoplay, and falls
   back to the first click/key press when it does not. It plays on the title and menu screens; the
   regional theme plays while exploring that region and the correct battle or final-battle theme
@@ -550,6 +552,9 @@ The game was driven in Chromium at 1600 x 900 during development:
   title theme when the checkpoint cleared; the game mix was raised from 0.19/0.22 to 1.7/1.5
   (title/battle) and the battle switch was confirmed live at 1.5 gain with the battle sequencer
   stepping while the title sequencer was silent;
+- note humanisation verified: six direct `pianoNote` calls created 30 oscillator detunes spread
+  across ±1.87 cents with 30 unique values, and their start times landed between −5.9 ms and
+  +1.6 ms of the requested beat, while the live score kept playing without console errors;
 - title-theme variation verified: 12 consecutive selections covered all four lead melodies and
   12 distinct melody/arpeggio/bass combinations with no repeated lead, and the live sequencer
   rotated from `ascent/0/3` to `descent/1/0` after one four-bar cycle; the standalone score page
