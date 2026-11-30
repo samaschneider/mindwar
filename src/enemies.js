@@ -200,6 +200,11 @@ const KIND_CONFIG = {
     visor: 0x43e0a5, helmet: "hood", weapon: "sniper", scale: 1.0,
     rig: "light", cloak: true, hood: true
   },
+  driver: {
+    body: 0x4c4a36, armor: 0x2f301f, dark: 0x171810, skin: 0x9a7a5e,
+    visor: 0xff7a4a, helmet: "cap", weapon: "smg", scale: 0.92,
+    rig: "light", pads: true
+  },
   ally: {
     body: 0x274a5e, armor: 0x1b3444, dark: 0x0d1c26, skin: 0x9a7a5e,
     visor: 0x5fe7ff, helmet: "standard", weapon: "rifle", scale: 1.0,
@@ -526,6 +531,10 @@ const ENEMY_TYPES = {
     hp: 74, damage: 27, speed: 0, range: 110, spread: 0.006,
     fireMin: 2.2, fireMax: 3.2, burst: 1, preferredMin: 25, preferredMax: 100,
     sniper: true
+  },
+  driver: {
+    hp: 68, damage: 0, speed: 0, range: 0, spread: 0,
+    fireMin: 999, fireMax: 999, burst: 0, preferredMin: 0, preferredMax: 0
   }
 };
 
@@ -583,6 +592,9 @@ export class Enemy {
     this.lastPlayerHit = 0;
     this.spawnTimer = this.isBoss ? 1.0 : 0.65;
     this.spawnTotal = this.spawnTimer;
+    this.driverLocked = false;
+    this.driverYaw = 0;
+    this.driverOf = null;
     this.fireTimer = this.isBoss ? 1.2 : 1.0 + Math.random() * 1.8;
     this.burstLeft = 0;
     this.burstTimer = 0;
@@ -773,6 +785,14 @@ export class Enemy {
       return;
     }
     this.model.group.scale.setScalar(this.model.baseScale);
+
+    if (this.driverLocked) {
+      this.model.group.position.copy(this.pos);
+      this.model.group.rotation.y = this.driverYaw || 0;
+      this.model.group.rotation.x = 0;
+      this.animateWalk(dt, false);
+      return;
+    }
 
     this.alertTimer = Math.max(0, this.alertTimer - dt);
     this.combatAlertTimer = Math.max(0, this.combatAlertTimer - dt);

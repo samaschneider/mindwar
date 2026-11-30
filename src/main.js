@@ -553,6 +553,7 @@ const enemies = new EnemyManager({
       startEndingSequence(zone, bossPos);
     },
     onBattleStart: (zone) => {
+      vehicles.onBattleStart(zone);
       battleDamageStart = player.totalDamageTaken;
       if (state === "playing") {
         audio.setMusicMode(battleMusicMode());
@@ -1895,7 +1896,10 @@ function redeploy() {
   hud.show(true);
   hud.hideBoss();
   // In co-op the shared battle must survive an individual player's death.
-  if (!coop.active) enemies.resetActiveBattle();
+  if (!coop.active) {
+    vehicles.resetCrews();
+    enemies.resetActiveBattle();
+  }
   pickups.clear();
   player.respawn();
   const s = safeSpawn(lastBeacon.x, lastBeacon.z);

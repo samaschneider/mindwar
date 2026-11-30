@@ -4,12 +4,12 @@
 
 import * as THREE from "three";
 import { ZONES } from "./zones.js";
+import { Enemy } from "./enemies.js";
 
 const FRONT_REGION = "front";
 const BOUNDARY_RADIUS = 120;
 const ENTER_RANGE = 4.8;
 const VEHICLE_COLLISION_RADIUS = 2.2;
-const ARTILLERY_RANGE = 185;
 
 const MAT = {
   apcBody: new THREE.MeshLambertMaterial({ color: 0x46523f }),
@@ -29,12 +29,14 @@ const VEHICLE_TYPES = [
   {
     id: "apc", name: "WARDEN APC", speed: 16, sprint: 23,
     body: MAT.apcBody, armor: MAT.apcArmor,
-    fireDelay: 0.8, damage: 90, blast: 4.5, recoil: 0.008
+    fireDelay: 0.8, damage: 90, blast: 4.5, recoil: 0.008,
+    enemyDamage: 40, enemyBlast: 4.5, enemyFireDelay: 3.6
   },
   {
     id: "tank", name: "BREAKER TANK", speed: 12, sprint: 18,
     body: MAT.tankBody, armor: MAT.tankArmor,
-    fireDelay: 1.6, damage: 240, blast: 7, recoil: 0.018
+    fireDelay: 1.6, damage: 240, blast: 7, recoil: 0.018,
+    enemyDamage: 65, enemyBlast: 6.5, enemyFireDelay: 4.8
   }
 ];
 
@@ -171,7 +173,9 @@ export class VehicleManager {
     this.scene.add(group);
     const vehicle = {
       type, zone, pos: pos.clone(), group, muzzle,
-      yaw: group.rotation.y, occupied: false
+      yaw: group.rotation.y, occupied: false,
+      seat: new THREE.Vector3(0, index % VEHICLE_TYPES.length === 0 ? 1.2 : 1.35, 0.55),
+      enemyDriver: null, crewDead: false, fireTimer: 0
     };
     this.vehicles.push(vehicle);
   }
@@ -185,8 +189,112 @@ export class VehicleManager {
     this.scene.add(group);
     this.artillery.push({
       zone, pos: pos.clone(), group, muzzle,
-      timer: 2 + Math.random() * 6
+      seat: new THREE.Vector3(0.85, 0.8, 0.9),
+      enemyDriver: null, crewDead: false, fireTimer: 0,
+      enemyDamage: 75, enemyBlast: 7.5, enemyFireDelay: 6.5,
+      typeName: "ARTILLERY"
     });
+  }
+
+  onBattleStart(zone) {
+    if (zone.region !== FRONT_REGION) return;
+    // The host owns enemy simulation; clients render crewed vehicles from the
+    // co-op snapshot instead of spawning a second local crew.
+    if (this.enemies.netRole === "client") return;
+    const state = this.enemies.states[zone.index];
+    if (!state) return;
+    const total = this.enemies.totalFor(state);
+    for (const obj of [...this.vehicles, ...this.artillery]) {
+      if (obj.zone.index !== zone.index) continue;
+      if (obj.occupied) continue;
+      const current = obj.enemyDriver;
+      if (current && !current.dead && this.enemies.enemies.includes(current)) continue;
+      obj.enemyDriver = null;
+      if (state.spawned >= total) break;
+      obj.crewDead = false;
+      obj.fireTimer = 2 + Math.random() * 3;
+      const driver = new Enemy(this.enemies, obj.pos.clone(), zone.index, false, "driver");
+      driver.driverLocked = true;
+      driver.driverYaw = 0;
+      driver.driverOf = obj;
+      this.enemies.enemies.push(driver);
+      obj.enemyDriver = driver;
+      state.spawned++;
+      state.alive++;
+    }
+  }
+
+  resetCrews() {
+    for (const obj of [...this.vehicles, ...this.artillery]) {
+      obj.enemyDriver = null;
+      obj.crewDead = false;
+      obj.fireTimer = 0;
+    }
+  }
+
+  updateCrews(dt) {
+    if (this.enemies.netRole === "client") return;
+    const p = this.player.pos;
+    const playerEye = new THREE.Vector3(p.x, p.y + 1.35, p.z);
+    for (const obj of [...this.vehicles, ...this.artillery]) {
+      const driver = obj.enemyDriver;
+      if (!driver) continue;
+      if (driver.dead || driver.removed || !this.enemies.enemies.includes(driver)) {
+        obj.enemyDriver = null;
+        obj.fireTimer = 0;
+        if (!obj.crewDead) {
+          obj.crewDead = true;
+          const label = obj.type ? obj.type.name : obj.typeName;
+          const message = obj.type
+            ? `${label} DECOMMISSIONED // E TO CAPTURE`
+            : "ARTILLERY SILENCED // CREW DOWN";
+          this.hud.toast(obj.type ? "DRIVER DOWN" : "CREW DOWN", message, "amber");
+        }
+        continue;
+      }
+
+      const dx = p.x - obj.pos.x;
+      const dz = p.z - obj.pos.z;
+      obj.yaw = Math.atan2(-dx, -dz);
+      obj.group.rotation.y = obj.yaw;
+      obj.group.updateMatrixWorld(true);
+      const seat = obj.seat.clone();
+      obj.group.localToWorld(seat);
+      driver.pos.set(seat.x, seat.y, seat.z);
+      driver.driverYaw = Math.atan2(p.x - seat.x, p.z - seat.z);
+
+      const state = this.enemies.states[obj.zone.index];
+      if (!state || !state.active || state.cleared) continue;
+      obj.fireTimer -= dt;
+      if (obj.fireTimer > 0) continue;
+      obj.fireTimer = obj.type ? obj.type.enemyFireDelay : obj.enemyFireDelay;
+      const muzzle = new THREE.Vector3();
+      obj.muzzle.getWorldPosition(muzzle);
+      if (!this.world.hasLOS(muzzle, playerEye)) {
+        obj.fireTimer = 1.4;
+        continue;
+      }
+      const target = new THREE.Vector3(
+        p.x + (Math.random() - 0.5) * 4,
+        p.y + 0.9,
+        p.z + (Math.random() - 0.5) * 4
+      );
+      this.effects.muzzle(muzzle, 0xff9a6a, 1.4);
+      this.effects.tracer(muzzle, target, 0xff7a5a, 0.18, 2);
+      this.audio.shot("bazooka");
+      const damage = obj.type ? obj.type.enemyDamage : obj.enemyDamage;
+      const blast = obj.type ? obj.type.enemyBlast : obj.enemyBlast;
+      const zoneIndex = obj.zone.index;
+      setTimeout(() => {
+        this.effects.explosion(target, 1.3);
+        this.audio.explosion();
+        const stateNow = this.enemies.states[zoneIndex];
+        if (stateNow && stateNow.cleared) return;
+        if (Math.hypot(this.player.pos.x - target.x, this.player.pos.z - target.z) <= blast) {
+          this.player.damage(damage, null);
+        }
+      }, 520);
+    }
   }
 
   nearestVehicle() {
@@ -194,6 +302,12 @@ export class VehicleManager {
     let best = null, bd = ENTER_RANGE;
     for (const v of this.vehicles) {
       if (v.occupied) continue;
+      if (v.enemyDriver && !v.enemyDriver.dead) continue;
+      if (this.enemies.netRole === "client" &&
+          this.enemies.enemies.some(e =>
+            e.typeKey === "driver" && !e.dead &&
+            Math.hypot(e.pos.x - v.pos.x, e.pos.z - v.pos.z) < 5
+          )) continue;
       const d = Math.hypot(v.pos.x - p.x, v.pos.z - p.z);
       if (d < bd) { bd = d; best = v; }
     }
@@ -280,6 +394,7 @@ export class VehicleManager {
     this.time += dt;
     this.cooldown = Math.max(0, this.cooldown - dt);
     this.fireCooldown = Math.max(0, this.fireCooldown - dt);
+    this.updateCrews(dt);
     if (this.driving) {
       const v = this.driving;
       v.yaw = this.player.yaw;
@@ -338,8 +453,6 @@ export class VehicleManager {
         this.player.pos.z += (dz / d) * push;
       }
     }
-
-    this.updateArtillery(dt);
   }
 
   fireCannon() {
@@ -376,27 +489,5 @@ export class VehicleManager {
     this.hud.hitmarker(kills > 0, false);
     this.player.addRecoil(v.type.recoil);
     this.player.shake = Math.min(this.player.shake, 0.06);
-  }
-
-  updateArtillery(dt) {
-    for (const a of this.artillery) {
-      const state = this.enemies.states[a.zone.index];
-      if (!state || !state.active || state.cleared) continue;
-      if (Math.hypot(this.player.pos.x - a.pos.x, this.player.pos.z - a.pos.z) > ARTILLERY_RANGE) continue;
-      a.timer -= dt;
-      if (a.timer > 0) continue;
-      a.timer = 6 + Math.random() * 8;
-      const muzzle = new THREE.Vector3();
-      a.muzzle.getWorldPosition(muzzle);
-      const forward = new THREE.Vector3(0, 0, -1).applyAxisAngle(new THREE.Vector3(0, 1, 0), a.group.rotation.y);
-      const target = muzzle.clone().addScaledVector(forward, 85);
-      target.y += 14 + Math.random() * 8;
-      this.effects.muzzle(muzzle, 0xffd27a, 2.4);
-      this.effects.tracer(muzzle, target, 0xffd27a, 0.2, 2);
-      setTimeout(() => {
-        this.effects.explosion(target, 1.3);
-        this.audio.explosion();
-      }, 420);
-    }
   }
 }

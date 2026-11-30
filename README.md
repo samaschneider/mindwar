@@ -198,7 +198,11 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   mounted cannon, and **E** again to exit; health and ammunition are preserved while mounted and
   hand-held weapons are stowed. The Warden APC fires faster with a smaller blast; the Breaker tank
   hits harder with a wider blast. Vehicles are locked to a **120 m battlefield boundary** and
-  cannot be driven into the city. Artillery fires over the field while a battle is active.
+  cannot be driven into the city. When a battle starts, **enemy crews man every vehicle and
+  artillery piece**: a visible driver sits in each hatch or gun seat, the vehicle turns to track
+  you and fires its mounted cannon, and the artillery shells the field. Shoot the driver to
+  **decommission** the vehicle, then press **E** to capture and drive it yourself; captured
+  vehicles keep firing on the enemy. Driver kills count toward the checkpoint's hostile total.
 - **The Beginning + 33 strongholds**: a new world deploys in the training yard. Two tutorial
   stages run before Harrow Fields. Stage 1 fields
   four conscripts and teaches movement, aiming, firing and reloading; stage 2 fields six
@@ -415,7 +419,7 @@ descending mountain:
 | `src/hud.js` | HUD, radar, regional campaign map |
 | `src/audio.js` | Runtime WebAudio synthesis |
 | `src/coop.js` | Co-op lobby, remote player avatars, host enemy snapshots, client puppets, shared events |
-| `src/vehicles.js` | Warfront APCs and tanks, artillery, vehicle interaction and battlefield boundary |
+| `src/vehicles.js` | Warfront APCs, tanks and artillery, enemy crews, vehicle interaction, cannons and battlefield boundary |
 | `src/net.js` | Browser WebSocket client for the co-op relay |
 | `server/rooms.js` | Room codes, eight-player rosters, host-authoritative message relay |
 | `server/index.js` | Production static server plus the co-op relay |
@@ -468,6 +472,11 @@ The game was driven in Chromium at 1600 x 900 during development:
   inside the blast for 68.6; its shot produced only 0.02 shake and 0.018 pitch recoil, both of
   which decayed to zero within 0.9 s; middle-mouse knife input while mounted left the punch timer,
   recoil and camera shake at zero;
+- vehicle crews verified: starting the Railyard battle spawned 4 visible drivers (2 in APC/tank
+  seats and 2 on artillery), seated 1.2-1.35 m above the hulls; a crewed vehicle showed no capture
+  prompt, killing its driver freed it with `E DRIVE WARDEN APC`, and a crewed artillery piece fired
+  and damaged the player for 103.6; resetting the battle cleared all crews without toast spam and
+  reactivation spawned a fresh crew of 4;
 - five-world archive verified: starting WORLD 02 made it the active world and saved there, loading
   it restored that world, and clearing it left WORLD 01 untouched;
 - all 34 future checkpoints are marked LOCKED on the map at the start of a new operation;
