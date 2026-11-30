@@ -191,6 +191,12 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   to redeploy there. Health and ammunition are preserved, the map closes back to gameplay, the
   last beacon moves to the destination and the position is saved. Fast travel is blocked while a
   battle is active.
+- **The Warfront**: three large battlefields — **Railyard**, **New Haven** and **Ashmarket** —
+  between Cedar's Vill and Meridian. Scorched open ground, dirt tracks, bunkers, sandbag lines,
+  **six drivable armoured vehicles** (Warden APCs and Breaker tanks) and **six artillery pieces**.
+  Press **E** near a vehicle to drive, **E** again to exit; health and ammunition are preserved
+  while mounted. Vehicles are locked to a **120 m battlefield boundary** and cannot be driven into
+  the city. Artillery fires over the field while a battle is active.
 - **The Beginning + 33 strongholds**: a new world deploys in the training yard. Two tutorial
   stages run before Harrow Fields. Stage 1 fields
   four conscripts and teaches movement, aiming, firing and reloading; stage 2 fields six
@@ -232,7 +238,8 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   Vex** waits in the 33rd with 7,800 HP and his praetorians.
 - **Regions**: Harrow County farmland with denser crop fields, barns, farmhouses, silos, fences
   and orchards; Cedar's Vill with a fuller grid of detached houses, yards, loop roads and flat-roof
-  stores; Meridian city with more blocks, warehouses, street grids and rooftop strongpoints. Every
+  stores; **The Warfront**, three large battlefield checkpoints on the approach to the capital;
+  and Meridian city with more blocks, warehouses, street grids and rooftop strongpoints. Every
   highway is
   cleared of structures, canopies and cover props, and the containment pylons skip road tiles.
 - **Seven enemy roles**: conscripts, riflemen, fast scouts, shotgun breachers, heavily armoured
@@ -346,9 +353,9 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   **Low Toll**, **Chromatic** and **Hollow** — so the area loop keeps changing without losing the
   region's key or instrumentation. Vex's low Meridian material is mixed about a third louder than
   the other exploration themes so its bass-heavy register stays audible under the wind and gunfire.
-  **The Beginning** uses the title theme during its two training
-  stages. Each normal battle randomly selects one of two
-  arrangements: the 118 BPM Am battle or a 124 BPM Dm–B♭–F–C **Battle II**, each with four
+  **The Beginning** uses the title theme during its two training stages, and **The Warfront**
+  shares Meridian's theme as the approach to the capital. Each normal battle randomly selects one
+  of two arrangements: the 118 BPM Am battle or a 124 BPM Dm–B♭–F–C **Battle II**, each with four
   lead/answer phrases and a driving left-hand ostinato; the tutorial fights use the first battle
   theme. Area-to-area changes breathe across a 2.7 s crossfade, with a filtered air swell and a
   quiet low preview of the incoming key so the two regions never hard-cut. Battle entries arrive
@@ -406,6 +413,7 @@ descending mountain:
 | `src/hud.js` | HUD, radar, regional campaign map |
 | `src/audio.js` | Runtime WebAudio synthesis |
 | `src/coop.js` | Co-op lobby, remote player avatars, host enemy snapshots, client puppets, shared events |
+| `src/vehicles.js` | Warfront APCs and tanks, artillery, vehicle interaction and battlefield boundary |
 | `src/net.js` | Browser WebSocket client for the co-op relay |
 | `server/rooms.js` | Room codes, eight-player rosters, host-authoritative message relay |
 | `server/index.js` | Production static server plus the co-op relay |
@@ -432,10 +440,11 @@ The game was driven in Chromium at 1600 x 900 during development:
   aim/glint wind-up, firing and damage to the player;
 - 0 buildings intersect any road cell across all 35 zones;
 - denser regions verified across the 33 strongholds: 62 farm buildings (18 barns, 18
-  farmhouses, 9 silos, 8 sheds, 9 warehouses), 164 homes and 36 warehouses across the 12
-  suburbs, and 228 blocks and 39 stores across the 12 city zones; there were 0 building-building
-  overlaps, 0 road-cell intrusions and 0 centre-zone intrusions, and a 144-point farm ring sample
-  at 135/165/200 m found 39 wheat or crop cells;
+  farmhouses, 9 silos, 8 sheds, 9 warehouses), 124 homes and 27 warehouses across the 9
+  suburbs, 227 blocks and 39 stores across the 12 city zones, and 8 hardened depot/shed buildings
+  across the 3 Warfront zones; there were 0 building-building overlaps, 0 road-cell intrusions and
+  0 centre-zone intrusions, and a 144-point farm ring sample at 135/165/200 m found 39 wheat or
+  crop cells;
 - checkpoint locking verified: entering a future sector was clamped at 101.2 m from its
   centre and the red containment field appeared; after clearing the previous checkpoint the
   next checkpoint could be confirmed and started normally;
@@ -449,6 +458,10 @@ The game was driven in Chromium at 1600 x 900 during development:
   centre with health (500) and magazine (28) unchanged, closed the map back to `playing` and
   saved the new position; clicking while a battle was active kept the map open and showed
   `FINISH THE ACTIVE BATTLE BEFORE REDEPLOYING`;
+- Warfront verified: the new front region held zones 20-22 with 8 buildings, 67 cover props, 6
+  vehicles and 6 artillery pieces; pressing E entered a Warden APC, driving moved it 11.2 m in
+  0.7 s, E exited cleanly, and the hull stopped at 119.9 m from its checkpoint with the
+  `BATTLEFIELD BOUNDARY` warning instead of crossing into the city;
 - five-world archive verified: starting WORLD 02 made it the active world and saved there, loading
   it restored that world, and clearing it left WORLD 01 untouched;
 - all 34 future checkpoints are marked LOCKED on the map at the start of a new operation;

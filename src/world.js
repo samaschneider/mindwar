@@ -480,6 +480,9 @@ export class World {
               } else if (region === "suburb") {
                 const patch = hash2(Math.floor(wx / 3), Math.floor(wz / 3), 201);
                 c = patch < 0.38 ? 1 : patch < 0.66 ? 12 : patch < 0.82 ? 14 : patch < 0.94 ? 13 : 2;
+              } else if (region === "front") {
+                const patch = hash2(Math.floor(wx / 2), Math.floor(wz / 2), 301);
+                c = patch < 0.22 ? 10 : patch < 0.42 ? 11 : patch < 0.6 ? 30 : patch < 0.76 ? 6 : patch < 0.88 ? 15 : patch < 0.95 ? 5 : patch < 0.98 ? 1 : 2;
               } else {
                 const patch = hash2(Math.floor(wx / 2), Math.floor(wz / 2), 77);
                 c = patch < 0.38 ? 5 : patch < 0.68 ? 6 : patch < 0.94 ? 13 : patch < 0.97 ? 4 : 2;
@@ -498,6 +501,9 @@ export class World {
                   c = patch < 0.34 ? 12 : patch < 0.66 ? 1 : patch < 0.84 ? 10 : 2;
                 }
               }
+            } else if (region === "front" && nz.dist < 270) {
+              const patch = hash2(Math.floor(wx / 2), Math.floor(wz / 2), 303);
+              c = patch < 0.22 ? 10 : patch < 0.42 ? 11 : patch < 0.6 ? 30 : patch < 0.76 ? 6 : patch < 0.88 ? 15 : patch < 0.95 ? 5 : patch < 0.98 ? 1 : 2;
             } else if (region === "suburb" && nz.dist < 235) {
               const patch = hash2(Math.floor(wx / 3), Math.floor(wz / 3), 211);
               c = patch < 0.4 ? 1 : patch < 0.66 ? 12 : patch < 0.8 ? 14 : patch < 0.92 ? 13 : 2;

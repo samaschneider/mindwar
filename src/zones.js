@@ -14,7 +14,11 @@ export const REGIONS = {
   },
   suburb: {
     id: "suburb", name: "CEDAR'S VILL", label: "SUBURBS", color: "#8fa3aa",
-    start: 11, end: 22
+    start: 11, end: 19
+  },
+  front: {
+    id: "front", name: "THE WARFRONT", label: "BATTLEFIELD", color: "#b08a5a",
+    start: 20, end: 22
   },
   city: {
     id: "city", name: "MERIDIAN", label: "CITY", color: "#c38f64",
@@ -26,6 +30,7 @@ export function regionForIndex(i) {
   if (i <= REGIONS.beginning.end) return "beginning";
   if (i <= REGIONS.farm.end) return "farm";
   if (i <= REGIONS.suburb.end) return "suburb";
+  if (i <= REGIONS.front.end) return "front";
   return "city";
 }
 
@@ -66,9 +71,9 @@ export const ZONE_FLAVOUR = [
   "Civic Center's windows are blacked out from the inside.",
   "The strip mall sells nothing but obedience.",
   "Blackwater's reservoir feeds the whole valley. The Chorus poisoned it.",
-  "The railyard carries conscripts into the city by the thousand.",
-  "New Haven's welcome sign has a Chorus seal on it.",
-  "A market town with its square turned into a processing station.",
+  "The railyard is an open killing ground. Tracks, wrecks and artillery.",
+  "New Haven's outskirts are a trench line. Nothing left to welcome.",
+  "Ashmarket's square is a burnt-out gun park on the road to Meridian.",
   "The docks are quiet. The cranes are not.",
   "Slagworks never stopped burning after the first purge.",
   "They cast gun barrels in the old foundry.",
@@ -294,6 +299,15 @@ for (let i = 0; i < centers.length; i++) {
     addLocalRoad(ring, 1, 1.8);
     addLocalRoad([{ x: c.x - rad, z: c.z }, { x: c.x + rad, z: c.z }], 1, 1.5);
     addLocalRoad([{ x: c.x, z: c.z - rad }, { x: c.x, z: c.z + rad }], 1, 1.5);
+  } else if (region === "front") {
+    addLocalRoad([
+      { x: c.x - 84, z: c.z - 28 },
+      { x: c.x + 84, z: c.z + 28 }
+    ], 3, 1.8);
+    addLocalRoad([
+      { x: c.x - 24, z: c.z - 84 },
+      { x: c.x + 24, z: c.z + 84 }
+    ], 3, 1.6);
   } else {
     for (const gx of [-48, 0, 48]) {
       addLocalRoad([
@@ -343,6 +357,11 @@ const PALETTES = {
     houseWalls: [23, 24, 25, 37, 7, 13, 40, 51], roofs: [26, 27, 6],
     commercialWalls: [5, 6, 13, 7, 42, 50], trim: 34, window: 9,
     accent: 8, crate: [8, 16, 18, 40], barrier: [5, 7, 45]
+  },
+  front: {
+    houseWalls: [5, 6, 13, 34], roofs: [6, 16, 22, 49],
+    commercialWalls: [5, 6, 13, 7, 42, 50], trim: 34, window: 9,
+    accent: 15, crate: [15, 8, 16, 18], barrier: [5, 7, 45]
   },
   city: {
     walls: [5, 6, 13, 7, 8, 16, 42, 43, 50, 51], roofs: [6, 16, 22, 49],
@@ -595,6 +614,56 @@ export const ZONES = centers.map((c, i) => {
     for (let k = 0; k < 4; k++) {
       const ang = r() * Math.PI * 2, rad = 18 + r() * 48;
       addBox(c.x + Math.cos(ang) * rad, c.z + Math.sin(ang) * rad, 4, 2, 2, pick(r, [15, 19, 7, 8]), 16);
+    }
+  } else if (region === "front") {
+    // Open warfront: a few hardened depots around a deliberately clear
+    // centre, with sandbag lines, tank traps and wreckage instead of streets.
+    addBuilding({
+      w: 18 + Math.floor(r() * 8), d: 12 + Math.floor(r() * 6),
+      h: 4 + Math.floor(r() * 3), wall: pick(r, [5, 6, 13, 34]),
+      accent: 15, window: 9, roof: 16, trim: 34,
+      roofStyle: "flat", buildingType: "warehouse",
+      ruin: 0.25 + r() * 0.35, doorWidth: 5,
+      parapet: true, windowDensity: "none"
+    }, 48, 88);
+    addBuilding({
+      w: 12 + Math.floor(r() * 6), d: 10 + Math.floor(r() * 5),
+      h: 3 + Math.floor(r() * 2), wall: pick(r, [5, 6, 13]),
+      accent: 15, window: 9, roof: 16, trim: 34,
+      roofStyle: "flat", buildingType: "warehouse",
+      ruin: 0.3, doorWidth: 4, parapet: true, windowDensity: "none"
+    }, 52, 90);
+    if (r() > 0.35) {
+      addBuilding({
+        w: 9 + Math.floor(r() * 5), d: 8 + Math.floor(r() * 4),
+        h: 3 + Math.floor(r() * 2), wall: pick(r, [5, 7, 34]),
+        accent: 8, window: 9, roof: 16, trim: 34,
+        roofStyle: "flat", buildingType: "shed",
+        ruin: 0.4, doorWidth: 3
+      }, 46, 84);
+    }
+    for (let k = 0; k < 12; k++) {
+      const ang = r() * Math.PI * 2, rad = 26 + r() * 55;
+      const alongX = r() > 0.5;
+      addBox(
+        c.x + Math.cos(ang) * rad, c.z + Math.sin(ang) * rad,
+        alongX ? 9 + Math.floor(r() * 7) : 1.6, 1.2,
+        alongX ? 1.6 : 9 + Math.floor(r() * 7), 15, 16
+      );
+    }
+    for (let k = 0; k < 8; k++) {
+      const ang = r() * Math.PI * 2, rad = 24 + r() * 58;
+      addBox(
+        c.x + Math.cos(ang) * rad, c.z + Math.sin(ang) * rad,
+        2.4, 2.4, 2.4, pick(r, [8, 15, 16, 19]), 15
+      );
+    }
+    for (let k = 0; k < 4; k++) {
+      const ang = r() * Math.PI * 2, rad = 32 + r() * 50;
+      addBox(
+        c.x + Math.cos(ang) * rad, c.z + Math.sin(ang) * rad,
+        5, 1.2, 5, 15, 16
+      );
     }
   } else {
     // Dense capital blocks. Flat roofs are deliberately common here.

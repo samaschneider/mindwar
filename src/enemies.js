@@ -532,6 +532,7 @@ const ENEMY_TYPES = {
 const ROLE_WEIGHTS = {
   farm: [["conscript", 42], ["rifleman", 23], ["scout", 16], ["breacher", 9], ["sniper", 16]],
   suburb: [["conscript", 20], ["rifleman", 26], ["scout", 14], ["breacher", 15], ["heavy", 5], ["officer", 8], ["sniper", 18]],
+  front: [["conscript", 10], ["rifleman", 20], ["scout", 8], ["breacher", 18], ["heavy", 16], ["officer", 12], ["sniper", 16]],
   city: [["conscript", 7], ["rifleman", 22], ["scout", 11], ["breacher", 16], ["heavy", 17], ["officer", 10], ["sniper", 24]]
 };
 
@@ -1479,7 +1480,7 @@ export class EnemyManager {
     this.states = ZONES.map(zone => {
       const maxAliveBase = Math.min(30, 14 + Math.floor(zone.index * 0.55));
       const bonusSnipers = zone.region === "city" ? 3 : zone.region === "suburb" ? 2 : zone.region === "beginning" ? 0 : 2;
-      const baseMaxSnipers = zone.region === "city" ? 4 : zone.region === "suburb" ? 3 : zone.region === "beginning" ? 0 : 2;
+      const baseMaxSnipers = zone.region === "city" ? 4 : zone.region === "front" ? 3 : zone.region === "suburb" ? 3 : zone.region === "beginning" ? 0 : 2;
       return {
         zone, active: false, cleared: false, spawned: 0, killed: 0, alive: 0,
         spawnTimer: 0, maxAliveBase, maxAlive: maxAliveBase,
@@ -1487,7 +1488,7 @@ export class EnemyManager {
         bonusSnipers, bonusSnipersLeft: bonusSnipers,
         maxSnipers: baseMaxSnipers + bonusSnipers,
         groundSnipersSpawned: 0,
-        maxGroundSnipers: zone.region === "city" ? 3 : zone.region === "suburb" ? 2 : zone.region === "beginning" ? 0 : 2
+        maxGroundSnipers: zone.region === "city" ? 3 : zone.region === "front" ? 2 : zone.region === "suburb" ? 2 : zone.region === "beginning" ? 0 : 2
       };
     });
     this.triggerTimer = 0;

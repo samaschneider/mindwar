@@ -19,6 +19,11 @@ const REGION_BRIEFS = {
     "These people were neighbours before Vex made them his. They will not thank us for this.",
     "Clear the street. They do not surrender."
   ],
+  front: [
+    "The warfront. Open ground, artillery and armour. Use the wrecks for cover.",
+    "This is where the Chorus keeps its heavy metal. Clear the guns and we advance.",
+    "Meridian is beyond this line. Everything here is meant to stop us."
+  ],
   city: [
     "Meridian. Vex's tower is on the skyline. The Chorus is thickest here.",
     "The city is a maze with teeth. Every mind in it belongs to Vex.",

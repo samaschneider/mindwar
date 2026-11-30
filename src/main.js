@@ -11,6 +11,7 @@ import { coop } from "./coop.js";
 import { maraLine } from "./mara.js";
 import { briefingFor, debriefFor, EPILOGUE_LINES } from "./story.js";
 import { AchievementTracker } from "./achievements.js";
+import { VehicleManager } from "./vehicles.js";
 
 const $ = id => document.getElementById(id);
 const LEGACY_SAVE_KEY = "mindwar_operation_v1";
@@ -591,6 +592,9 @@ const player = new Player({
 
 const pickups = new PickupManager({ scene, player, weapons: player.weapons, hud, audio, world });
 enemies.setPickups(pickups);
+const vehicles = new VehicleManager({
+  scene, world, player, enemies, hud, audio, effects, safeSpawn
+});
 
 /* ---------------------------------- co-op ---------------------------------- */
 function finishIntro() {
@@ -952,6 +956,7 @@ function createMountainMesh() {
 
 function startEndingSequence(zone, bossPos) {
   if (state === "ending" || state === "victory" || ending) return;
+  vehicles.forceExit();
   state = "ending";
   document.exitPointerLock?.();
   for (const k of Object.keys(input)) input[k] = false;
@@ -1292,6 +1297,7 @@ function applyHostGameMode(mode, mult) {
 }
 
 function newOperation() {
+  vehicles.forceExit();
   clearSave();
   clearStoryRadio();
   for (const id of epilogueTimers) clearTimeout(id);
@@ -1323,6 +1329,7 @@ function newOperation() {
 }
 
 function continueOperation(save) {
+  vehicles.forceExit();
   clearStoryRadio();
   player.weapons.root.visible = true;
   player.restore(save.player);
@@ -1534,6 +1541,7 @@ function regionMusicMode() {
   const region = nearestZone(player.pos.x, player.pos.z).zone.region;
   if (region === "beginning") return "title";
   if (region === "suburb") return "suburb";
+  if (region === "front") return "city";
   if (region === "city") return "city";
   return "farm";
 }
@@ -1596,6 +1604,7 @@ function teleportToCheckpoint(index) {
     }
     return;
   }
+  vehicles.forceExit();
   const spot = safeSpawn(zoneState.zone.x, zoneState.zone.z + 18);
   for (const key of Object.keys(input)) input[key] = false;
   player.pos.set(spot.x, spot.y, spot.z);
@@ -1822,6 +1831,7 @@ function drawMap() {
 
 /* --------------------------------- downed --------------------------------- */
 function playerDowned() {
+  vehicles.forceExit();
   state = "downed";
   input.fire = false;
   input.ads = false;
@@ -1857,6 +1867,7 @@ function playerBleedOut() {
 
 /* --------------------------------- death ---------------------------------- */
 function showDeath() {
+  vehicles.forceExit();
   state = "dead";
   player.weapons.clearProjectiles();
   document.exitPointerLock?.();
@@ -1877,6 +1888,7 @@ function showDeath() {
 }
 
 function redeploy() {
+  vehicles.forceExit();
   $("death-screen").classList.add("hidden");
   player.weapons.clearProjectiles();
   for (const k of Object.keys(input)) input[k] = false;
@@ -2140,14 +2152,14 @@ function updateGamepad(dt) {
       player.look(lookX * 900 * dt, lookY * 700 * dt);
     }
     if (actionJust("reload")) input.reloadPressed = true;
-    if (actionJust("melee")) player.weapons.punch();
+    if (actionJust("melee") && !vehicles.driving) player.weapons.punch();
     if (actionJust("interact")) {
-      player.enemies.tryInteract();
-      if (state === "playing") hud.setPrompt(player.enemies.getInteractPrompt());
+      if (!vehicles.tryInteract()) player.enemies.tryInteract();
+      if (state === "playing") hud.setPrompt(vehicles.getPrompt() || player.enemies.getInteractPrompt());
     }
-    if (actionJust("grenade")) player.weapons.throwGrenade();
-    if (actionJust("switchPrev")) player.weapons.cycle(-1);
-    if (actionJust("switchNext")) player.weapons.cycle(1);
+    if (actionJust("grenade") && !vehicles.driving) player.weapons.throwGrenade();
+    if (actionJust("switchPrev") && !vehicles.driving) player.weapons.cycle(-1);
+    if (actionJust("switchNext") && !vehicles.driving) player.weapons.cycle(1);
   } else {
     for (const key of ["forward", "back", "left", "right", "sprint", "jump"]) {
       setPad(key, false);
@@ -2235,6 +2247,10 @@ window.addEventListener("keydown", (e) => {
       break;
     case "KeyE":
       if (state === "playing") {
+        if (vehicles.tryInteract()) {
+          hud.setPrompt(vehicles.getPrompt());
+          break;
+        }
         input.reviveHeld = true;
         player.enemies.tryInteract();
         if (state === "playing") hud.setPrompt(player.externalPrompt || player.enemies.getInteractPrompt());
@@ -2254,13 +2270,13 @@ window.addEventListener("keydown", (e) => {
     case "Digit5":
     case "Digit6":
     case "Digit7":
-      if (state === "playing") player.weapons.switchTo(Number(e.code.slice(-1)) - 1);
+      if (state === "playing" && !vehicles.driving) player.weapons.switchTo(Number(e.code.slice(-1)) - 1);
       break;
     case "KeyX":
-      if (state === "playing") player.weapons.punch();
+      if (state === "playing" && !vehicles.driving) player.weapons.punch();
       break;
     case "KeyG":
-      if (state === "playing") player.weapons.throwGrenade();
+      if (state === "playing" && !vehicles.driving) player.weapons.throwGrenade();
       break;
     case "KeyF":
       if (state === "playing" && coop.active) {
@@ -2551,7 +2567,7 @@ coop.init({
 
 initIntro();
 
-window.__mindwar = { player, world, enemies, camera, scene, hud, renderer, input, coop, audio, get state() { return state; } };
+window.__mindwar = { player, world, enemies, vehicles, camera, scene, hud, renderer, input, coop, audio, get state() { return state; } };
 
 menuCamera();
 let lastFrame = performance.now();
@@ -2607,7 +2623,20 @@ function animate(now = performance.now()) {
         if (d < 68) enemies.activateZone(next);
       }
     }
-    player.update(dt, input);
+    player.externalPrompt = vehicles.getPrompt();
+    if (vehicles.driving) {
+      vehicles.update(dt, input);
+      player.pos.set(vehicles.driving.pos.x, vehicles.driving.pos.y + 1.0, vehicles.driving.pos.z);
+      player.vel.set(0, 0, 0);
+      player.grounded = true;
+      player.timeSinceDamage += dt;
+      player.applyRegen(dt);
+      player.updateCamera(dt);
+      hud.setPrompt(vehicles.getPrompt());
+    } else {
+      player.update(dt, input);
+      vehicles.update(dt, input);
+    }
     input.reloadPressed = false;
     if (player.health <= 300 && !lowHealthWarned) {
       lowHealthWarned = true;

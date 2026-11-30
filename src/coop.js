@@ -853,7 +853,8 @@ class CoopClient {
       const region = enemies.states[data.index]?.zone.region || "farm";
       const exploreMode = region === "beginning" ? "title"
         : region === "suburb" ? "suburb"
-          : region === "city" ? "city" : "farm";
+          : region === "front" ? "city"
+            : region === "city" ? "city" : "farm";
       this.deps.audio.setMusicMode(exploreMode, { kind: "leaveBattle" });
       this.deps.audio.setMusicDucked(false);
       const zone = enemies.states[data.index]?.zone;
