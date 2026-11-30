@@ -13,10 +13,6 @@ const LINES = {
     "Echo Company, this is David. I run the guns, the radios and the bad ideas. Today we only need the guns."
   ],
   coop: [
-    "No AI squad besides me on this channel. Just us, our rifles and whatever I can put between you and the Chorus.",
-    "I'm the only friendly voice in your ear today. Keep each other upright and share what you can.",
-    "Co-op uplink is clean. If you go down, hold on - a teammate can hold E and drag you back.",
-    "Supplies are tight. Press F near a teammate to pass health or ammo before the next wave hits.",
     "I'll call the field refits in. You keep the trigger discipline. Vex is listening to every one of these channels.",
     "Four players, one squad, plus me. No reinforcements. That is enough if you act like it."
   ],
