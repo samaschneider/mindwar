@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { ZONES, ZONE_COUNT, nearestZone, ladderForBuilding } from "./zones.js";
-import { maraLine } from "./mara.js";
+import { davidLine } from "./david.js";
 
 const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1);
 const UNIT_OCT = new THREE.OctahedronGeometry(0.34, 0);
@@ -209,6 +209,11 @@ const KIND_CONFIG = {
     body: 0x274a5e, armor: 0x1b3444, dark: 0x0d1c26, skin: 0x9a7a5e,
     visor: 0x5fe7ff, helmet: "standard", weapon: "rifle", scale: 1.0,
     rig: "heavy", pads: true, backpack: true
+  },
+  david: {
+    body: 0x274a5e, armor: 0x1b3444, dark: 0x0d1c26, skin: 0x9a7a5e,
+    visor: 0x5fe7ff, helmet: "cap", weapon: "rifle", scale: 0.9,
+    rig: "light", pads: true, backpack: true
   },
   recruit: {
     body: 0x3a4a38, armor: 0x243023, dark: 0x111b11, skin: 0x9a7a5e,
@@ -1097,17 +1102,17 @@ class Ally {
   constructor(manager, pos, name) {
     this.manager = manager;
     this.name = name;
-    // Mara is the squad's combat specialist: tougher, faster and far more
+    // David is the squad's combat specialist: tougher, faster and far more
     // accurate than the ordinary Echo riflemen.
-    this.expert = name === "MARA";
+    this.expert = name === "DAVID";
     this.pos = pos.clone();
     this.maxHealth = this.expert ? 2600 : 900;
     this.health = this.maxHealth;
     this.downed = false;
     this.downTimer = 0;
     this.fireTimer = this.expert ? 0.6 + Math.random() * 0.6 : Math.random() * 0.8;
-    // Engagement envelope and magazine. Mara is support, not the main gun:
-    // short reach, a slow shot cadence and a reaction delay before she opens
+    // Engagement envelope and magazine. David is support, not the main gun:
+    // short reach, a slow shot cadence and a reaction delay before he opens
     // fire, so the player gets first crack at most enemies.
     this.range = this.expert ? 36 : 40;
     this.magSize = this.expert ? 20 : 24;
@@ -1123,11 +1128,12 @@ class Ally {
     this.leader = null;
     this.phase = Math.random() * 10;
     this.walk = 0;
-    this.model = createSoldier("ally");
+    this.model = createSoldier("david");
+    this.model.group.scale.setScalar(this.model.baseScale);
     this.model.group.position.copy(this.pos);
     manager.scene.add(this.model.group);
-    this.radius = 0.34;
-    this.height = 1.8;
+    this.radius = 0.32;
+    this.height = 1.65;
   }
 
   hurt(amount, source) {
@@ -1174,8 +1180,8 @@ class Ally {
     const dxp = player.pos.x - this.pos.x, dzp = player.pos.z - this.pos.z;
     const dp = Math.hypot(dxp, dzp);
 
-    // The two training stages belong to the player. Mara follows and can be
-    // hurt, but she holds fire so the tutorial is not cleared for them.
+    // The two training stages belong to the player. David follows and can be
+    // hurt, but he holds fire so the tutorial is not cleared for them.
     const activeBattle = manager.states[manager.activeIndex];
     const holdFire = !!activeBattle && activeBattle.active && !activeBattle.cleared &&
       activeBattle.zone.index < 2;
@@ -1203,8 +1209,8 @@ class Ally {
         // Leave a nearly-dead enemy the Captain has already hit for the
         // Captain to finish; allies should not vacuum up every kill.
         const reserved = e.health <= e.maxHealth * 0.4 && nowMs - (e.lastPlayerHit || 0) < 5000;
-        // Mara only opens up on an untouched enemy when it is close enough to
-        // threaten the Captain. Long-range targets she fights only if someone
+        // David only opens up on an untouched enemy when it is close enough to
+        // threaten the Captain. Long-range targets he fights only if someone
         // has already bloodied them, so the player gets first contact.
         const opening = this.expert && e.health >= e.maxHealth - 0.01 &&
           Math.hypot(e.pos.x - px, e.pos.z - pz) > 22;
@@ -1266,7 +1272,7 @@ class Ally {
 
       this.fireTimer -= dt;
       if (holdFire) {
-        // Training stage: Mara deliberately does not shoot.
+        // Training stage: David deliberately does not shoot.
       } else if (this.reloadTimer > 0) {
         // Magazine empty: hold fire until the reload finishes.
       } else if (this.fireTimer <= 0 && this.engageTimer <= 0) {
@@ -1388,7 +1394,7 @@ class Ally {
     const start = this.model.parts.muzzle
       ? this.model.parts.muzzle.getWorldPosition(new THREE.Vector3())
       : new THREE.Vector3(this.pos.x, this.pos.y + 1.5, this.pos.z);
-    // Mara fires from eye level so a low wall or her own rifle model can never
+    // David fires from eye level so a low wall or his own rifle model can never
     // clip an otherwise clear shot. The tracer still leaves the muzzle.
     const rayOrigin = this.expert
       ? new THREE.Vector3(this.pos.x, this.pos.y + 1.45, this.pos.z)
@@ -1400,7 +1406,7 @@ class Ally {
       target.pos.z
     );
     const dir = aimPoint.clone().sub(rayOrigin).normalize();
-    // Good shots, not laser turrets: Mara still outshoots the rifleman, but
+    // Good shots, not laser turrets: David still outshoots the rifleman, but
     // both can miss a head at long range.
     const spread = this.expert ? 0.012 : 0.02;
     dir.x += (Math.random() - 0.5) * spread;
@@ -1429,11 +1435,11 @@ class Ally {
 }
 
 const SQUAD_NAMES = [
-  "MARA", "JAX", "SABLE", "ROOK", "NOVA", "HALO", "WRAITH", "BISHOP",
+  "DAVID", "JAX", "SABLE", "ROOK", "NOVA", "HALO", "WRAITH", "BISHOP",
   "KESTREL", "DOC", "TALON", "VEGA", "ORION", "ECHO", "CORVUS", "NIX",
   "STRAY", "HEX", "MOTH", "GRAVE"
 ];
-// The Captain plus Mara; no other AI squadmates.
+// The Captain plus David; no other AI squadmates.
 const SQUAD_LIMIT = 1;
 const VILLAIN_LINES = [
   "Every soldier you kill is a neighbour you failed to save.",
@@ -1580,7 +1586,10 @@ export class EnemyManager {
       this.scene.remove(a.model.group);
     }
     this.allies = [];
-    const saved = Array.isArray(names) ? names.slice(0, SQUAD_LIMIT) : [];
+    // Old saves stored the ally as MARA; keep those runs intact.
+    const saved = (Array.isArray(names) ? names : [])
+      .map(n => (n === "MARA" ? "DAVID" : n))
+      .slice(0, SQUAD_LIMIT);
     const list = saved.concat(SQUAD_NAMES.filter(n => !saved.includes(n))).slice(0, SQUAD_LIMIT);
     this.spawnSquad(list);
     for (const a of this.allies) a.health = a.maxHealth * 0.8;
@@ -1653,7 +1662,7 @@ export class EnemyManager {
       if (this.lastRegion && region !== this.lastRegion) {
         const zone = nearestZone(this.player.pos.x, this.player.pos.z).zone;
         this.hud.toast("ENTERING " + zone.regionName, zone.regionLabel + " // NATIONAL ROUTE 9", "amber");
-        this.hud.comms("MARA", `${zone.regionName}. ${maraLine("region")}`, 5200);
+        this.hud.comms("DAVID", `${zone.regionName}. ${davidLine("region")}`, 5200);
       }
       this.lastRegion = region;
     }
@@ -1774,7 +1783,7 @@ export class EnemyManager {
         `CLEAR ${next ? next.name.toUpperCase() : "THE CURRENT CHECKPOINT"} TO ADVANCE`,
         "red"
       );
-      this.hud.comms("MARA", "That sector is sealed until we take the current checkpoint. No shortcuts.", 4800);
+      this.hud.comms("DAVID", "That sector is sealed until we take the current checkpoint. No shortcuts.", 4800);
       this.audio.alarm();
     }
   }
@@ -1825,7 +1834,7 @@ export class EnemyManager {
       );
       this.hud.toast("TRAINING ENGAGED", `${state.zone.name.toUpperCase()} // ${total} HOSTILES`, "green");
       this.hud.comms(
-        "MARA",
+        "DAVID",
         stage === 1
           ? "Move with WASD, aim with the mouse, fire with LMB, reload with R. Four hostiles. Clear the field, Captain."
           : "Second drill. Grenades with G, knife with X, and use the crates for cover. Six hostiles. Keep moving.",
@@ -1847,7 +1856,7 @@ export class EnemyManager {
         false
       );
       this.hud.toast("CHECKPOINT ENGAGED", `${state.zone.name.toUpperCase()} // ${total} MIND-CONTROLLED`, "amber");
-      this.hud.comms("MARA", maraLine("engage", { n: total }), 6200);
+      this.hud.comms("DAVID", davidLine("engage", { n: total }), 6200);
     }
     if (state.zone.index % 5 === 4 && state.zone.index >= 2) {
       setTimeout(() => this.hud.comms("DIRECTOR VEX", VILLAIN_LINES[(state.zone.index / 5 | 0) % VILLAIN_LINES.length], 7000), 800);
@@ -2011,7 +2020,7 @@ export class EnemyManager {
       captain ? "CAPTAIN VOSS // 3,400 INTEGRITY" : "DIRECTOR VEX // 7,800 INTEGRITY",
       "red"
     );
-    this.hud.comms("MARA", maraLine("boss"), 6200);
+    this.hud.comms("DAVID", davidLine("boss"), 6200);
     for (let i = 0; i < (captain ? 6 : 10); i++) this.spawnGuard(zone.index);
 
     // Vex keeps two elite praetorians at his shoulder in addition to the wave.
@@ -2199,7 +2208,7 @@ export class EnemyManager {
     if (captain) {
       this.hud.banner("CHORUS HAND", "CAPTAIN VOSS IS DEAD", "INNER GATE OPEN // THE DIRECTOR WAITS", true);
       this.hud.toast("COMMAND SEVERED", "CAPTAIN VOSS ELIMINATED", "green");
-      this.hud.comms("MARA", "Voss is down. The inner gate is opening. Vex is next.", 6000);
+      this.hud.comms("DAVID", "Voss is down. The inner gate is opening. Vex is next.", 6000);
       this.audio.zoneClear();
       if (this.pickups) {
         const y = this.world.surfaceY(state.zone.x + 4, state.zone.z + 4);
@@ -2232,12 +2241,12 @@ export class EnemyManager {
     this.hud.toast("CHECKPOINT CLEARED", `${state.zone.id} / 35 // ${state.zone.name.toUpperCase()}`, "green");
     if (state.zone.index === 0) {
       this.hud.banner("STAGE 1 CLEAR", "THE BEGINNING", "NEXT: STAGE 2 // GRENADES, KNIFE, COVER", true);
-      this.hud.comms("MARA", "Good. Next drill: grenades with G, the knife with X, and use cover. Six hostiles this time.", 8600);
+      this.hud.comms("DAVID", "Good. Next drill: grenades with G, the knife with X, and use cover. Six hostiles this time.", 8600);
     } else if (state.zone.index === 1) {
       this.hud.banner("TRAINING COMPLETE", "THE BEGINNING", "HARROW FIELDS UNLOCKED // THE CAMPAIGN BEGINS", true);
-      this.hud.comms("MARA", "Training's done, Captain. Harrow Fields is live. Everything from here is the real war.", 8600);
+      this.hud.comms("DAVID", "Training's done, Captain. Harrow Fields is live. Everything from here is the real war.", 8600);
     } else {
-      this.hud.comms("MARA", maraLine("clear", { count: this.clearedCount }), 6200);
+      this.hud.comms("DAVID", davidLine("clear", { count: this.clearedCount }), 6200);
     }
     this.audio.zoneClear();
     this.updateNext();
@@ -2289,7 +2298,7 @@ export class EnemyManager {
       false
     );
     this.hud.toast("BATTLE REPLAY", `${state.zone.name.toUpperCase()} // ${total} MIND-CONTROLLED`, "amber");
-    this.hud.comms("MARA", "Ready? Let's go.", 6200);
+    this.hud.comms("DAVID", "Ready? Let's go.", 6200);
     if (state.zone.isBoss) this.spawnBoss(state);
     return true;
   }
@@ -2357,7 +2366,7 @@ export class EnemyManager {
     for (const a of this.allies) {
       if (a.downed && Math.hypot(a.pos.x - p.x, a.pos.z - p.z) < 4.6) {
         a.revive(0.55);
-        this.hud.toast("SQUAD LINK", `${a.name} BACK ON HER FEET`, "cyan");
+        this.hud.toast("SQUAD LINK", `${a.name} BACK ON HIS FEET`, "cyan");
         this.audio.pickup(true);
         return true;
       }

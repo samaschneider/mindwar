@@ -6,7 +6,7 @@
 import * as THREE from "three";
 import { createSoldier, Enemy } from "./enemies.js";
 import { net } from "./net.js";
-import { maraLine } from "./mara.js";
+import { davidLine } from "./david.js";
 import { vexLine } from "./vex.js";
 import { ZONE_COUNT } from "./zones.js";
 
@@ -105,8 +105,8 @@ class CoopClient {
     this.puppets = new Map();
     this.presence = [];
     this.latestSnapshot = null;
-    this.latestMara = null;
-    this.maraPuppet = null;
+    this.latestDavid = null;
+    this.davidPuppet = null;
     this.playerTimer = 0;
     this.snapTimer = 0;
     this.deps = null;
@@ -367,9 +367,9 @@ class CoopClient {
     const seen = new Set();
     this.briefLines = [];
     for (let i = 0; i < 4; i++) {
-      let line = maraLine("intro");
+      let line = davidLine("intro");
       let guard = 0;
-      while (seen.has(line) && guard++ < 12) line = maraLine("intro");
+      while (seen.has(line) && guard++ < 12) line = davidLine("intro");
       seen.add(line);
       this.briefLines.push(line);
     }
@@ -582,7 +582,7 @@ class CoopClient {
     net.on("snap", msg => {
       if (this.role !== "client") return;
       this.latestSnapshot = msg.e || [];
-      this.latestMara = msg.m || null;
+      this.latestDavid = msg.m || null;
       this.deps.enemies.kills = Number(msg.k) || 0;
       const active = this.deps.enemies.states[this.deps.enemies.activeIndex];
       if (active) active.killed = Number(msg.c) || 0;
@@ -653,7 +653,7 @@ class CoopClient {
 
     const enemies = this.deps.enemies;
     enemies.netRole = this.role;
-    // Co-op is human players plus Mara. Waves start at the normal solo size
+    // Co-op is human players plus David. Waves start at the normal solo size
     // and gain one fifth per additional player; enemies are tougher and hit
     // harder, and checkpoint bonuses stack on top of that.
     const playerCount = Math.max(2, this.roomPlayers.length || 2);
@@ -706,10 +706,10 @@ class CoopClient {
     this.roomPlayers = msg.players || this.roomPlayers;
     this.renderPauseRoster();
     this.deps.onStart(this.role);
-    // Mara is host-authoritative and mirrored to clients in the snapshot.
-    if (this.isHost && !enemies.allies.some(a => a.name === "MARA")) {
+    // David is host-authoritative and mirrored to clients in the snapshot.
+    if (this.isHost && !enemies.allies.some(a => a.name === "DAVID")) {
       const p = this.deps.player.pos;
-      enemies.spawnAlly("MARA", p.x + 2.4, p.z + 2.4);
+      enemies.spawnAlly("DAVID", p.x + 2.4, p.z + 2.4);
     }
     if (this.isHost) {
       setTimeout(() => {
@@ -1031,7 +1031,7 @@ class CoopClient {
       `${String(name).toUpperCase()} // +${Math.round(this.dealBonus * 100)}% DAMAGE · -${Math.round(this.takeBonus * 100)}% TAKEN${zone ? ` // ${zone.name.toUpperCase()} SECURED` : ""}`,
       "green"
     );
-    this.deps.hud.comms("MARA", maraLine("upgrade"), 5200);
+    this.deps.hud.comms("DAVID", davidLine("upgrade"), 5200);
   }
 
   /* -------------------------------- sharing ------------------------------- */
@@ -1097,7 +1097,7 @@ class CoopClient {
       `${msg.name || "TEAMMATE"} // +${hp} HP · +${ammo} AMMO`,
       "green"
     );
-    this.deps.hud.comms("MARA", maraLine("share"), 4200);
+    this.deps.hud.comms("DAVID", davidLine("share"), 4200);
     this.deps.enemies.effects?.burst(
       player.pos.clone().setY(player.pos.y + 1.2), 0x7dffb0, 8, 2, 6
     );
@@ -1146,7 +1146,7 @@ class CoopClient {
     this.reviveTargetId = null;
     this.deps.player.dead = false;
     this.deps.onPlayerRevived?.();
-    this.deps.hud.comms("MARA", maraLine("revived"), 5200);
+    this.deps.hud.comms("DAVID", davidLine("revived"), 5200);
     if (this.isHost) {
       setTimeout(() => {
         if (this.active && !this.downed) this.vex("revived", who);
@@ -1213,16 +1213,16 @@ class CoopClient {
           ]);
         }
         const active = enemies.states[enemies.activeIndex];
-        const mara = enemies.allies.find(a => a.name === "MARA");
+        const david = enemies.allies.find(a => a.name === "DAVID");
         net.sendSnapshot({
           e: list,
           k: enemies.kills,
           c: active ? active.killed : 0,
-          m: mara ? [
-            r2(mara.pos.x), r2(mara.pos.y), r2(mara.pos.z),
-            r2(mara.model.group.rotation.y),
-            Math.round(mara.health),
-            mara.downed ? 1 : 0
+          m: david ? [
+            r2(david.pos.x), r2(david.pos.y), r2(david.pos.z),
+            r2(david.model.group.rotation.y),
+            Math.round(david.health),
+            david.downed ? 1 : 0
           ] : null
         });
       }
@@ -1373,53 +1373,53 @@ class CoopClient {
     enemies.boss = boss;
     if (!boss) enemies.hud.hideBoss();
 
-    this.updateMaraPuppet(dt);
+    this.updateDavidPuppet(dt);
   }
 
-  updateMaraPuppet(dt) {
+  updateDavidPuppet(dt) {
     const { enemies, scene } = this.deps;
-    const data = this.latestMara;
+    const data = this.latestDavid;
     if (!data) {
-      if (this.maraPuppet) {
-        scene.remove(this.maraPuppet.model.group);
-        const index = enemies.allies.indexOf(this.maraPuppet);
+      if (this.davidPuppet) {
+        scene.remove(this.davidPuppet.model.group);
+        const index = enemies.allies.indexOf(this.davidPuppet);
         if (index >= 0) enemies.allies.splice(index, 1);
-        this.maraPuppet = null;
+        this.davidPuppet = null;
       }
       return;
     }
-    if (!this.maraPuppet) {
-      this.maraPuppet = enemies.spawnAlly("MARA", data[0], data[2]);
-      this.maraPuppet.networkPuppet = true;
-      this.maraPuppet.model.group.position.set(data[0], data[1], data[2]);
+    if (!this.davidPuppet) {
+      this.davidPuppet = enemies.spawnAlly("DAVID", data[0], data[2]);
+      this.davidPuppet.networkPuppet = true;
+      this.davidPuppet.model.group.position.set(data[0], data[1], data[2]);
     }
-    const mara = this.maraPuppet;
+    const david = this.davidPuppet;
     const k = 1 - Math.exp(-dt * 12);
-    const oldX = mara.pos.x;
-    const oldZ = mara.pos.z;
-    mara.pos.x += (data[0] - mara.pos.x) * k;
-    mara.pos.y += (data[1] - mara.pos.y) * k;
-    mara.pos.z += (data[2] - mara.pos.z) * k;
-    mara.health = data[4];
-    mara.downed = !!data[5];
-    mara.model.group.position.copy(mara.pos);
-    mara.model.group.rotation.y = data[3];
-    if (mara.downed) {
-      mara.model.group.position.y -= 0.5;
-      mara.model.group.rotation.z = -1.2;
+    const oldX = david.pos.x;
+    const oldZ = david.pos.z;
+    david.pos.x += (data[0] - david.pos.x) * k;
+    david.pos.y += (data[1] - david.pos.y) * k;
+    david.pos.z += (data[2] - david.pos.z) * k;
+    david.health = data[4];
+    david.downed = !!data[5];
+    david.model.group.position.copy(david.pos);
+    david.model.group.rotation.y = data[3];
+    if (david.downed) {
+      david.model.group.position.y -= 0.5;
+      david.model.group.rotation.z = -1.2;
     } else {
-      mara.model.group.rotation.z = 0;
-      const speed = Math.hypot(mara.pos.x - oldX, mara.pos.z - oldZ) / Math.max(dt, 0.001);
+      david.model.group.rotation.z = 0;
+      const speed = Math.hypot(david.pos.x - oldX, david.pos.z - oldZ) / Math.max(dt, 0.001);
       if (speed > 0.5) {
-        mara.walk = (mara.walk || 0) + dt * Math.min(speed, 10) * 2.7;
-        const swing = Math.sin(mara.walk) * 0.5;
-        mara.model.parts.legL.rotation.x = swing;
-        mara.model.parts.legR.rotation.x = -swing;
-        mara.model.parts.kneeL.rotation.x = Math.max(0, -Math.sin(mara.walk)) * 0.45;
-        mara.model.parts.kneeR.rotation.x = Math.max(0, Math.sin(mara.walk)) * 0.45;
+        david.walk = (david.walk || 0) + dt * Math.min(speed, 10) * 2.7;
+        const swing = Math.sin(david.walk) * 0.5;
+        david.model.parts.legL.rotation.x = swing;
+        david.model.parts.legR.rotation.x = -swing;
+        david.model.parts.kneeL.rotation.x = Math.max(0, -Math.sin(david.walk)) * 0.45;
+        david.model.parts.kneeR.rotation.x = Math.max(0, Math.sin(david.walk)) * 0.45;
       } else {
-        mara.model.parts.legL.rotation.x *= 0.88;
-        mara.model.parts.legR.rotation.x *= 0.88;
+        david.model.parts.legL.rotation.x *= 0.88;
+        david.model.parts.legR.rotation.x *= 0.88;
       }
     }
   }

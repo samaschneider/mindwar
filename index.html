@@ -103,7 +103,7 @@
       <div id="prompt" class="hidden"><kbd>E</kbd><span id="prompt-text"></span></div>
 
       <div id="comms" class="hidden">
-        <div id="comms-speaker">MARA</div>
+        <div id="comms-speaker">DAVID</div>
         <div id="comms-line"></div>
       </div>
 
@@ -132,13 +132,12 @@
         <h1>MIND<span>WAR</span></h1>
         <div class="tagline">35 CHECKPOINTS. ONE WORLD. ONE CHECKPOINT AT A TIME.</div>
         <p class="brief">
-          Director Vex betrayed the nation. Under the <b>Chorus Protocol</b>, every citizen was
-          given a permanent implant — a self-contained leash that needs no signal and cannot
-          be removed. There is no cure and no rescue. You are Captain of <b>Echo Company</b>, the
-          soldiers who refused it. Fight north through a frozen nation, clear two training
-          stages and break all <b>33 strongholds</b>, destroy Captain Voss and put Vex in the ground.
-          The Chorus has sealed the nation checkpoint by checkpoint: clear each stronghold to unlock
-          the next sector, and end the war before the winter does.
+          Director Vex betrayed the nation. Under the Chorus Protocol, every citizen was given a
+          permanent mind control implant. You are a member of the remains of Echo Company, the 2
+          soldiers who refused it. Fight north through a frozen nation, clear two training stages
+          and break all 33 strongholds, destroy Captain Voss and put Vex in the ground. The Chorus
+          has sealed the nation checkpoint by checkpoint: clear each stronghold to unlock the next
+          sector, and end the war before the winter does.
         </p>
 
         <div class="stat-strip">
@@ -209,7 +208,7 @@
         <div class="intro-dialogue">
           <div class="intro-radio-head">
             <span class="intro-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            MARA // ECHO COMPANY
+            DAVID // ECHO COMPANY
           </div>
           <div id="intro-dialogue-lines" class="intro-dialogue-lines" aria-live="polite"></div>
           <div class="intro-dialogue-foot">
@@ -243,8 +242,7 @@
         <div class="eyebrow green">ECHO COMPANY // CAMPAIGN ARCHIVE</div>
         <h2>FIVE WORLDS</h2>
         <p class="brief">
-          Each world keeps its own checkpoints, kills, squad and position. Up to five can be
-          stored at once.
+          Each world keeps its own checkpoints, kills, squad and position. 5 saves can be stored at once.
         </p>
         <div id="campaign-slots" class="campaign-slots"></div>
         <div id="campaign-status" class="campaign-status"></div>
@@ -261,7 +259,7 @@
         <h2>FIGHT TOGETHER</h2>
         <p class="brief">
           Host a room and send the invite link, or join a friend's operation. Up to eight players
-          share the same campaign, enemy waves and checkpoint progression. Co-op deploys with Mara
+          share the same campaign, enemy waves and checkpoint progression. Co-op deploys with David
           as your only AI support, quadruples the enemy waves, makes every enemy tougher, and
           automatically grants the whole team +10% damage dealt and -5% damage taken after every
           battle.
@@ -311,7 +309,7 @@
     <div id="brief-screen" class="screen hidden">
       <div class="modal brief-modal">
         <button id="btn-brief-exit" class="brief-exit" title="Leave the co-op room and return to the title screen">✕ EXIT</button>
-        <div class="eyebrow green">MARA // PRE-OP BRIEFING</div>
+        <div class="eyebrow green">DAVID // PRE-OP BRIEFING</div>
         <h2>OPERATION BREAKWATER</h2>
         <div class="brief-signal">
           <span class="intro-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
@@ -406,7 +404,7 @@
             <div class="legend-row"><i class="dot locked"></i> LOCKED CHECKPOINT</div>
             <div class="legend-row"><i class="dot red"></i> DIRECTOR</div>
             <div class="legend-row"><i class="dot white"></i> ECHO COMPANY</div>
-            <p>National Route 9 runs from Harrow County's farms, through Cedar's Vill, into Meridian. The Chorus seals every stronghold behind the one before it: clear the next checkpoint to unlock the following sector.</p>
+            <p>National Route 9 runs from Harrow County's farms, through Cedar's Vill, into Meridian. Clear the next checkpoint to unlock the following sector.</p>
             <p class="map-click-hint">Click the amber checkpoint to deploy. A green secured checkpoint opens travel and replay options: teleport and start the battle, teleport only, or start the battle where you are.</p>
             <div id="map-status" class="map-status"></div>
             <button id="btn-map-close" class="btn primary">CLOSE MAP <kbd>M</kbd></button>
@@ -421,17 +419,12 @@
         <div class="eyebrow green">SECURED CHECKPOINT</div>
         <h2 id="checkpoint-actions-name">CHECKPOINT</h2>
         <div id="checkpoint-actions-meta" class="battle-confirm-meta"></div>
-        <p class="brief">
-          Return to this battlefield. Replay the fight as soon as you arrive, travel quietly, or start the
-          battle from where you are.
-        </p>
         <div class="modal-actions stack">
           <button id="btn-checkpoint-both" class="btn primary">TELEPORT + START BATTLE <span>›</span></button>
           <button id="btn-checkpoint-travel" class="btn">TELEPORT ONLY</button>
           <button id="btn-checkpoint-battle" class="btn">START BATTLE NOW</button>
           <button id="btn-checkpoint-cancel" class="btn">CANCEL</button>
         </div>
-        <div class="hint">START BATTLE NOW begins the fight without moving you. Escape returns to the map.</div>
       </div>
     </div>
 
@@ -476,7 +469,7 @@
       <div class="modal danger-modal">
         <div class="eyebrow red">LINK LOST</div>
         <h2>ECHO COMPANY IS DOWN</h2>
-        <p class="brief">The Chorus closes in. The remains of your company pull you back.</p>
+        <p class="brief">Don't die, your allies are trying to rescue you.</p>
         <div class="modal-stats" id="death-stats"></div>
         <div class="modal-actions">
           <button id="btn-redeploy" class="btn primary">REDEPLOY AT LAST BEACON <span>›</span></button>
@@ -494,8 +487,7 @@
           The red sky breaks and the Director is gone. Vex is ash. The implants remain, but the man
           who gave the orders is dead; the Chorus has no one left to command it. The sky opens into
           free blue, and a colossal mountain comes gently down to rest on the earth. No one else
-          will ever answer to Vex again. The world is quiet — but somewhere north, a new signal is
-          waiting.
+          will ever answer to Vex again. The world is ready to heal.
         </p>
         <div class="modal-stats" id="victory-stats"></div>
         <div class="modal-actions">

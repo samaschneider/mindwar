@@ -3,7 +3,7 @@
 A complete 3D voxel open-world FPS campaign built with Three.js. One continuous, streamed
 voxel nation locked in winter. Two training stages and thirty-three strongholds. Roughly 1,420 **permanently**
 mind-controlled soldiers. Seven holdable weapons, a quick knife punch, frag grenades and a rocket
-launcher. Mara at your side, and no cap on health or ammunition.
+launcher. David at your side, and no cap on health or ammunition.
 
 Director Vex betrayed the nation. Under the Chorus Protocol, every citizen was given a permanent
 implant - a self-contained leash that needs no signal and cannot be removed. There is
@@ -21,7 +21,7 @@ npm run dev
 ```
 
 Or double-click `run.bat` in this folder. Vite prints a local URL
-(`http://127.0.0.1:5173`). A skippable **launch intro** plays first: read each Mara transmission
+(`http://127.0.0.1:5173`). A skippable **launch intro** plays first: read each David transmission
 and press **NEXT** to advance, then **ENTER** to reach the title. Add `?nointro` to jump straight to the title. Then click **DEPLOY ECHO COMPANY**, and
 the mouse will be captured. A production build is `npm run build` (output in `dist`);
 `npm start` builds and serves that output together with the co-op relay.
@@ -35,7 +35,7 @@ finale.
 1. Run the game and click **PLAY WITH OTHERS** on the title screen.
 2. **CREATE ROOM**, then send the six-character code or the invite link to your friends.
 3. Everyone joins, enters a nickname and clicks **READY UP**.
-4. The host clicks **START BRIEFING**, everyone reads Mara's briefing with **NEXT**, and clicks
+4. The host clicks **START BRIEFING**, everyone reads David's briefing with **NEXT**, and clicks
    **READY**. Only when every player is ready does the host's **START MISSION** button unlock;
    the host clicks it to deploy. The host cannot start alone.
 
@@ -69,7 +69,7 @@ Co-op notes:
 - The host must stay in the session. If the host leaves, the room closes and the clients return
   to the title screen.
 - The host **cannot start alone**. Every joined player clicks **READY UP** in the lobby, then the
-  host starts the **briefing**. Each player reads four Mara transmissions with **NEXT**, then clicks
+  host starts the **briefing**. Each player reads four David transmissions with **NEXT**, then clicks
   **READY** on the last one. A host-only **START MISSION** button appears in the briefing, disabled
   until every player has finished reading and clicked READY; the host clicks it to deploy. Clients
   see **WAITING FOR HOST TO START**. If the squad drops below two during the briefing, it cancels
@@ -80,7 +80,7 @@ Co-op notes:
 - The lobby **NICKNAME** is shown in the roster and above your soldier. Duplicate nicknames get a
   `-2`, `-3` suffix so players stay distinguishable.
 - Co-op progress is per-session and is never written to the single-player save.
-- Co-op deploys with **Mara as the only AI companion**. She is a tough support shooter:
+- Co-op deploys with **David, a young rifleman, as the only AI companion**. He is a tough support shooter:
   2,600 HP, faster reactions, strong accuracy and a steady rifle at about 1.6 times the damage
   of a normal ally.
 - Co-op is harder without flooding the map: each checkpoint starts at the **normal solo enemy
@@ -217,14 +217,14 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   four conscripts and teaches movement, aiming, firing and reloading; stage 2 fields six
   conscripts/riflemen and teaches grenades, the knife and using cover. The tutorial uses the title
   theme for exploration and the **first battle theme** for its fights, then hands off to Harrow
-  County. Mara follows but holds fire during both stages, so the player clears them. The
+  County. David follows but holds fire during both stages, so the player clears them. The
   campaign then runs 33 live battles: 20 hostiles at Harrow Fields, rising to 41 at
   Voss's Gate and 47 at the Director's tower. The Army of the Chorus totals about 1,423 soldiers,
   spawned in waves.
-- **Radio story in three acts**: Mara, Vex and Voss carry a serialised story through the 35
+- **Radio story in three acts**: David, Vex and Voss carry a serialised story through the 35
   checkpoints. Key transmissions play as sequential HUD radio calls after major gates, under a
   short Act banner, without pausing or asking for input; ordinary clears stay in the HUD radio.
-  The battle confirmation includes a Mara briefing, and co-op receives the same beats as radio.
+  The battle confirmation includes a David briefing, and co-op receives the same beats as radio.
 - **Post-credits signal**: after the mountain settles, choosing **WALK THE PEACE** opens a new
   unsecured channel. **Colonel Wren** reveals other groups who refused the Protocol and is
   gathering the free camps at the north relay to rebuild, with a clear sequel hook.
@@ -302,18 +302,18 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
 ![Longshot 4.0x optic](shots/mindwar/08_scope.png)
 
 - **Launch cinematic**: a short descending camera flyover with the MINDWAR title reveal and three
-  of Mara's intro radio lines, shown one at a time with a live waveform animation. Each line waits for
+  of David's intro radio lines, shown one at a time with a live waveform animation. Each line waits for
   the **NEXT** button (the last one reads **ENTER**), so nothing advances on a timer; **SKIP INTRO**
   and invite links / `?nointro` bypass it.
 - **Player power fantasy**: 1,000 starting integrity versus 58-250 HP soldiers, and weapons
   that one-shot or two-shot body targets. Health and reserve ammunition pickups have **no cap**.
-- **Mara at your side**: Echo Company deploys with Mara as your only AI squadmate.
-  She follows, takes cover, shoots independently, goes down, and can be revived with `E`.
-  Mara has 2,600 HP, faster target acquisition, a higher rate of fire, decent accuracy and
-  headshot-capable damage. She engages out to 36 m, carries a 20-round magazine and pauses to
-  reload when it runs dry. She deliberately holds fire on untouched enemies farther than 22 m
+- **David at your side**: Echo Company deploys with David, a young rifleman, as your only AI squadmate.
+  He follows, takes cover, shoots independently, goes down, and can be revived with `E`.
+  David has 2,600 HP, faster target acquisition, a higher rate of fire, decent accuracy and
+  headshot-capable damage. He engages out to 36 m, carries a 20-round magazine and pauses to
+  reload when it runs dry. He deliberately holds fire on untouched enemies farther than 22 m
   from the player and only helps with them after someone has damaged them, giving the player
-  first contact. She also leaves a nearly-dead enemy the Captain has already hit
+  first contact. He also leaves a nearly-dead enemy the Captain has already hit
   (below 40% health within the last 5 s) for the Captain to finish. The HUD shows the full
   headcount and collapses excess cards into a +N summary.
 - **Climbable ladders**: every building has a metal wall ladder on the outside of one wall.
@@ -419,7 +419,7 @@ descending mountain:
 | File | Role |
 | --- | --- |
 | `src/main.js` | Renderer, red/blue sky lighting, game states, input, campaign flow, save/continue, menus, light/mountain finale |
-| `src/story.js` | Region briefings and the three-act Mara/Vex/Voss radio story |
+| `src/story.js` | Region briefings and the three-act David/Vex/Voss radio story |
 | `src/achievements.js` | Global 15-entry achievement tracker, milestones and persistence |
 | `src/world.js` | Chunk generation, winter block atlas, textured meshing, regional terrain, roads, roofs, trees, beacons, snowfall, collision, voxel raycasts |
 | `src/zones.js` | National route, regional road network, 35 checkpoints, farms/suburbs/city props and spawn layout |
@@ -524,8 +524,8 @@ The game was driven in Chromium at 1600 x 900 during development:
 - knife punch arc verified: a close punch killed a conscript instantly;
 - grenade fuse/projectile behaviour verified, and a direct bazooka rocket hit killed a
   150 HP breacher;
-- two-strong starting squad verified: Echo Company deployed Mara as the only ally, the HUD showed
-  "2 STRONG", and she was revivable;
+- two-strong starting squad verified: Echo Company deployed David as the only ally, the HUD showed
+  "2 STRONG", and he was revivable;
 - enemy vision verified front/back: a target in the forward cone was acquired, while the same
   target behind an unaware enemy was not;
 - damage reaction verified: enemies immediately target the shooter after being hit, flinch,
@@ -573,9 +573,9 @@ The game was driven in Chromium at 1600 x 900 during development:
   buttons switched modes and levels (2.0/2.0/2.0/3.2/1.7/1.7/1.85), the NOW PLAYING panel showed
   the matching theme text, and title/battle/battle2 rotations update live with each variant;
 - story layer verified: after The Beginning II the ACT I / HARROW COUNTY banner appeared and the
-  Mara and Vex lines played in sequence through the HUD radio without pausing; Harrow Fields
+  David and Vex lines played in sequence through the HUD radio without pausing; Harrow Fields
   played its two lines about eight seconds apart, the game stayed in `playing`, and no story
-  popup or NEXT button existed; a pre-battle confirmation still showed the Mara briefing for
+  popup or NEXT button existed; a pre-battle confirmation still showed the David briefing for
   Mill Creek, and co-op routes the same beats through HUD radio; dialogue now carries the control
   theme through the Protocol and his orders instead of repeating implant exposition, with explicit
   implant references left to the title brief and the victory screen;
@@ -586,7 +586,7 @@ The game was driven in Chromium at 1600 x 900 during development:
   and a full milestone run (25 headshots, 10 knife/grenade/sniper kills, 5 bazooka kills, a 150 m
   kill, 11 checkpoints, Vex and a revive) unlocked 15/15, which survived a reload;
 - post-credits signal verified: clicking WALK THE PEACE played the EPILOGUE / THE NEXT SIGNAL
-  banner and the Mara / Colonel Wren radio sequence, naming the free camps and the north relay
+  banner and the David / Colonel Wren radio sequence, naming the free camps and the north relay
   rebuild without console errors;
 - threat levels verified: Nightmare applied 2.5x enemy count, 2.13x damage, 1.88x AI health and a
   30-alive cap in the tutorial zone; Veteran applied 1.81x count, 1.63x damage, 1.56x AI health
@@ -615,7 +615,7 @@ The game was driven in Chromium at 1600 x 900 during development:
   arrangement in its NOW PLAYING panel;
 - 35-checkpoint tutorial verified: The Beginning deployed four conscripts in stage 1 and six in
   stage 2, showed the title theme between fights, used the first battle theme for both battles,
-  made Mara hold fire so the player cleared them, taught
+  made David hold fire so the player cleared them, taught
   movement/fire/reload and then grenades/knife/cover, and handed off to a normal 118 BPM Harrow
   Fields battle;
 - v1 save migration verified: old cleared indices were shifted by two and the two training stages
@@ -642,12 +642,12 @@ The game was driven in Chromium at 1600 x 900 during development:
 - friendly fire verified: a host shot hit a client and dropped their health, a client shot hit the
   host, and, in solo, a stray shot damaged an AI squadmate; friendly hits do not count as enemy
   kills;
-- launch intro verified: the descending camera and three random Mara radio lines play while the
+- launch intro verified: the descending camera and three random David radio lines play while the
   title screen is hidden; every line stayed put until NEXT was pressed (no auto-advance after a
   timed wait), the last line showed ENTER and opened the title, SKIP INTRO worked,
   `?nointro`/invite links bypassed it, and there were no console errors;
 - co-op lobby and briefing verified: the host could not start alone, the start stayed disabled
-  until the joining player clicked READY UP, the briefing showed four Mara transmissions with a
+  until the joining player clicked READY UP, the briefing showed four David transmissions with a
   working NEXT button and READY on the last line, the host's START MISSION button stayed disabled
   until the client was ready and then started both players, the client did not get the button and
   saw WAITING FOR HOST TO START, and both players deployed together; a duplicate nickname was
@@ -655,7 +655,7 @@ The game was driven in Chromium at 1600 x 900 during development:
   became `HOST-NICK-2`);
 - co-op Vex transmissions verified: the host broadcasts the deployment taunt to every player, and
   the downed/revived moments are sent to the team with the affected player's nickname;
-- co-op difficulty and support verified: Mara was the only AI ally, checkpoint totals scale
+- co-op difficulty and support verified: David was the only AI ally, checkpoint totals scale
   1.2x/1.6x/2.4x for 2/4/8 players, enemy health and damage multipliers are 1.75x/1.4x,
   health/ammo sharing routed
   between clients, the
@@ -669,21 +669,21 @@ The game was driven in Chromium at 1600 x 900 during development:
 - co-op difficulty totals verified: after a host switch from Recruit to Nightmare, the guest's
   hostile total rose from 3 to 8 and its objective line read `HOSTILES REMAINING 4 OF 8` at four
   kills, with the host's exact multipliers carried in the mode event;
-- Mara verified as an expert ally: 2,600 HP, expert flag active, 0.012 spread, 36 m engagement
+- David verified as an expert ally: 2,600 HP, expert flag active, 0.012 spread, 36 m engagement
   range, 20 base rifle damage, a 20-round magazine with a 2.0 s reload, a 0.75-1.0 s fire interval,
-  a 1.0-1.5 s reaction delay before opening fire, and the ally line-of-sight gate now lets her
+  a 1.0-1.5 s reaction delay before opening fire, and the ally line-of-sight gate now lets him
   engage instead of holding fire; host-authoritative and mirrored to clients as a single network
   puppet;
-- Mara's support behaviour verified: a full-health target 30 m from the player was ignored until
-  damaged, and she only opened fire after the reaction delay;
-- ally fire rebalanced and verified: Mara at 24 m hit about 89% with few headshots after the
+- David's support behaviour verified: a full-health target 30 m from the player was ignored until
+  damaged, and he only opened fire after the reaction delay;
+- ally fire rebalanced and verified: David at 24 m hit about 89% with few headshots after the
   spread/aim change; riflemen stop acquiring targets past 40 m;
-- ally damage share verified: Mara dealt about 22 DPS over a 6 s test after the support rebalance
+- ally damage share verified: David dealt about 22 DPS over a 6 s test after the support rebalance
   (down from roughly 83 DPS, and 1,000 DPS before the earlier cuts), so the player gets most of
   the damage and the kills;
-- kill-claim verified: a low-health enemy the player had just damaged was ignored by Mara and
+- kill-claim verified: a low-health enemy the player had just damaged was ignored by David and
   left alive for the player to finish;
-- ally reload verified: Mara fired a 20-round magazine empty, entered the 2.0 s reload and came
+- ally reload verified: David fired a 20-round magazine empty, entered the 2.0 s reload and came
   back with a full magazine; Jax uses a 24-round magazine and a 2.8 s reload on the same path;
 - hold-E player revive verified end to end: host downed, client held E for 2.5 s, host returned to
   play at 400 HP with the downed screen closed;
@@ -691,7 +691,7 @@ The game was driven in Chromium at 1600 x 900 during development:
   12 m of the Director), plus the existing wave and summons;
 - first-person gun and knife rigs verified with zero texture maps; the view models use flat
   untextured colours;
-- Mara's radio pool verified across intro, co-op, region, engage, clear, low-health, downed,
+- David's radio pool verified across intro, co-op, region, engage, clear, low-health, downed,
   revived, share, upgrade and boss categories with non-repeating random lines;
 - controller support is visibly marked **UNDER DEVELOPMENT** and disabled; gamepad input is
   ignored entirely, so a connected third-party controller cannot auto-fire or move the player;

@@ -51,7 +51,7 @@ export const ZONE_NAMES = [
 ];
 
 export const ZONE_FLAVOUR = [
-  "Mara's first drill. Move, aim and clear the training field.",
+  "David's first drill. Move, aim and clear the training field.",
   "Second drill. Grenades, the knife and keeping your squad alive.",
   "Wheat fields all the way to the horizon. The Chorus pays well for grain.",
   "A mill town that never got its harvest in.",

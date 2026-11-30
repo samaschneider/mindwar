@@ -8,7 +8,7 @@ import { HUD } from "./hud.js";
 import { AudioEngine } from "./audio.js";
 import { ZONES, ZONE_COUNT, nearestZone } from "./zones.js";
 import { coop } from "./coop.js";
-import { maraLine } from "./mara.js";
+import { davidLine } from "./david.js";
 import { briefingFor, debriefFor, EPILOGUE_LINES } from "./story.js";
 import { AchievementTracker } from "./achievements.js";
 import { VehicleManager } from "./vehicles.js";
@@ -649,9 +649,9 @@ function buildIntroDialogue() {
   introLines = [];
   const seen = new Set();
   for (let i = 0; i < INTRO_LINE_COUNT; i++) {
-    let line = maraLine("intro");
+    let line = davidLine("intro");
     let guard = 0;
-    while (seen.has(line) && guard++ < 12) line = maraLine("intro");
+    while (seen.has(line) && guard++ < 12) line = davidLine("intro");
     seen.add(line);
     introLines.push(line);
     const el = document.createElement("div");
@@ -702,8 +702,8 @@ function startCoopOperation(role) {
   audio.setMusicDucked(false);
   hud.banner(
     "CO-OP OPERATION",
-    "HUMAN SQUAD + MARA",
-    "MARA PROVIDES AI FIRE SUPPORT // F SHARES SUPPLIES // FIELD REFITS AFTER EACH CHECKPOINT",
+    "HUMAN SQUAD + DAVID",
+    "DAVID PROVIDES AI FIRE SUPPORT // F SHARES SUPPLIES // FIELD REFITS AFTER EACH CHECKPOINT",
     false
   );
   hud.toast(
@@ -712,8 +712,8 @@ function startCoopOperation(role) {
     "green"
   );
   hud.comms(
-    "MARA",
-    `${maraLine("coop")} Hold E near a downed teammate to revive them.`,
+    "DAVID",
+    `${davidLine("coop")} Hold E near a downed teammate to revive them.`,
     9500
   );
   requestLock();
@@ -1334,7 +1334,7 @@ function newOperation() {
   hud.hideBoss();
   hud.setPrompt(null);
   hud.banner("OPERATION BREAKWATER", "ECHO COMPANY", "2-MAN SQUAD // ONE CONTINUOUS SPRAWL", false);
-  hud.comms("MARA", maraLine("intro"), 7600);
+  hud.comms("DAVID", davidLine("intro"), 7600);
   setTimeout(() => {
     if (state === "playing") hud.comms("DIRECTOR VEX", "Echo Company. A handful of free minds in my nation. How delightfully temporary.", 7600);
   }, 7600);
@@ -1352,7 +1352,7 @@ function continueOperation(save) {
   }
   enemies.setPlayer(player);
   enemies.applyCleared(save.cleared);
-  enemies.restoreAllies(Array.isArray(save.allies) && save.allies.length ? save.allies : ["MARA", "JAX"]);
+  enemies.restoreAllies(Array.isArray(save.allies) && save.allies.length ? save.allies : ["DAVID"]);
   enemies.kills = save.kills || 0;
   enemies.updateNext();
   enemies.updateHud();
@@ -1372,7 +1372,7 @@ function continueOperation(save) {
   hud.hideBoss();
   hud.setPrompt(null);
   hud.banner("OPERATION RESTORED", "ECHO COMPANY", `${save.cleared.length} / 35 CHECKPOINTS SECURED`, true);
-  hud.comms("MARA", `Back on the net, Captain. ${save.cleared.length} of 35 checkpoints dark. Vex knows we're still breathing.`, 6400);
+  hud.comms("DAVID", `Back on the net, Captain. ${save.cleared.length} of 35 checkpoints dark. Vex knows we're still breathing.`, 6400);
   saveGame();
 }
 
@@ -1748,7 +1748,7 @@ function openBattleConfirm(index, { replay = false } = {}) {
   const copy = $("battle-confirm-copy");
   if (copy) {
     if (replay) {
-      copy.textContent = "Replay this secured checkpoint? The fight is real, but checkpoint progression, rewards and story stay exactly as they are.";
+      copy.textContent = "Replay this secured checkpoint?";
     } else {
       const brief = briefingFor(zoneState.zone);
       copy.textContent = brief || "Deploy into this stronghold now?";
@@ -1980,7 +1980,7 @@ function playerDowned() {
   $("downed-screen").classList.remove("hidden");
   $("downed-timer").textContent = "30";
   const line = $("downed-line");
-  if (line) line.textContent = maraLine("downed");
+  if (line) line.textContent = davidLine("downed");
   const vex = $("downed-vex");
   if (vex) vex.textContent = "";
 }
@@ -2045,7 +2045,7 @@ function redeploy() {
   audio.setMusicDucked(false);
   gameStarted = true;
   hud.setHealth(player.health);
-  hud.comms("MARA", "We pulled you back. The checkpoint's still hot, Captain. Finish it.", 5200);
+  hud.comms("DAVID", "We pulled you back. The checkpoint's still hot, Captain. Finish it.", 5200);
   requestLock();
   saveGame();
 }
@@ -2791,7 +2791,7 @@ function animate(now = performance.now()) {
     input.reloadPressed = false;
     if (player.health <= 300 && !lowHealthWarned) {
       lowHealthWarned = true;
-      hud.comms("MARA", maraLine("lowHealth"), 4200);
+      hud.comms("DAVID", davidLine("lowHealth"), 4200);
     } else if (player.health > 600) {
       lowHealthWarned = false;
     }

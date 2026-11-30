@@ -1,16 +1,16 @@
-﻿// Mara's radio pool. Every category has enough lines that repeat playthroughs
+﻿// David's radio pool. Every category has enough lines that repeat playthroughs
 // do not sound like the same mission brief over and over.
 
 const LINES = {
   intro: [
     "Echo Company is on the ground, Captain. Thirty-three towers between us and Vex. No cure, no rescue, no retreat.",
-    "Radio check. Mara here. I kept the channel open through the Chorus network. Point me at the next gate.",
+    "Radio check. David here. I kept the channel open through the Chorus network. Point me at the next gate.",
     "You made it out. What's left of Echo Company did. The rest are still wearing his orders. Let's make it count.",
     "I've marked every stronghold on your map. Clear one, the next one opens. Simple. Brutal. Ours.",
     "The Captain is awake. Good. I was starting to think I would have to fight this war alone.",
     "Listen to me. Vex put the Protocol in every citizen, but he never got it into us. We take the garrisons one at a time.",
     "I've got your back and a rifle with your name on the stock. Let's move before the snow gets thicker.",
-    "Echo Company, this is Mara. I run the guns, the radios and the bad ideas. Today we only need the guns."
+    "Echo Company, this is David. I run the guns, the radios and the bad ideas. Today we only need the guns."
   ],
   coop: [
     "No AI squad besides me on this channel. Just us, our rifles and whatever I can put between you and the Chorus.",
@@ -125,7 +125,7 @@ const LINES = {
 
 const lastPick = new Map();
 
-export function maraLine(category, vars = {}) {
+export function davidLine(category, vars = {}) {
   const pool = LINES[category];
   if (!pool || !pool.length) return "";
   let index = Math.floor(Math.random() * pool.length);
