@@ -131,7 +131,7 @@ const BEATS = {
   31: {
     lines: [
       { speaker: "DIRECTOR VEX", text: "I gave you a war you could win. Every gate, a breadcrumb. You never asked who set the table." },
-      { speaker: "MARA", text: "He is afraid. That is what this sounds like." }
+      { speaker: "MARA", text: "He fears you and the hope you have" }
     ]
   },
   33: {

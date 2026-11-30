@@ -6,11 +6,11 @@ const LINES = {
     "Echo Company. Four heartbeats in the snow. I can hear every one of them.",
     "So the Captain brought friends. Good. The Chorus has been hungry.",
     "You think numbers make you safe. I have a nation of minds. You have a handful of rifles.",
-    "Welcome to the sprawl. I have already counted the ways this ends.",
+    "Welcome to the sprawl. When I get ahold of you, you will suffer!",
     "More minds for the choir. How generous of you to volunteer."
   ],
   downed: [
-    "One of you is kneeling. I can feel the panic looking for a way in.",
+    "Ahh yes. the feel of fear. {name}, Pathetic",
     "{name} is down. Leave them, Captain. It will be easier for both of you.",
     "A wounded mind is such a noisy thing. I can almost taste it.",
     "Drag {name} back if you like. The Chorus remembers every hand that touches the dead.",
@@ -20,7 +20,7 @@ const LINES = {
     "You pulled them back. How stubborn. How temporary.",
     "The Chorus does not forget a mind. Neither do I.",
     "Another breath for {name}. Spend it wisely.",
-    "You cannot keep them. I have already heard the shape of their ending.",
+    "You cannot keep them. You will never succeed.",
     "A rescue. How sentimental. I will simply take them again."
   ]
 };

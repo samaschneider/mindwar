@@ -62,7 +62,7 @@ const LINES = {
     "Another garrison bites the snow. {count} strongholds ours.",
     "The Chorus lost this sector. Let's make it permanent. {count} of 35.",
     "Good hit. Bad odds. We're still standing. {count} secured.",
-    "I can hear the next checkpoint humming. {count} of 35. Keep moving.",
+    "Keep moving",
     "No survivors, no prisoners. Just a quieter map. {count} secured.",
     "Garrison down. That's one more name Vex has to answer for. {count} of 35."
   ],

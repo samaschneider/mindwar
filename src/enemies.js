@@ -1442,7 +1442,7 @@ const VILLAIN_LINES = [
   "Thirty-three gates. Thirty-three chances to kneel.",
   "Your little squad are cattle with rifles. They will die like the rest.",
   "The sprawl is a nervous system. I am its mind.",
-  "You are a loose thread in a very old tapestry.",
+  "You are like a loose thread in a tapestry.",
   "When you reach me, you will already be mine."
 ];
 const CLEAR_LINES = [
@@ -2289,7 +2289,7 @@ export class EnemyManager {
       false
     );
     this.hud.toast("BATTLE REPLAY", `${state.zone.name.toUpperCase()} // ${total} MIND-CONTROLLED`, "amber");
-    this.hud.comms("MARA", "Same field, same hostiles, Captain. Nothing at stake but the fight.", 6200);
+    this.hud.comms("MARA", "Ready? Let's go.", 6200);
     if (state.zone.isBoss) this.spawnBoss(state);
     return true;
   }
