@@ -6,7 +6,7 @@
 
 const REGION_BRIEFS = {
   beginning: [
-    "Training ground. Learn the rifle, Captain. I will keep the channel open.",
+    "Let's test you against these people first.",
     "Second drill. Grenades, the knife and cover. Six hostiles."
   ],
   farm: [
