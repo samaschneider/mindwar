@@ -39,6 +39,7 @@ export class Player {
     this.spawnPoint = new THREE.Vector3(0, 20, 0);
     this.spawnYaw = 0;
     this.totalDamageTaken = 0;
+    this.damageFilter = null;
     this.regen = { delay: 5, rate: 40, cap: 900 };
     this.timeSinceDamage = 0;
 
@@ -109,6 +110,8 @@ export class Player {
 
   damage(amount, source) {
     if (this.dead) return;
+    if (this.damageFilter) amount = Math.max(0, this.damageFilter(amount, source));
+    if (amount <= 0) return;
     if (amount > 0) this.timeSinceDamage = 0;
     this.health -= amount;
     this.totalDamageTaken += amount;

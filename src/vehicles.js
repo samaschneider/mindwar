@@ -30,13 +30,15 @@ const VEHICLE_TYPES = [
     id: "apc", name: "WARDEN APC", speed: 16, sprint: 23,
     body: MAT.apcBody, armor: MAT.apcArmor,
     fireDelay: 0.8, damage: 90, blast: 4.5, recoil: 0.008,
-    enemyDamage: 40, enemyBlast: 4.5, enemyFireDelay: 3.6
+    enemyDamage: 40, enemyBlast: 4.5, enemyFireDelay: 3.6,
+    hull: 750, absorb: 0.8
   },
   {
     id: "tank", name: "BREAKER TANK", speed: 12, sprint: 18,
     body: MAT.tankBody, armor: MAT.tankArmor,
     fireDelay: 1.6, damage: 240, blast: 7, recoil: 0.018,
-    enemyDamage: 65, enemyBlast: 6.5, enemyFireDelay: 4.8
+    enemyDamage: 65, enemyBlast: 6.5, enemyFireDelay: 4.8,
+    hull: 1400, absorb: 0.8
   }
 ];
 
@@ -137,6 +139,7 @@ export class VehicleManager {
     this.prevFire = false;
     this.lastBoundaryWarning = 0;
     this.time = 0;
+    this.player.damageFilter = (amount, source) => this.filterDamage(amount, source);
     this.spawn();
   }
 
@@ -175,7 +178,8 @@ export class VehicleManager {
       type, zone, pos: pos.clone(), group, muzzle,
       yaw: group.rotation.y, occupied: false,
       seat: new THREE.Vector3(0, index % VEHICLE_TYPES.length === 0 ? 1.2 : 1.35, 0.55),
-      enemyDriver: null, crewDead: false, fireTimer: 0
+      enemyDriver: null, crewDead: false, fireTimer: 0,
+      hull: type.hull, maxHull: type.hull, hullHitAt: -999, breached: false
     };
     this.vehicles.push(vehicle);
   }
@@ -204,6 +208,13 @@ export class VehicleManager {
     const state = this.enemies.states[zone.index];
     if (!state) return;
     const total = this.enemies.totalFor(state);
+    // Battles start fresh: captured hulls are repaired along with the crews.
+    for (const obj of this.vehicles) {
+      if (obj.zone.index !== zone.index) continue;
+      obj.hull = obj.maxHull;
+      obj.breached = false;
+      obj.hullHitAt = -999;
+    }
     for (const obj of [...this.vehicles, ...this.artillery]) {
       if (obj.zone.index !== zone.index) continue;
       if (obj.occupied) continue;
@@ -315,7 +326,11 @@ export class VehicleManager {
   }
 
   getPrompt() {
-    if (this.driving) return "LMB FIRE // E EXIT VEHICLE";
+    if (this.driving) {
+      const v = this.driving;
+      const pct = Math.round((v.hull / v.maxHull) * 100);
+      return `HULL ${pct}% // LMB FIRE // E EXIT VEHICLE`;
+    }
     const vehicle = this.nearestVehicle();
     return vehicle ? `E DRIVE ${vehicle.type.name}` : null;
   }
@@ -348,7 +363,7 @@ export class VehicleManager {
     this.cooldown = 0.55;
     this.fireCooldown = 0;
     this.prevFire = true;
-    this.hud.toast("VEHICLE ACQUIRED", `${vehicle.type.name} // WASD DRIVE // LMB FIRE // E EXIT`, "green");
+    this.hud.toast("VEHICLE ACQUIRED", `${vehicle.type.name} // HULL ${Math.round(vehicle.hull / vehicle.maxHull * 100)}% // WASD DRIVE // LMB FIRE // E EXIT`, "green");
     this.audio.ui();
   }
 
@@ -390,10 +405,39 @@ export class VehicleManager {
     this.hud.toast("BATTLEFIELD BOUNDARY", "VEHICLES STAY IN THE COMBAT ZONE", "red");
   }
 
+  filterDamage(amount, source) {
+    const v = this.driving;
+    if (!v || amount <= 0 || v.hull <= 0) return amount;
+    const absorbed = Math.min(v.hull, amount * (v.type.absorb ?? 0.8));
+    v.hull = Math.max(0, v.hull - absorbed);
+    v.hullHitAt = this.time;
+    if (this.time - (v.lastSpark || -99) > 0.14) {
+      v.lastSpark = this.time;
+      const hit = new THREE.Vector3(v.pos.x, v.pos.y + 0.9, v.pos.z);
+      this.effects.burst(hit, 0xffcf8a, 3, 2.4, 7);
+      this.audio.hit(false);
+    }
+    if (v.hull <= 0 && !v.breached) {
+      v.breached = true;
+      const hit = new THREE.Vector3(v.pos.x, v.pos.y + 1.0, v.pos.z);
+      this.effects.explosion(hit, 1.0);
+      this.audio.kill();
+      this.hud.toast("HULL BREACHED", `${v.type.name} // NO ARMOUR LEFT`, "red");
+    }
+    void source;
+    return amount - absorbed;
+  }
+
   update(dt, input) {
     this.time += dt;
     this.cooldown = Math.max(0, this.cooldown - dt);
     this.fireCooldown = Math.max(0, this.fireCooldown - dt);
+    for (const v of this.vehicles) {
+      if (v.hull < v.maxHull && this.time - v.hullHitAt > 7) {
+        v.hull = Math.min(v.maxHull, v.hull + 55 * dt);
+        if (v.hull >= v.maxHull) v.breached = false;
+      }
+    }
     this.updateCrews(dt);
     if (this.driving) {
       const v = this.driving;

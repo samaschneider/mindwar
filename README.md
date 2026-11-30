@@ -203,6 +203,10 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   you and fires its mounted cannon, and the artillery shells the field. Shoot the driver to
   **decommission** the vehicle, then press **E** to capture and drive it yourself; captured
   vehicles keep firing on the enemy. Driver kills count toward the checkpoint's hostile total.
+  While mounted the hull **absorbs 80% of incoming damage** (750 points on the Warden APC, 1,400
+  on the Breaker tank); only shots through the open hatch reach you, and the driving prompt shows
+  **HULL %**. A depleted hull no longer protects until it self-repairs after 7 seconds out of
+  combat, and hulls are restored at the start of each battle.
 - **The Beginning + 33 strongholds**: a new world deploys in the training yard. Two tutorial
   stages run before Harrow Fields. Stage 1 fields
   four conscripts and teaches movement, aiming, firing and reloading; stage 2 fields six
@@ -477,6 +481,12 @@ The game was driven in Chromium at 1600 x 900 during development:
   prompt, killing its driver freed it with `E DRIVE WARDEN APC`, and a crewed artillery piece fired
   and damaged the player for 103.6; resetting the battle cleared all crews without toast spam and
   reactivation spawned a fresh crew of 4;
+- vehicle armour verified: mounted, 100 incoming damage cost 20 health and 80 hull (750 → 670) and
+  the prompt read `HULL 89%`; a 75-damage hit cost 15 health and 60 hull; with 1 hull point left a
+  100-damage hit absorbed only that point and dealt 99 to the player, and with the hull at 0 the
+  next hit dealt the full 100; the hull repaired 550 points in 10 seconds out of combat, held at
+  300 inside the 7-second delay, and returned to 750 at battle start; on foot the same 100 damage
+  dealt the full 100;
 - five-world archive verified: starting WORLD 02 made it the active world and saved there, loading
   it restored that world, and clearing it left WORLD 01 untouched;
 - all 34 future checkpoints are marked LOCKED on the map at the start of a new operation;
