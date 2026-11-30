@@ -1978,7 +1978,16 @@ export class EnemyManager {
       }
     }
 
-    if (!pos) {
+    if (zone.mazeSpawns?.length) {
+      // The Fence maze keeps its reinforcements inside the corridors instead
+      // of letting them pile up behind the outer walls.
+      const p = this.player.pos;
+      const options = zone.mazeSpawns.filter(s => Math.hypot(s.x - p.x, s.z - p.z) > 14);
+      const pool = options.length ? options : zone.mazeSpawns;
+      const spot = pool[Math.floor(Math.random() * pool.length)];
+      pos = new THREE.Vector3(spot.x, this.world.surfaceY(spot.x, spot.z) + 0.02, spot.z);
+      roof = null;
+    } else if (!pos) {
       for (let i = 0; i < 10; i++) {
         const ang = Math.random() * Math.PI * 2;
         pos = this.world.spawnPointFor(zone, ang, Math.random() * 30, true);

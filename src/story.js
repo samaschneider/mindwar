@@ -25,20 +25,20 @@ const REGION_BRIEFS = {
     "Meridian is beyond this line. Everything here is meant to stop us."
   ],
   city: [
-    "Meridian. Vex's tower is on the skyline. The Chorus is thickest here.",
-    "The city is a maze with teeth. Every mind in it belongs to Vex.",
-    "Vex knows we are close. He will make this personal."
+    "This is all that is left between us and the heart of the operations. Just {count} left to go.",
+    "Let's show them what we've got!",
+    "Nearly there, just a few more"
   ]
 };
 
 const ZONE_BRIEFS = {
-  0: "Training ground. Four hostiles. Learn the rifle, Captain.",
-  1: "Second drill. Six hostiles. Grenades, knife, cover.",
-  2: "Harrow Fields. Eighteen hostiles. First real gate, Captain.",
-  10: "The Fence. Last farm before the suburbs. Vex's garrisons are massing behind it.",
-  22: "Ashmarket. The road into Meridian runs through this square.",
-  33: "Voss's Gate. Voss is inside. There is no way around him.",
-  34: "The Director's tower. Vex is waiting at the top."
+  0: "Take these guys out.",
+  1: "Good, you've just completed your first half of training. These guys should be a bit tougher.",
+  2: "Are you ready for your first real fight?",
+  10: "This fence is a maze designed to trap people trying to escape the city, I bet it was not intended that someone would try to break in.",
+  22: "The last checkpoint before we arrive at the heart of operations.",
+  33: "Voss's gate, we need to take him out to get the key to unlock the gate.",
+  34: "The Director, Vex is waiting for us to come."
 };
 
 export function briefingFor(zone, count = null) {
@@ -57,19 +57,19 @@ const BEATS = {
     chapter: "ACT I",
     title: "HARROW COUNTY",
     lines: [
-      { speaker: "DAVID", text: "Vex didn't need a broadcast. He put the Protocol in every citizen before anyone thought to ask what it was." },
-      { speaker: "DIRECTOR VEX", text: "I gave them certainty. A nation that cannot disagree. You should have taken my hand, Captain." }
+      { speaker: "DAVID", text: "Vex tricked everyone into taking a chip by telling half lies." },
+      { speaker: "DIRECTOR VEX", text: "They should have read the small print! Ha!" }
     ]
   },
   2: {
     lines: [
-      { speaker: "DAVID", text: "Harrow Fields is ours. They are still wearing his orders. They will never thank us for this." },
+      { speaker: "DAVID", text: "Your first real battle, and we did it!" },
       { speaker: "DIRECTOR VEX", text: "A field. You have taken a field. I have taken a nation!" }
     ]
   },
   5: {
     lines: [
-      { speaker: "DAVID", text: "The clinic here was one of his conversion houses. I watched my old squad go quiet in a room like this. There was no signal to cut. There was nothing to save." }
+      { speaker: "DAVID", text: "The chip was so trendy that people were fighting over it, and the lines there were so long, I tried to tell them, but they were not listening." }
     ]
   },
   8: {

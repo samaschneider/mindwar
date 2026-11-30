@@ -221,6 +221,11 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   campaign then runs 33 live battles: 20 hostiles at Harrow Fields, rising to 41 at
   Voss's Gate and 47 at the Director's tower. The Army of the Chorus totals about 1,423 soldiers,
   spawned in waves.
+- **The Fence maze**: checkpoint 11 (**The Fence**) is a braided 7 x 7 fence maze around the
+  beacon. Solid 4-block fence walls form switchback corridors, with a straight south corridor
+  linking the redeploy point to the checkpoint and gaps around the outer wall so waves can enter.
+  All of the checkpoint's reinforcements spawn inside the maze corridors, and two watchtowers give
+  the Chorus snipers a perch over the lanes.
 - **Radio story in three acts**: David, Vex and Voss carry a serialised story through the 35
   checkpoints. Key transmissions play as sequential HUD radio calls after major gates, under a
   short Act banner, without pausing or asking for input; ordinary clears stay in the HUD radio.
@@ -457,12 +462,16 @@ The game was driven in Chromium at 1600 x 900 during development:
 - sniper roof-clamp and repositioning verified over an 8-second observation: fixed roof height,
   aim/glint wind-up, firing and damage to the player;
 - 0 buildings intersect any road cell across all 35 zones;
-- denser regions verified across the 33 strongholds: 62 farm buildings (18 barns, 18
-  farmhouses, 9 silos, 8 sheds, 9 warehouses), 124 homes and 27 warehouses across the 9
-  suburbs, 227 blocks and 39 stores across the 12 city zones, and 8 hardened depot/shed buildings
-  across the 3 Warfront zones; there were 0 building-building overlaps, 0 road-cell intrusions and
-  0 centre-zone intrusions, and a 144-point farm ring sample at 135/165/200 m found 39 wheat or
-  crop cells;
+- denser regions verified across the 33 strongholds: 57 farm buildings (16 barns, 16
+  farmhouses, 8 silos, 7 sheds, 8 warehouses and 2 watchtowers), 124 homes and 27 warehouses
+  across the 9 suburbs, 227 blocks and 39 stores across the 12 city zones, and 8 hardened
+  depot/shed buildings across the 3 Warfront zones; there were 0 building-building overlaps, 0
+  road-cell intrusions and 0 centre-zone intrusions, and a 144-point farm ring sample at
+  135/165/200 m found 39 wheat or crop cells;
+- The Fence maze verified: checkpoint 11 (`The Fence`) replaced its farm buildings with 39 solid
+  fence-wall props forming a braided 7 x 7 maze, 49 enemy spawn cells inside the corridors and 2
+  watchtowers; the redeploy point, the straight south corridor and the beacon were all
+  collision-free, and 10 spawned enemies sat inside the maze with 0 wall collisions;
 - checkpoint locking verified: entering a future sector was clamped at 101.2 m from its
   centre and the red containment field appeared; after clearing the previous checkpoint the
   next checkpoint could be confirmed and started normally;

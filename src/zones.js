@@ -396,6 +396,7 @@ export const ZONES = centers.map((c, i) => {
   const total = coreIndex === CORE_ZONE_COUNT - 1 ? 44 : coreIndex === CORE_ZONE_COUNT - 2 ? 38 : 18 + Math.round(coreIndex * 1.5);
   const props = [];
   const spawnAngles = [];
+  const mazeSpawns = [];
 
   if (i < 2) {
     // Training yard: no buildings, just a few crates for cover and a short
@@ -497,7 +498,99 @@ export const ZONES = centers.map((c, i) => {
     return false;
   };
 
-  if (region === "farm") {
+  if (i === 10) {
+    // The Fence: a braided fence maze around the checkpoint. Walls are solid
+    // box props tagged `maze`, so they stand over the local roads and are not
+    // stripped by the final road-clearance pass.
+    const cells = 7;
+    const cell = 8;
+    const ox = Math.round(c.x - (cells * cell) / 2);
+    const oz = Math.round(c.z - (cells * cell) / 2);
+    const links = Array.from({ length: cells }, () =>
+      Array.from({ length: cells }, () => ({ n: false, s: false, e: false, w: false })));
+    const visited = Array.from({ length: cells }, () => Array(cells).fill(false));
+    const stack = [[3, 3]];
+    visited[3][3] = true;
+    while (stack.length) {
+      const [x, z] = stack[stack.length - 1];
+      const dirs = shuffle(r, [
+        [0, -1, "n", "s"],
+        [0, 1, "s", "n"],
+        [-1, 0, "w", "e"],
+        [1, 0, "e", "w"]
+      ]);
+      let moved = false;
+      for (const [dx, dz, a, b] of dirs) {
+        const nx = x + dx, nz = z + dz;
+        if (nx < 0 || nx >= cells || nz < 0 || nz >= cells || visited[nx][nz]) continue;
+        links[x][z][a] = true;
+        links[nx][nz][b] = true;
+        visited[nx][nz] = true;
+        stack.push([nx, nz]);
+        moved = true;
+        break;
+      }
+      if (!moved) stack.pop();
+    }
+    // Braid the maze so there are loops instead of dead ends.
+    for (let x = 0; x < cells; x++) {
+      for (let z = 0; z < cells; z++) {
+        if (x < cells - 1 && !links[x][z].e && r() < 0.3) {
+          links[x][z].e = true;
+          links[x + 1][z].w = true;
+        }
+        if (z < cells - 1 && !links[x][z].s && r() < 0.3) {
+          links[x][z].s = true;
+          links[x][z + 1].n = true;
+        }
+      }
+    }
+    // A straight south corridor keeps the redeploy point and the beacon linked.
+    for (let z = 3; z < cells; z++) {
+      links[3][z].s = true;
+      if (z + 1 < cells) links[3][z + 1].n = true;
+    }
+    // Cardinal entrances plus scattered side gaps for reinforcements.
+    links[3][cells - 1].s = true;
+    links[3][0].n = true;
+    links[0][3].w = true;
+    links[cells - 1][3].e = true;
+    for (let x = 0; x < cells; x++) {
+      if (r() < 0.3) links[x][0].n = true;
+      if (r() < 0.3) links[x][cells - 1].s = true;
+    }
+    for (let z = 0; z < cells; z++) {
+      if (r() < 0.3) links[0][z].w = true;
+      if (r() < 0.3) links[cells - 1][z].e = true;
+    }
+    const addFence = (x0, z0, sx, sz) => {
+      props.push({
+        kind: "box", x0, y0: 4, z0, sx, sy: 4, sz,
+        color: 33, top: 34, maze: true
+      });
+    };
+    for (let x = 0; x < cells; x++) {
+      for (let z = 0; z < cells; z++) {
+        const bx = ox + x * cell, bz = oz + z * cell;
+        if (!links[x][z].w) addFence(bx, bz, 1, cell);
+        if (!links[x][z].n) addFence(bx, bz, cell, 1);
+        if (x === cells - 1 && !links[x][z].e) addFence(bx + cell, bz, 1, cell);
+        if (z === cells - 1 && !links[x][z].s) addFence(bx, bz + cell, cell, 1);
+        mazeSpawns.push({ x: bx + cell / 2, z: bz + cell / 2 });
+      }
+    }
+    // Watchtowers give the Chorus snipers somewhere to climb.
+    addBuilding({
+      w: 6, d: 6, h: 9, wall: pick(r, pal.houseWalls), accent: pal.trim,
+      window: pal.window, roof: pick(r, pal.roofs), trim: pal.trim,
+      roofStyle: "flat", buildingType: "house", ruin: 0.1, doorWidth: 1
+    }, 42, 56);
+    addBuilding({
+      w: 6, d: 6, h: 9, wall: pick(r, pal.houseWalls), accent: pal.trim,
+      window: pal.window, roof: pick(r, pal.roofs), trim: pal.trim,
+      roofStyle: "flat", buildingType: "house", ruin: 0.1, doorWidth: 1
+    }, 42, 56);
+  } else if (region === "farm") {
     // Barns, farmhouses and silos spread across the fields.
     addBuilding({
       w: 12 + Math.floor(r() * 5), d: 10 + Math.floor(r() * 5),
@@ -753,6 +846,7 @@ export const ZONES = centers.map((c, i) => {
   // overhang the asphalt, including long crates, hay bales and tree canopies.
   for (let i = props.length - 1; i >= 0; i--) {
     const p = props[i];
+    if (p.maze) continue;
     let hit = false;
     if (p.kind === "tree") hit = touchesRoad(p.x - 3, p.z - 3, 7, 7, 0);
     else if (p.kind === "box") hit = touchesRoad(p.x0, p.z0, p.sx, p.sz, 1);
@@ -779,6 +873,7 @@ export const ZONES = centers.map((c, i) => {
     boss: bossKind,
     props,
     spawnAngles,
+    mazeSpawns,
     cleared: false
   };
 });
