@@ -829,6 +829,7 @@ class CoopClient {
       const state = enemies.states[data.index];
       if (state) {
         state.active = true;
+        state.replay = !!data.replay;
         enemies.activeIndex = data.index;
       }
       this.deps.onClientBattleStart?.(data.index);
@@ -841,6 +842,28 @@ class CoopClient {
       this.deps.audio.setMusicMode(mode);
       this.deps.audio.setMusicDucked(false);
       this.deps.hud.toast("CHECKPOINT ENGAGED", `${state ? state.zone.name.toUpperCase() : "HOSTILES"} // HOST SIMULATION`, "amber");
+      return;
+    }
+    if (msg.name === "replayClear") {
+      const state = enemies.states[data.index];
+      if (state) {
+        state.active = false;
+        state.replay = false;
+        state.killed = enemies.totalFor(state);
+        state.alive = 0;
+      }
+      const region = state?.zone.region || "farm";
+      const exploreMode = region === "beginning" ? "title"
+        : region === "suburb" ? "suburb"
+          : region === "front" ? "city"
+            : region === "city" ? "city" : "farm";
+      this.deps.audio.setMusicMode(exploreMode, { kind: "leaveBattle" });
+      this.deps.audio.setMusicDucked(false);
+      this.deps.hud.toast(
+        "REPLAY CLEARED",
+        state ? `${state.zone.name.toUpperCase()} // LINE HOLDS` : "CHECKPOINT HELD",
+        "green"
+      );
       return;
     }
     if (msg.name === "zoneClear") {

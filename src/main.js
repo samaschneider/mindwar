@@ -500,6 +500,8 @@ function updatePadSetup(gp, dt) {
 let mapReturn = "playing";
 let battleConfirmIndex = -1;
 let battleConfirmReturn = "playing";
+let battleConfirmReplay = false;
+let checkpointActionIndex = -1;
 let storyRadioTimers = [];
 let epilogueTimers = [];
 let epiloguePlayed = false;
@@ -582,7 +584,8 @@ const enemies = new EnemyManager({
       });
     },
     onRecruit: () => saveGame(),
-    onRequestBattle: index => openBattleConfirm(index)
+    onRequestBattle: index => openBattleConfirm(index),
+    onRestartBattle: index => requestRestart(index)
   }
 });
 
@@ -1539,7 +1542,7 @@ function pauseGame() {
 }
 
 function battleActive() {
-  return enemies.states.some(s => s.active && !s.cleared);
+  return enemies.states.some(s => s.active);
 }
 
 function battleMusicMode() {
@@ -1602,18 +1605,15 @@ function closeMap() {
   }
 }
 
-/* ---------------------------- battle confirmation ------------------------- */
-function teleportToCheckpoint(index) {
-  const zoneState = enemies.states[index];
-  if (!zoneState || !zoneState.cleared) return;
-  if (battleActive()) {
-    const status = $("map-status");
-    if (status) {
-      status.textContent = "FINISH THE ACTIVE BATTLE BEFORE REDEPLOYING";
-      status.classList.add("bad");
-    }
-    return;
-  }
+/* ------------------------- checkpoint travel / replay --------------------- */
+function setMapStatus(text, bad = true) {
+  const status = $("map-status");
+  if (!status) return;
+  status.textContent = text;
+  status.classList.toggle("bad", bad);
+}
+
+function movePlayerToCheckpoint(zoneState) {
   vehicles.forceExit();
   const spot = safeSpawn(zoneState.zone.x, zoneState.zone.z + 18);
   for (const key of Object.keys(input)) input[key] = false;
@@ -1625,10 +1625,59 @@ function teleportToCheckpoint(index) {
   player.updateCamera(0);
   lastBeacon = { x: spot.x, z: spot.z, yaw: 0 };
   hud.setPrompt(null);
-  mapReturn = "playing";
-  closeMap();
+}
+
+function hideCheckpointOverlays() {
+  $("checkpoint-actions").classList.add("hidden");
+  $("map-screen").classList.add("hidden");
+  $("pause-screen").classList.add("hidden");
+  $("battle-confirm").classList.add("hidden");
+}
+
+function teleportToCheckpoint(index) {
+  const zoneState = enemies.states[index];
+  if (!zoneState || !zoneState.cleared) return false;
+  if (battleActive()) {
+    hud.toast("BATTLE IN PROGRESS", "Finish the active battle before redeploying.", "amber");
+    return false;
+  }
+  movePlayerToCheckpoint(zoneState);
+  hideCheckpointOverlays();
+  checkpointActionIndex = -1;
+  state = "playing";
+  audio.setMusicMode(currentMusicMode(), { kind: "menu" });
+  audio.setMusicDucked(false);
+  requestLock();
   hud.toast("REDEPLOYED", `${zoneState.zone.name.toUpperCase()} // ${zoneState.zone.regionName}`, "green");
   saveGame();
+  return true;
+}
+
+function startReplayAt(index, { teleport = false } = {}) {
+  const zoneState = enemies.states[index];
+  if (!zoneState || !zoneState.cleared) return false;
+  if (battleActive()) {
+    hud.toast("BATTLE IN PROGRESS", "Finish the active battle before restarting one.", "amber");
+    return false;
+  }
+  if (coop.active && !coop.isHost) {
+    hud.toast("HOST ONLY", "The host starts checkpoint battles.", "amber");
+    return false;
+  }
+  if (teleport) movePlayerToCheckpoint(zoneState);
+  hideCheckpointOverlays();
+  checkpointActionIndex = -1;
+  state = "playing";
+  audio.setMusicDucked(false);
+  const started = enemies.startReplay(zoneState);
+  if (!started) {
+    hud.toast("REPLAY UNAVAILABLE", `${zoneState.zone.name.toUpperCase()} // TRY AGAIN`, "red");
+    return false;
+  }
+  if (teleport) hud.toast("REDEPLOYED", `${zoneState.zone.name.toUpperCase()} // REPLAY`, "green");
+  saveGame();
+  requestLock();
+  return true;
 }
 
 function requestBattle(index) {
@@ -1653,30 +1702,57 @@ function requestBattle(index) {
   openBattleConfirm(index);
 }
 
-function openBattleConfirm(index) {
-  if (state !== "playing" && state !== "map" && state !== "paused") return;
+function requestRestart(index) {
   const zoneState = enemies.states[index];
-  if (!zoneState || zoneState.cleared) return;
+  if (!zoneState) return;
+  if (!zoneState.cleared) { requestBattle(index); return; }
+  if (battleActive()) {
+    hud.toast("BATTLE IN PROGRESS", "Finish this checkpoint before restarting another.", "amber");
+    return;
+  }
+  if (coop.active && !coop.isHost) {
+    hud.toast("HOST ONLY", "The host starts checkpoint battles.", "amber");
+    return;
+  }
+  openBattleConfirm(index, { replay: true });
+}
+
+function openBattleConfirm(index, { replay = false } = {}) {
+  if (state !== "playing" && state !== "map" && state !== "paused" && state !== "checkpoint-actions") return;
+  const zoneState = enemies.states[index];
+  if (!zoneState) return;
+  if (zoneState.cleared && !replay) return;
+  if (!zoneState.cleared) replay = false;
   if (battleActive()) return;
   battleConfirmIndex = index;
-  battleConfirmReturn = state;
+  battleConfirmReplay = replay;
+  battleConfirmReturn = state === "checkpoint-actions" ? "map" : state;
   if (state === "map") $("map-screen").classList.add("hidden");
+  if (state === "checkpoint-actions") $("checkpoint-actions").classList.add("hidden");
   if (state === "paused") $("pause-screen").classList.add("hidden");
   state = "confirm";
   document.exitPointerLock?.();
   hud.setPrompt(null);
   audio.setMusicDucked(true);
+  const eyebrow = $("battle-confirm").querySelector(".eyebrow");
+  if (eyebrow) eyebrow.textContent = replay ? "SECURED CHECKPOINT // REPLAY" : "CHECKPOINT READY";
   const name = $("battle-confirm-name");
   const meta = $("battle-confirm-meta");
   if (name) name.textContent = zoneState.zone.name.toUpperCase();
   if (meta) {
     meta.textContent =
-      `${zoneState.zone.regionName.toUpperCase()} // ${enemies.totalFor(zoneState)} HOSTILES // CHECKPOINT ${String(zoneState.zone.id).padStart(2, "0")}`;
+      `${zoneState.zone.regionName.toUpperCase()} // ${enemies.totalFor(zoneState)} HOSTILES // CHECKPOINT ${String(zoneState.zone.id).padStart(2, "0")}${replay ? " // REPLAY" : ""}`;
   }
+  const start = $("btn-battle-start");
+  if (start) start.innerHTML = replay ? "RESTART BATTLE <span>›</span>" : "START BATTLE <span>›</span>";
   const copy = $("battle-confirm-copy");
   if (copy) {
-    const brief = briefingFor(zoneState.zone);
-    copy.textContent = brief || "Deploy into this stronghold now?";
+    if (replay) {
+      copy.textContent = "Replay this secured checkpoint? The fight is real, but checkpoint progression, rewards and story stay exactly as they are.";
+    } else {
+      const brief = briefingFor(zoneState.zone);
+      copy.textContent = brief || "Deploy into this stronghold now?";
+    }
   }
   $("battle-confirm").classList.remove("hidden");
   audio.ui();
@@ -1687,6 +1763,7 @@ function cancelBattleConfirm() {
   $("battle-confirm").classList.add("hidden");
   const back = battleConfirmReturn;
   battleConfirmIndex = -1;
+  battleConfirmReplay = false;
   if (back === "map") {
     state = "map";
     $("map-screen").classList.remove("hidden");
@@ -1709,16 +1786,65 @@ function cancelBattleConfirm() {
 function startConfirmedBattle() {
   if (state !== "confirm") return;
   const index = battleConfirmIndex;
+  const replay = battleConfirmReplay;
   battleConfirmIndex = -1;
-  $("battle-confirm").classList.add("hidden");
-  $("map-screen").classList.add("hidden");
-  $("pause-screen").classList.add("hidden");
+  battleConfirmReplay = false;
+  hideCheckpointOverlays();
   state = "playing";
   audio.setMusicDucked(false);
   const zoneState = enemies.states[index];
-  if (zoneState && !zoneState.cleared) enemies.activateZone(zoneState);
+  if (zoneState) {
+    if (replay && zoneState.cleared) enemies.startReplay(zoneState);
+    else if (!zoneState.cleared) enemies.activateZone(zoneState);
+  }
   audio.ui();
   requestLock();
+}
+
+function openCheckpointActions(index) {
+  const zoneState = enemies.states[index];
+  if (!zoneState || !zoneState.cleared) return;
+  if (battleActive()) {
+    setMapStatus("FINISH THE ACTIVE BATTLE FIRST");
+    return;
+  }
+  checkpointActionIndex = index;
+  $("map-screen").classList.add("hidden");
+  $("checkpoint-actions").classList.remove("hidden");
+  state = "checkpoint-actions";
+  document.exitPointerLock?.();
+  hud.setPrompt(null);
+  audio.setMusicMode("title");
+  audio.setMusicDucked(true);
+  const name = $("checkpoint-actions-name");
+  const meta = $("checkpoint-actions-meta");
+  if (name) name.textContent = zoneState.zone.name.toUpperCase();
+  if (meta) {
+    meta.textContent =
+      `${zoneState.zone.regionName.toUpperCase()} // ${enemies.totalFor(zoneState)} HOSTILES // SECURED`;
+  }
+  audio.ui();
+}
+
+function cancelCheckpointActions() {
+  if (state !== "checkpoint-actions") return;
+  $("checkpoint-actions").classList.add("hidden");
+  checkpointActionIndex = -1;
+  state = "map";
+  $("map-screen").classList.remove("hidden");
+  audio.setMusicMode("title");
+  audio.setMusicDucked(true);
+  audio.ui();
+}
+
+function checkpointAction(action) {
+  if (state !== "checkpoint-actions") return;
+  const index = checkpointActionIndex;
+  audio.ui();
+  if (action === "travel") teleportToCheckpoint(index);
+  else if (action === "both") startReplayAt(index, { teleport: true });
+  else if (action === "battle") startReplayAt(index);
+  else cancelCheckpointActions();
 }
 
 /* ----------------------------- story radio ------------------------------- */
@@ -2193,6 +2319,8 @@ function updateGamepad(dt) {
     else if (actionJust("map") || actionJust("interact")) openMap();
   } else if (state === "map") {
     if (menuBack) closeMap();
+  } else if (state === "checkpoint-actions") {
+    if (menuBack) cancelCheckpointActions();
   } else if (state === "dead") {
     if (menuConfirm) redeploy();
   } else if (state === "victory") {
@@ -2271,6 +2399,7 @@ window.addEventListener("keydown", (e) => {
       break;
     case "KeyM":
       if (state === "playing" || state === "paused" || state === "map") openMap();
+      else if (state === "checkpoint-actions") cancelCheckpointActions();
       break;
     case "KeyN":
       audio.ensure();
@@ -2300,6 +2429,7 @@ window.addEventListener("keydown", (e) => {
     case "Escape":
       if (state === "playing") pauseGame();
       else if (state === "map") closeMap();
+      else if (state === "checkpoint-actions") cancelCheckpointActions();
       else if (state === "paused") resumeGame();
       else if (state === "confirm") cancelBattleConfirm();
       else if (state === "campaigns") closeCampaignScreen();
@@ -2503,11 +2633,15 @@ $("campaign-map").addEventListener("click", (e) => {
   const y = (e.clientY - rect.top) * canvas.height / rect.height;
   const hit = (hud.mapHotspots || []).find(h => Math.hypot(h.x - x, h.y - y) <= h.r);
   if (!hit) return;
-  if (enemies.states[hit.index]?.cleared) teleportToCheckpoint(hit.index);
+  if (enemies.states[hit.index]?.cleared) openCheckpointActions(hit.index);
   else requestBattle(hit.index);
 });
 $("btn-battle-start").addEventListener("click", () => { audio.ui(); startConfirmedBattle(); });
 $("btn-battle-cancel").addEventListener("click", () => { audio.ui(); cancelBattleConfirm(); });
+$("btn-checkpoint-both").addEventListener("click", () => checkpointAction("both"));
+$("btn-checkpoint-travel").addEventListener("click", () => checkpointAction("travel"));
+$("btn-checkpoint-battle").addEventListener("click", () => checkpointAction("battle"));
+$("btn-checkpoint-cancel").addEventListener("click", () => checkpointAction("cancel"));
 $("btn-achievements")?.addEventListener("click", openAchievements);
 $("btn-pause-achievements")?.addEventListener("click", openAchievements);
 $("btn-achievements-close")?.addEventListener("click", closeAchievements);

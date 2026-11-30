@@ -1502,7 +1502,7 @@ export class EnemyManager {
       const bonusSnipers = zone.region === "city" ? 3 : zone.region === "suburb" ? 2 : zone.region === "beginning" ? 0 : 2;
       const baseMaxSnipers = zone.region === "city" ? 4 : zone.region === "front" ? 3 : zone.region === "suburb" ? 3 : zone.region === "beginning" ? 0 : 2;
       return {
-        zone, active: false, cleared: false, spawned: 0, killed: 0, alive: 0,
+        zone, active: false, replay: false, cleared: false, spawned: 0, killed: 0, alive: 0,
         spawnTimer: 0, maxAliveBase, maxAlive: maxAliveBase,
         roofClaims: new Set(), snipersSpawned: 0,
         bonusSnipers, bonusSnipersLeft: bonusSnipers,
@@ -1609,13 +1609,17 @@ export class EnemyManager {
     this.nextIndex = this.states.findIndex(s => !s.cleared);
     if (this.nextIndex < 0) this.nextIndex = ZONE_COUNT - 1;
     if (previous !== this.nextIndex) this.lockWarned = -1;
-    const active = this.states.find(s => s.active && !s.cleared);
+    const active = this.liveActiveState();
     this.activeIndex = active ? active.zone.index : -1;
     this.world.setProgress(this.nextIndex, this.activeIndex);
     if (this.states.every(s => s.cleared)) {
       this.lockedZone = null;
       this.world.setLockBarrier(null);
     }
+  }
+
+  liveActiveState() {
+    return this.states.find(s => s.active && (!s.cleared || s.replay));
   }
 
   update(dt) {
@@ -1688,7 +1692,7 @@ export class EnemyManager {
   }
 
   updateHud() {
-    const active = this.states.find(s => s.active && !s.cleared);
+    const active = this.liveActiveState();
     const next = this.states[this.nextIndex];
     const cleared = this.states.filter(s => s.cleared).length;
     if (cleared >= ZONE_COUNT) {
@@ -1855,7 +1859,7 @@ export class EnemyManager {
   }
 
   checkActiveZone(dt) {
-    const active = this.states.find(s => s.active && !s.cleared);
+    const active = this.liveActiveState();
     if (!active) return;
     const zone = active.zone;
     const total = this.totalFor(active);
@@ -1872,7 +1876,8 @@ export class EnemyManager {
     if (zone.isBoss) return; // cleared when the Director dies
 
     if (active.spawned >= total && active.alive <= 0) {
-      this.completeZone(active);
+      if (active.replay) this.completeReplay(active);
+      else this.completeZone(active);
     }
   }
 
@@ -2140,8 +2145,9 @@ export class EnemyManager {
     this.callbacks.onKill?.(this.kills);
     this.callbacks.onEnemyKilled?.(enemy, opts);
 
-    if (state && state.active && !state.cleared && state.spawned >= this.totalFor(state) && state.alive <= 0 && !state.zone.isBoss) {
-      this.completeZone(state);
+    if (state && state.active && (!state.cleared || state.replay) && state.spawned >= this.totalFor(state) && state.alive <= 0 && !state.zone.isBoss) {
+      if (state.replay) this.completeReplay(state);
+      else this.completeZone(state);
     }
   }
 
@@ -2163,6 +2169,19 @@ export class EnemyManager {
     this.boss = null;
 
     const state = this.states[boss.zoneIndex];
+    if (state && state.replay) {
+      state.replay = false;
+      state.active = false;
+      state.killed = this.totalFor(state);
+      state.alive = 0;
+      this.hud.banner("CHECKPOINT HELD", state.zone.name.toUpperCase(), "REPLAY COMPLETE // PROGRESSION UNCHANGED", false);
+      this.hud.toast("REPLAY CLEARED", `${state.zone.name.toUpperCase()} // COMMAND NODE DOWN`, "green");
+      this.audio.zoneClear();
+      this.callbacks.onBattleEnd?.(state.zone);
+      this.netEvent?.("replayClear", { index: boss.zoneIndex });
+      this.updateNext();
+      return;
+    }
     state.active = false;
     state.cleared = true;
     state.zone.cleared = true;
@@ -2240,13 +2259,80 @@ export class EnemyManager {
     this.callbacks.onZoneClear?.(state.zone, { kills: this.kills, cleared: this.clearedCount });
   }
 
+  // Replay a secured checkpoint without touching progression: cleared stays
+  // true, nextIndex never moves, and no achievements, story or supplies fire.
+  startReplay(state) {
+    if (!state || !state.cleared || state.replay) return false;
+    if (this.netRole === "client") return false;
+    if (this.states.some(s => s.active)) return false;
+    state.replay = true;
+    state.active = true;
+    state.spawned = 0;
+    state.killed = 0;
+    state.alive = 0;
+    state.spawnTimer = 0.15;
+    state.roofClaims.clear();
+    state.snipersSpawned = 0;
+    state.groundSnipersSpawned = 0;
+    state.bonusSnipersLeft = state.bonusSnipers;
+    this.activeIndex = state.zone.index;
+    this.battleTheme = this.pickBattleTheme(state.zone.index);
+    this.netEvent?.("battleStart", { index: state.zone.index, theme: this.battleTheme, replay: true });
+    this.callbacks.onBattleStart?.(state.zone);
+    this.world.setProgress(this.nextIndex, state.zone.index);
+    const total = this.totalFor(state);
+    this.audio.alarm();
+    this.hud.banner(
+      `REPLAY // CHECKPOINT ${String(state.zone.id).padStart(2, "0")}`,
+      state.zone.name.toUpperCase(),
+      `${total} HOSTILES // PROGRESSION UNCHANGED`,
+      false
+    );
+    this.hud.toast("BATTLE REPLAY", `${state.zone.name.toUpperCase()} // ${total} MIND-CONTROLLED`, "amber");
+    this.hud.comms("MARA", "Same field, same hostiles, Captain. Nothing at stake but the fight.", 6200);
+    if (state.zone.isBoss) this.spawnBoss(state);
+    return true;
+  }
+
+  completeReplay(state) {
+    if (!state || !state.replay) return;
+    state.replay = false;
+    state.active = false;
+    state.killed = this.totalFor(state);
+    state.alive = 0;
+    state.spawnTimer = 0;
+    this.hud.banner(
+      "CHECKPOINT HELD",
+      state.zone.name.toUpperCase(),
+      "REPLAY COMPLETE // PROGRESSION UNCHANGED",
+      false
+    );
+    this.hud.toast("REPLAY CLEARED", `${state.zone.name.toUpperCase()} // LINE HOLDS`, "green");
+    this.audio.zoneClear();
+    this.callbacks.onBattleEnd?.(state.zone);
+    this.netEvent?.("replayClear", { index: state.zone.index });
+    this.updateNext();
+  }
+
   checkpointReady() {
     if (!this.player || this.netRole === "client") return null;
-    if (this.states.some(s => s.active && !s.cleared)) return null;
+    if (this.states.some(s => s.active)) return null;
     const next = this.states[this.nextIndex];
     if (!next || next.cleared) return null;
     const d = Math.hypot(this.player.pos.x - next.zone.x, this.player.pos.z - next.zone.z);
     return d < 16 ? next : null;
+  }
+
+  restartReady() {
+    if (!this.player || this.netRole === "client") return null;
+    if (this.states.some(s => s.active)) return null;
+    let best = null, bd = 16;
+    for (const s of this.states) {
+      if (!s.cleared) continue;
+      const d = Math.hypot(this.player.pos.x - s.zone.x, this.player.pos.z - s.zone.z);
+      if (d < bd) { bd = d; best = s; }
+    }
+    return best;
   }
 
   getInteractPrompt() {
@@ -2260,7 +2346,9 @@ export class EnemyManager {
     }
     if (best) return `REVIVE ${best.name}`;
     const checkpoint = this.checkpointReady();
-    return checkpoint ? `ENGAGE ${checkpoint.zone.name.toUpperCase()}` : null;
+    if (checkpoint) return `ENGAGE ${checkpoint.zone.name.toUpperCase()}`;
+    const replay = this.restartReady();
+    return replay ? `RESTART ${replay.zone.name.toUpperCase()}` : null;
   }
 
   tryInteract() {
@@ -2277,6 +2365,11 @@ export class EnemyManager {
     const checkpoint = this.checkpointReady();
     if (checkpoint) {
       this.callbacks.onRequestBattle?.(checkpoint.zone.index);
+      return true;
+    }
+    const replay = this.restartReady();
+    if (replay) {
+      this.callbacks.onRestartBattle?.(replay.zone.index);
       return true;
     }
     return false;
@@ -2398,8 +2491,9 @@ export class EnemyManager {
     this.boss = null;
     this.pendingVictory = -1;
     for (const s of this.states) {
-      if (s.active && !s.cleared) {
+      if (s.active) {
         s.active = false;
+        s.replay = false;
         s.spawned = 0;
         s.killed = 0;
         s.alive = 0;

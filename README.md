@@ -187,10 +187,13 @@ separate maps. Local farm lanes, suburban loops and city grids branch off the hi
   Walking within **68 m** of an unbeaten gate also starts the battle automatically, as it did
   before the confirmation prompt existed, so a fresh gate cannot be walked past or ignored. The
   map confirmation still allows an early start from anywhere.
-- **Fast travel to secured checkpoints**: click any green cleared checkpoint on the tactical map
-  to redeploy there. Health and ammunition are preserved, the map closes back to gameplay, the
-  last beacon moves to the destination and the position is saved. Fast travel is blocked while a
-  battle is active.
+- **Fast travel and checkpoint replays**: click any green cleared checkpoint on the tactical map to
+  open three choices — **TELEPORT + START BATTLE**, **TELEPORT ONLY**, or **START BATTLE NOW**.
+  Teleporting preserves health and ammunition, closes the map back to gameplay, moves the last
+  beacon and saves the position; starting the battle there immediately replays the checkpoint.
+  Standing at a green checkpoint in the world shows `RESTART <NAME>` on **E** and opens the replay
+  confirmation. Replays use the same hostiles, bosses included, but leave checkpoint progression,
+  rewards and story untouched. Fast travel is blocked while a battle is active.
 - **The Warfront**: three large battlefields — **Railyard**, **New Haven** and **Ashmarket** —
   between Cedar's Vill and Meridian. Scorched open ground, dirt tracks, bunkers, sandbag lines,
   **six drivable armoured vehicles** (Warden APCs and Breaker tanks) and **six artillery pieces**.
@@ -467,6 +470,15 @@ The game was driven in Chromium at 1600 x 900 during development:
 - automatic gate start verified: walking within 68 m of the next unbeaten gate activated the
   battle without pressing E, matching the original trigger; the map confirmation still allows an
   early start from anywhere;
+- checkpoint replay verified: standing at secured Railyard showed `RESTART RAILYARD` on E; E opened
+  the replay confirmation with `47 HOSTILES // CHECKPOINT 21 // REPLAY`, `RESTART BATTLE` and copy
+  confirming progression stays unchanged; starting spawned the wave with `cleared` still true and
+  `nextIndex` still 21, and force-completing it showed `REPLAY CLEARED` with progression untouched;
+- map replay choices verified: clicking the green Railyard hotspot opened the secured-checkpoint
+  modal, Escape returned to the map, `TELEPORT ONLY` put the player 18 m from the checkpoint with
+  no battle, `TELEPORT + START BATTLE` did the same and started the replay, and `START BATTLE NOW`
+  started the replay without moving the player; Captain Voss and the Director both replayed and
+  completed without firing the normal campaign clear or ending sequence;
 - fast travel verified: clicking a cleared checkpoint teleported the player to 18 m from its
   centre with health (500) and magazine (28) unchanged, closed the map back to `playing` and
   saved the new position; clicking while a battle was active kept the map open and showed

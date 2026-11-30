@@ -407,11 +407,31 @@
             <div class="legend-row"><i class="dot red"></i> DIRECTOR</div>
             <div class="legend-row"><i class="dot white"></i> ECHO COMPANY</div>
             <p>National Route 9 runs from Harrow County's farms, through Cedar's Vill, into Meridian. The Chorus seals every stronghold behind the one before it: clear the next checkpoint to unlock the following sector.</p>
-            <p class="map-click-hint">Click the amber checkpoint to deploy, or a green secured checkpoint to redeploy there.</p>
+            <p class="map-click-hint">Click the amber checkpoint to deploy. A green secured checkpoint opens travel and replay options: teleport and start the battle, teleport only, or start the battle where you are.</p>
             <div id="map-status" class="map-status"></div>
             <button id="btn-map-close" class="btn primary">CLOSE MAP <kbd>M</kbd></button>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- ================= SECURED CHECKPOINT ACTIONS ================= -->
+    <div id="checkpoint-actions" class="screen hidden">
+      <div class="modal confirm-modal">
+        <div class="eyebrow green">SECURED CHECKPOINT</div>
+        <h2 id="checkpoint-actions-name">CHECKPOINT</h2>
+        <div id="checkpoint-actions-meta" class="battle-confirm-meta"></div>
+        <p class="brief">
+          Return to this battlefield. Replay the fight as soon as you arrive, travel quietly, or start the
+          battle from where you are.
+        </p>
+        <div class="modal-actions stack">
+          <button id="btn-checkpoint-both" class="btn primary">TELEPORT + START BATTLE <span>›</span></button>
+          <button id="btn-checkpoint-travel" class="btn">TELEPORT ONLY</button>
+          <button id="btn-checkpoint-battle" class="btn">START BATTLE NOW</button>
+          <button id="btn-checkpoint-cancel" class="btn">CANCEL</button>
+        </div>
+        <div class="hint">START BATTLE NOW begins the fight without moving you. Escape returns to the map.</div>
       </div>
     </div>
 

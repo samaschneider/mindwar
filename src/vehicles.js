@@ -288,7 +288,7 @@ export class VehicleManager {
       driver.driverYaw = Math.atan2(p.x - seat.x, p.z - seat.z);
 
       const state = this.enemies.states[obj.zone.index];
-      if (!state || !state.active || state.cleared) continue;
+      if (!state || !state.active) continue;
       obj.fireTimer -= dt;
       if (obj.fireTimer > 0) continue;
       obj.fireTimer = obj.type ? obj.type.enemyFireDelay : obj.enemyFireDelay;
@@ -313,7 +313,7 @@ export class VehicleManager {
         this.effects.explosion(target, 1.3);
         this.audio.explosion();
         const stateNow = this.enemies.states[zoneIndex];
-        if (stateNow && stateNow.cleared) return;
+        if (!stateNow || !stateNow.active) return;
         if (Math.hypot(this.player.pos.x - target.x, this.player.pos.z - target.z) <= blast) {
           this.player.damage(damage, null);
         }
