@@ -518,6 +518,9 @@ let introLines = [];
 let introIndex = 0;
 const INTRO_LINE_COUNT = 3;
 const INTRO_CAMERA_TIME = 9.5;
+// Launch intro is parked until its dialogue pass is finished. Set this back to
+// true to restore the skippable pre-title transmission sequence.
+const INTRO_ENABLED = false;
 let lastBeacon = { x: START_X, z: START_Z, yaw: 0 };
 let sessionStart = Date.now();
 let saveTimer = 0;
@@ -671,7 +674,7 @@ function buildIntroDialogue() {
 
 function initIntro() {
   const params = new URLSearchParams(location.search);
-  const skip = params.has("room") || params.has("reset") || params.has("nointro");
+  const skip = !INTRO_ENABLED || params.has("room") || params.has("reset") || params.has("nointro");
   const intro = $("intro-screen");
   const start = $("start-screen");
   if (skip) {
