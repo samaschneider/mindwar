@@ -400,7 +400,8 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   **Battle II**, **Final Battle** and **Stop**, plus a volume slider. Its **NOW PLAYING** panel updates live with
   the current movement or variant, showing a name, a short description and BPM/key/arrangement
   details (e.g. `HARROW COUNTY // OPEN SKY`, `TITLE // ASCENT`, `BATTLE // HAMMER`,
-  `FINAL BATTLE // VEX'S CHOIR`).
+  `FINAL BATTLE // VEX'S CHOIR`). Piano sheet music for all seven themes is in
+  **`sheet-music/`** — a combined PDF plus individual sheets, PNG previews and LilyPond sources.
 
 ![Tactical map](shots/mindwar/04_map.png)
 
