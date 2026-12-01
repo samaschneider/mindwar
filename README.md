@@ -401,7 +401,8 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   the current movement or variant, showing a name, a short description and BPM/key/arrangement
   details (e.g. `HARROW COUNTY // OPEN SKY`, `TITLE // ASCENT`, `BATTLE // HAMMER`,
   `FINAL BATTLE // VEX'S CHOIR`). The complete **25-variation piano score** is in
-  **`sheet-music/`** — a combined PDF plus individual sheets, PNG previews and LilyPond sources.
+  **`sheet-music/`** — one page per theme with all of its variations, plus individual theme
+  sheets, PNG previews and LilyPond sources.
 
 ![Tactical map](shots/mindwar/04_map.png)
 
