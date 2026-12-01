@@ -1,31 +1,60 @@
-# MINDWAR — Piano Score
+# MINDWAR — Complete Piano Score
 
-Classical grand-staff piano transcriptions of the seven themes in MINDWAR's procedural score.
+Advanced grand-staff piano transcriptions of every theme variation in MINDWAR's procedural score.
 
-| # | Theme | Variation | Tempo | Key |
-|---|---|---|---|---|
-| 01 | Title Theme | Descent | 66 BPM | A minor |
-| 02 | Harrow County | Open Sky | 60 BPM | E minor |
-| 03 | Cedar's Vill | Empty Street | 72 BPM | D minor |
-| 04 | Vex's Theme | Low Toll | 50 BPM | D minor |
-| 05 | Battle Theme | Assault | 118 BPM | A minor |
-| 06 | Battle II | Charge | 124 BPM | D minor |
-| 07 | Final Battle | Last Stand | 126 BPM | D minor |
+`MINDWAR-Piano-Score-Complete.pdf` contains the cover, contents and all **25 variations**. Each variation also has its own `.pdf`, `.png` preview and `.ly` LilyPond source.
 
-`MINDWAR-Piano-Score.pdf` contains the cover and all seven scores. The numbered `.pdf` files are the individual sheets, with matching `.ly` LilyPond sources and `.png` previews.
+## Contents
 
-## Notes on the transcription
+**01 — Title Theme (66 BPM, A minor)**
+- Descent
+- Ascent
+- Low
+- Wide
 
-- Each sheet is the **first/default four-bar arrangement** of its theme. The game rotates melodic, arpeggio and bass variations every four bars; the written variation is named on the title line.
-- Pitches, harmony, tempo, key and attack rhythm follow the procedural score data in `src/audio.js` and `public/score.html`.
-- The sustained WebAudio piano tails are written as standard piano note values, and block chords stand in for simultaneous sustained voices, so the result is playable at the keyboard.
-- No melody or harmony notes were added, removed or transposed. The 4-bar loop is marked with repeat signs; play it ad lib.
+**02 — Harrow County (60 BPM, E minor)**
+- Open Sky
+- Hymnal
+- Frost
+
+**03 — Cedar's Vill (72 BPM, D minor)**
+- Empty Street
+- Colder
+- Static
+
+**04 — Vex's Theme (50 BPM, D minor)**
+- Low Toll
+- Chromatic
+- Hollow
+
+**05 — Battle Theme (118 BPM, A minor)**
+- Assault
+- Counter
+- Rise
+- Hammer
+
+**06 — Battle II (124 BPM, D minor)**
+- Charge
+- Drive
+- Low
+- Hammer
+
+**07 — Final Battle (126 BPM, D minor)**
+- Last Stand
+- Vex's Choir
+- Breaking Sky
+- The Architect
+
+## Arrangement notes
+
+- **Advanced piano arrangement.** The melody, arpeggio and bass notes are doubled at the octave, with fuller chord voicings, pedal markings, accents, staccato and dynamic shaping. The added notes are octave doublings and chord tones already present in the harmony. No melody note or chord was rewritten or transposed.
+- The four Title sheets pair the four title melodies with different arpeggio and bass patterns from the game's title pool. The other themes use their named in-game arrangements.
+- Pitches, harmony, tempo, key and attack rhythm follow `src/audio.js` and `public/score.html`. Sustained WebAudio tails are written as standard piano note values.
+- Each sheet is a **four-bar loop**, marked with repeat signs; play it ad lib.
 
 ## Rebuilding
 
-Edit the `.ly` files and run LilyPond, for example:
-
 ```sh
-lilypond -o 01-title-descent 01-title-descent.ly
-lilypond --png -dresolution=160 -o 01-title-descent 01-title-descent.ly
+lilypond -o 01-title-1-descent 01-title-1-descent.ly
+lilypond --png -dresolution=160 -o 01-title-1-descent 01-title-1-descent.ly
 ```
