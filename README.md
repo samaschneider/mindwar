@@ -712,3 +712,7 @@ The game was driven in Chromium at 1600 x 900 during development:
   use flat untextured colours;
 - WASD and keyboard arrow-key movement verified; mouse fire/aim works normally;
 - production build passes (`npm run build`).
+
+## Copyright
+
+© 2026 MINDWAR. All rights reserved.

@@ -29,3 +29,7 @@ Each theme also has its own `.pdf`, `.png` preview and `.ly` LilyPond source.
 lilypond -o theme-01-title theme-01-title.ly
 lilypond --png -dresolution=160 -o theme-01-title theme-01-title.ly
 ```
+
+## Copyright
+
+© 2026 MINDWAR. All rights reserved. The score, transcriptions and LilyPond sources may not be redistributed commercially without permission.

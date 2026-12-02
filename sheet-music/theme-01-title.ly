@@ -4,6 +4,7 @@
   title = "MINDWAR - Title Theme"
   subtitle = "4 variations"
   composer = "MINDWAR score"
+  copyright = "© 2026 MINDWAR. All rights reserved."
   tagline = ##f
 }
 

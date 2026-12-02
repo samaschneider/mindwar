@@ -4,6 +4,7 @@
   title = "MINDWAR - Cedar's Vill"
   subtitle = "3 variations"
   composer = "MINDWAR score"
+  copyright = "© 2026 MINDWAR. All rights reserved."
   tagline = ##f
 }
 

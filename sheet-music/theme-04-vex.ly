@@ -4,6 +4,7 @@
   title = "MINDWAR - Vex's Theme"
   subtitle = "3 variations"
   composer = "MINDWAR score"
+  copyright = "© 2026 MINDWAR. All rights reserved."
   tagline = ##f
 }
 
