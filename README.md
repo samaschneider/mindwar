@@ -374,8 +374,9 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   three arrangements of its own material every four bars — Harrow County's **Open Sky**,
   **Hymnal** and **Frost**; Cedar's Vill's **Empty Street**, **Colder** and **Static**; Meridian's
   **Low Toll**, **Chromatic** and **Hollow** — so the area loop keeps changing without losing the
-  region's key or instrumentation. Vex's low Meridian material is mixed about a third louder than
-  the other exploration themes so its bass-heavy register stays audible under the wind and gunfire.
+  region's key or instrumentation. Vex's Meridian material is mixed far above the other exploration
+  themes and adds a sustained sub-octave pedal, a mid-register chord pad, a piercing high
+  minor-second siren and a slow root/fifth heartbeat, so the city feels like it is talking over you.
   **The Beginning** uses the title theme during its two training stages, and **The Warfront**
   shares Meridian's theme as the approach to the capital. Each normal battle randomly selects one
   of two arrangements: the 118 BPM Am battle or a 124 BPM Dm–B♭–F–C **Battle II**, each with four

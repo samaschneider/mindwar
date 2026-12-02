@@ -37,17 +37,23 @@ upperA = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    <d d'>2 r4 <a a'>4 |
-    <bes bes'>2 r4 <f f'>4 |
-    <aes aes'>2 r4 <ees ees'>4 |
-    <cis cis'>2 r4 <e e'>4
-      }
+    <d d'>2 ees'4. r8 |
+    <bes bes'>2 b4. r8 |
+    <aes aes'>2 a'4. r8 |
+    <cis cis'>2 bes'4. r8
+  }
       \new Voice { \voiceTwo
     <d d'>8 <a a'>8 <f f'>8 <d d'>8 <d d'>8 <a a'>8 <f f'>8 <a a'>8 |
     <bes bes,>8 <f f'>8 <d d'>8 <bes bes'>8 <bes bes,>8 <f f'>8 <d d'>8 <f f'>8 |
     <aes aes,>8 <ees ees'>8 <c c'>8 <aes aes'>8 <aes aes,>8 <ees ees'>8 <c c'>8 <ees ees'>8 |
     <a a,>8 <e e'>8 <cis cis'>8 <a a'>8 <a a,>8 <e e'>8 <cis cis'>8 <e e'>8
-      }
+  }
+      \new Voice { \voiceThree
+    <a' d' d'' f'>2. r4 |
+    <bes bes' d' f'>2. r4 |
+    <aes aes' c' ees'>2. r4 |
+    <a a' cis' e'>2. r4
+  }
     >>
   }
 }
@@ -62,13 +68,13 @@ lowerA = \absolute {
     \sustainOn <bes, bes,,>2 <bes,, bes,,,>4 <bes, bes,,>4 \sustainOff |
     \sustainOn <aes aes,>2 <aes, aes,,>4 <aes aes,>4 \sustainOff |
     \sustainOn <a a,>2 <a, a,,>4 <a a,>4 \sustainOff
-      }
+  }
       \new Voice { \voiceTwo
-    r1 |
-    r1 |
-    r1 |
-    r1
-      }
+    d,,4 a,,8. r4 r16 a,,8. r16 |
+    bes,,,4 f,,8. r4 r16 f,,8. r16 |
+    aes,,4 ees,8. r4 r16 ees,8. r16 |
+    a,,4 e,8. r4 r16 e,8. r16
+  }
     >>
   }
 }
@@ -90,17 +96,23 @@ upperB = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    <cis cis'>2 r4 <aes aes'>4 |
-    <c c'>2 r4 <g g'>4 |
-    <bes bes'>2 r4 <f f'>4 |
-    <a a'>2 r4 <e e'>4
-      }
+    <cis cis'>2 ees'4. r8 |
+    <c c'>2 b4. r8 |
+    <bes bes'>2 a'4. r8 |
+    <a a'>2 bes'4. r8
+  }
       \new Voice { \voiceTwo
     <f f'>8 <a a'>8 <d d'>8 <f f'>8 <d d'>8 <a a'>8 <f f'>8 <d d'>8 |
     <d d'>8 <f f'>8 <bes bes,>8 <d d'>8 <bes bes'>8 <f f'>8 <d d'>8 <bes bes,>8 |
     <c c'>8 <ees ees'>8 <aes aes,>8 <c c'>8 <aes aes'>8 <ees ees'>8 <c c'>8 <aes aes,>8 |
     <cis cis'>8 <e e'>8 <a a,>8 <cis cis'>8 <a a'>8 <e e'>8 <cis cis'>8 <a a,>8
-      }
+  }
+      \new Voice { \voiceThree
+    <a' d' d'' f'>2. r4 |
+    <bes bes' d' f'>2. r4 |
+    <aes aes' c' ees'>2. r4 |
+    <a a' cis' e'>2. r4
+  }
     >>
   }
 }
@@ -115,13 +127,13 @@ lowerB = \absolute {
     \sustainOn <bes, bes,,>2 <a, a,,>4 <bes,, bes,,,>4 \sustainOff |
     \sustainOn <aes aes,>2 <g g,>4 <aes, aes,,>4 \sustainOff |
     \sustainOn <a a,>2 <aes aes,>4 <a, a,,>4 \sustainOff
-      }
+  }
       \new Voice { \voiceTwo
-    r1 |
-    r1 |
-    r1 |
-    r1
-      }
+    d,,4 a,,8. r4 r16 a,,8. r16 |
+    bes,,,4 f,,8. r4 r16 f,,8. r16 |
+    aes,,4 ees,8. r4 r16 ees,8. r16 |
+    a,,4 e,8. r4 r16 e,8. r16
+  }
     >>
   }
 }
@@ -142,17 +154,23 @@ upperC = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    <d d'>2 r4 <a a,>4 |
-    <f f'>2 r4 <c c'>4 |
-    <aes aes'>2 r4 <ees ees'>4 |
-    <bes bes'>2 r4 <f f'>4
-      }
+    <d d'>2 ees'4. r8 |
+    <f f'>2 b4. r8 |
+    <aes aes'>2 a'4. r8 |
+    <bes bes'>2 bes'4. r8
+  }
       \new Voice { \voiceTwo
     <d d'>8 <f f'>8 <d d'>8 <a a'>8 <d d'>8 <f f'>8 <d d'>8 <a a'>8 |
     <bes bes,>8 <d d'>8 <bes bes,>8 <f f'>8 <bes bes,>8 <d d'>8 <bes bes,>8 <f f'>8 |
     <aes aes,>8 <c c'>8 <aes aes,>8 <ees ees'>8 <aes aes,>8 <c c'>8 <aes aes,>8 <ees ees'>8 |
     <a a,>8 <cis cis'>8 <a a,>8 <e e'>8 <a a,>8 <cis cis'>8 <a a,>8 <e e'>8
-      }
+  }
+      \new Voice { \voiceThree
+    <a' d' d'' f'>2. r4 |
+    <bes bes' d' f'>2. r4 |
+    <aes aes' c' ees'>2. r4 |
+    <a a' cis' e'>2. r4
+  }
     >>
   }
 }
@@ -167,13 +185,13 @@ lowerC = \absolute {
     \sustainOn <bes, bes,,>2 <bes,, bes,,,>4 <f f,>4 \sustainOff |
     \sustainOn <aes aes,>2 <aes, aes,,>4 <ees ees'>4 \sustainOff |
     \sustainOn <a a,>2 <a, a,,>4 <e e'>4 \sustainOff
-      }
+  }
       \new Voice { \voiceTwo
-    r1 |
-    r1 |
-    r1 |
-    r1
-      }
+    d,,4 a,,8. r4 r16 a,,8. r16 |
+    bes,,,4 f,,8. r4 r16 f,,8. r16 |
+    aes,,4 ees,8. r4 r16 ees,8. r16 |
+    a,,4 e,8. r4 r16 e,8. r16
+  }
     >>
   }
 }

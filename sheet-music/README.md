@@ -19,6 +19,7 @@ Each theme also has its own `.pdf`, `.png` preview and `.ly` LilyPond source.
 ## Arrangement notes
 
 - **Advanced piano arrangement.** The melody, arpeggio and bass notes are doubled at the octave, with fuller chord voicings, pedal markings, accents, staccato and dynamic shaping. The added notes are octave doublings and chord tones already present in the harmony. No melody note or chord was rewritten or transposed.
+- **Vex's Theme** adds its coercive low pedal, mid-register chord pad, high minor-second siren and slow root/fifth heartbeat as extra piano voices and bass pulses.
 - The four Title sheets pair the four title melodies with different arpeggio and bass patterns from the game's title pool. The other themes use their named in-game arrangements.
 - Pitches, harmony, tempo, key and attack rhythm follow `src/audio.js` and `public/score.html`. Sustained WebAudio tails are written as standard piano note values.
 - Each variation is a **four-bar loop**, marked with repeat signs; play it ad lib.

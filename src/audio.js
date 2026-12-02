@@ -5,7 +5,7 @@
 const MUSIC_TITLE_GAIN = 1.7;
 const MUSIC_BATTLE_GAIN = 1.5;
 const MUSIC_FINAL_GAIN = 1.6;
-const MUSIC_CITY_GAIN = 3.2;
+const MUSIC_CITY_GAIN = 4.4;
 const MUSIC_DUCKED_GAIN = 0.5;
 
 // Title-theme material. The harmony stays A minor / Fmaj7 / D minor / E minor,
@@ -147,36 +147,36 @@ const EXPLORE_THEMES = {
     bpm: 50,
     chords: [[50, 53, 57, 62], [46, 50, 53, 58], [44, 48, 51, 56], [45, 49, 52, 57]],
     roots: [38, 34, 44, 45],
-    arpLift: 0, arpVol: 0.044, melodyVol: 0.065, echoVol: 0.036,
+    arpLift: 0, arpVol: 0.058, melodyVol: 0.085, echoVol: 0.048,
     variations: [
       {
         id: "low", name: "Low Toll",
         melody: [62, 58, 56, 61], echo: [57, 53, 51, 52],
-        arp: [0, 2, 1, 3, 0, 2, 1, 2], arpVol: 0.044,
+        arp: [0, 2, 1, 3, 0, 2, 1, 2], arpVol: 0.058,
         bass: [
-          { step: 0, note: 0, dur: 16, vol: 0.09, dark: 0.55 },
-          { step: 8, note: -12, dur: 10, vol: 0.065, dark: 0.6 },
-          { step: 12, note: 0, dur: 6, vol: 0.04, dark: 0.55 }
+          { step: 0, note: 0, dur: 16, vol: 0.115, dark: 0.7 },
+          { step: 8, note: -12, dur: 10, vol: 0.082, dark: 0.75 },
+          { step: 12, note: 0, dur: 6, vol: 0.052, dark: 0.7 }
         ]
       },
       {
         id: "chromatic", name: "Chromatic",
         melody: [61, 60, 58, 57], echo: [56, 55, 53, 52],
-        arp: [1, 2, 0, 1, 3, 2, 1, 0], arpVol: 0.042,
+        arp: [1, 2, 0, 1, 3, 2, 1, 0], arpVol: 0.055,
         bass: [
-          { step: 0, note: 0, dur: 14, vol: 0.085, dark: 0.6 },
-          { step: 8, note: -1, dur: 9, vol: 0.06, dark: 0.65 },
-          { step: 12, note: -12, dur: 7, vol: 0.045, dark: 0.6 }
+          { step: 0, note: 0, dur: 14, vol: 0.108, dark: 0.75 },
+          { step: 8, note: -1, dur: 9, vol: 0.078, dark: 0.8 },
+          { step: 12, note: -12, dur: 7, vol: 0.058, dark: 0.75 }
         ]
       },
       {
         id: "hollow", name: "Hollow",
         melody: [50, 53, 56, 58], echo: [45, 48, 51, 53],
-        arp: [0, 1, 0, 2, 0, 1, 0, 2], arpVol: 0.04,
+        arp: [0, 1, 0, 2, 0, 1, 0, 2], arpVol: 0.052,
         bass: [
-          { step: 0, note: 0, dur: 18, vol: 0.08, dark: 0.65 },
-          { step: 8, note: -12, dur: 12, vol: 0.06, dark: 0.7 },
-          { step: 12, note: 7, dur: 5, vol: 0.028, dark: 0.62 }
+          { step: 0, note: 0, dur: 18, vol: 0.102, dark: 0.8 },
+          { step: 8, note: -12, dur: 12, vol: 0.078, dark: 0.85 },
+          { step: 12, note: 7, dur: 5, vol: 0.038, dark: 0.77 }
         ]
       }
     ]
@@ -679,24 +679,43 @@ export class AudioEngine {
     const s = step % 16;
     const chord = config.chords[bar];
     const root = config.roots[bar];
+    const city = theme === "city";
 
     for (const hit of variation.bass) {
       if (s !== hit.step) continue;
       this.pianoNote(this.mtof(root + hit.note), t0, stepDur * hit.dur, hit.vol, null, hit.dark);
     }
+    if (city) {
+      // Vex's theme: a coercive low pedal, a mid-register chord pad, a high
+      // minor-second siren and a slow root/fifth heartbeat. It should feel
+      // like the city is talking over you rather than accompanying you.
+      if (s === 0) {
+        this.pianoNote(this.mtof(root - 12), t0, stepDur * 16, 0.105, null, 0.9);
+        for (const note of chord) {
+          this.pianoNote(this.mtof(note + 12), t0, stepDur * 12, 0.038, null, 0.55);
+        }
+        this.pianoNote(this.mtof(variation.melody[bar] + 12), t0, stepDur * 7.4, 0.03, this.arpBus, 0.25);
+      }
+      if (s === 0 || s === 8) {
+        this.pianoNote(this.mtof(root + 25), t0, stepDur * 6, 0.024, this.arpBus, 0.15);
+      }
+      if (s === 4 || s === 12) {
+        this.pianoNote(this.mtof(root - 5), t0, stepDur * 3, 0.062, null, 0.85);
+      }
+    }
     if (s % 2 === 0) {
       const arp = variation.arp;
       const lift = variation.arpLift ?? config.arpLift ?? 12;
       const vol = variation.arpVol ?? config.arpVol ?? 0.04;
-      this.pianoNote(this.mtof(chord[arp[s / 2]] + lift), t0, stepDur * 3.4, vol, this.arpBus, 0.18);
+      this.pianoNote(this.mtof(chord[arp[s / 2]] + lift), t0, stepDur * 3.4, vol, this.arpBus, city ? 0.34 : 0.18);
     }
     if (s === 0) {
       const vol = variation.melodyVol ?? config.melodyVol ?? 0.04;
-      this.pianoNote(this.mtof(variation.melody[bar]), t0, stepDur * 7.4, vol, this.arpBus, 0.16);
+      this.pianoNote(this.mtof(variation.melody[bar]), t0, stepDur * 7.4, vol, this.arpBus, city ? 0.3 : 0.16);
     }
     if (s === 12) {
       const vol = variation.echoVol ?? config.echoVol ?? 0.026;
-      this.pianoNote(this.mtof(variation.echo[bar]), t0, stepDur * 4.6, vol, this.arpBus, 0.24);
+      this.pianoNote(this.mtof(variation.echo[bar]), t0, stepDur * 4.6, vol, this.arpBus, city ? 0.42 : 0.24);
     }
   }
 

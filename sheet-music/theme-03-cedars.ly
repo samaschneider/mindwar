@@ -41,13 +41,13 @@ upperA = \absolute {
     <d' d''>2 r4 <a a'>4 |
     <c' c''>2 r4 <f f'>4 |
     <g g'>2 r4 <e e'>4
-      }
+  }
       \new Voice { \voiceTwo
     <f f'>8 <a a'>8 <d d'>8 <f f'>8 <a a'>8 <d d'>8 <f f'>8 <a a'>8 |
     <d d'>8 <f f'>8 <bes bes'>8 <d d'>8 <f f'>8 <bes bes'>8 <d d'>8 <f f'>8 |
     <a a'>8 <c' c''>8 <f f'>8 <a a'>8 <c' c''>8 <f f'>8 <a a'>8 <c' c''>8 |
     <e e'>8 <g g'>8 <c c'>8 <e e'>8 <g g'>8 <c c'>8 <e e'>8 <g g'>8
-      }
+  }
     >>
   }
 }
@@ -62,13 +62,7 @@ lowerA = \absolute {
     \sustainOn <bes, bes,,>4 <f f,>4 <bes,, bes,,,>2 \sustainOff |
     \sustainOn <f f,>4 <c c'>4 <f, f,,>2 \sustainOff |
     \sustainOn <c c,>4 <g g,>4 <c, c,,>2 \sustainOff
-      }
-      \new Voice { \voiceTwo
-    r1 |
-    r1 |
-    r1 |
-    r1
-      }
+  }
     >>
   }
 }
@@ -94,13 +88,13 @@ upperB = \absolute {
     <c' c''>2 r4 <f f'>4 |
     <a a'>2 r4 <d d'>4 |
     <f f'>2 r4 <a a'>4
-      }
+  }
       \new Voice { \voiceTwo
     <a a'>8 <f f'>8 <d d'>8 <a a'>8 <d d'>8 <f f'>8 <a a'>8 <f f'>8 |
     <f f'>8 <d d'>8 <bes bes'>8 <f f'>8 <bes bes'>8 <d d'>8 <f f'>8 <d d'>8 |
     <c' c''>8 <a a'>8 <f f'>8 <c' c''>8 <f f'>8 <a a'>8 <c' c''>8 <a a'>8 |
     <g g'>8 <e e'>8 <c c'>8 <g g'>8 <c c'>8 <e e'>8 <g g'>8 <e e'>8
-      }
+  }
     >>
   }
 }
@@ -115,13 +109,7 @@ lowerB = \absolute {
     \sustainOn <bes, bes,,>4 <f f,>4 <bes,, bes,,,>4 <f f,>4 \sustainOff |
     \sustainOn <f f,>4 <c c'>4 <f, f,,>4 <c c'>4 \sustainOff |
     \sustainOn <c c,>4 <g g,>4 <c, c,,>4 <g g,>4 \sustainOff
-      }
-      \new Voice { \voiceTwo
-    r1 |
-    r1 |
-    r1 |
-    r1
-      }
+  }
     >>
   }
 }
@@ -146,13 +134,13 @@ upperC = \absolute {
     <e' e''>2 r4 <a a'>4 |
     <d' d''>2 r4 <g g'>4 |
     <c' c''>2 r4 <f f'>4
-      }
+  }
       \new Voice { \voiceTwo
     <f f'>8 <a a'>8 <d' d''>8 <f f'>8 <a a'>8 <d' d''>8 <d d'>8 <f f'>8 |
     <d d'>8 <f f'>8 <bes bes'>8 <d d'>8 <f f'>8 <bes bes'>8 <bes bes'>8 <d d'>8 |
     <a a'>8 <c' c''>8 <f' f''>8 <a a'>8 <c' c''>8 <f' f''>8 <f f'>8 <a a'>8 |
     <e e'>8 <g g'>8 <c' c''>8 <e e'>8 <g g'>8 <c' c''>8 <c c'>8 <e e'>8
-      }
+  }
     >>
   }
 }
@@ -167,13 +155,7 @@ lowerC = \absolute {
     \sustainOn <bes, bes,,>4 <bes bes,>4 <bes,, bes,,,>4 <f f,>4 \sustainOff |
     \sustainOn <f f,>4 <f f'>4 <f, f,,>4 <c c'>4 \sustainOff |
     \sustainOn <c c,>4 <c c'>4 <c, c,,>4 <g g,>4 \sustainOff
-      }
-      \new Voice { \voiceTwo
-    r1 |
-    r1 |
-    r1 |
-    r1
-      }
+  }
     >>
   }
 }

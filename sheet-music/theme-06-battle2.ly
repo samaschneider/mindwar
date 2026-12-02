@@ -41,13 +41,13 @@ upperA = \absolute {
     <bes bes' bes, c' c'' d f>4-> r4 <bes bes' d f f'>8.-> r4 r16 |
     <a a' c' f f' f''>4-> r4 <a c' d d' f' f''>8.-> r4 r16 |
     <c c' c'' e f f' g>4-> r4 <c' c'' e f f' g>8.-> r4 r16
-      }
+  }
       \new Voice { \voiceTwo
     d'16-. a'16-. f'16-. d''16-. a'16-. f'16-. d'16-. a'16-. f'16-. d''16-. a'16-. d'16-. f'16-. a'16-. d''16-. f'16-. |
     bes16-. f'16-. d'16-. bes'16-. f'16-. d'16-. bes16-. f'16-. d'16-. bes'16-. f'16-. bes16-. d'16-. f'16-. bes'16-. d'16-. |
     f'16-. c''16-. a'16-. f''16-. c''16-. a'16-. f'16-. c''16-. a'16-. f''16-. c''16-. f'16-. a'16-. c''16-. f''16-. a'16-. |
     c'16-. g'16-. e'16-. c''16-. g'16-. e'16-. c'16-. g'16-. e'16-. c''16-. g'16-. c'16-. e'16-. g'16-. c''16-. e'16-.
-      }
+  }
     >>
   }
 }
@@ -62,13 +62,13 @@ lowerA = \absolute {
     \sustainOn <bes, bes,,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes bes,>8 \sustainOff |
     \sustainOn <f f,>8 <f f,>8 <f f'>8 <c c'>8 <f f,>8 <f f'>8 <c c'>8 <f f'>8 \sustainOff |
     \sustainOn <c c,>8 <c c,>8 <c c'>8 <g g,>8 <c c,>8 <c c'>8 <g g,>8 <c c'>8 \sustainOff
-      }
+  }
       \new Voice { \voiceTwo
     r1 |
     <bes,, bes,,,>2 r2 |
     r1 |
     <c, c,,>2 r2
-      }
+  }
     >>
   }
 }
@@ -94,13 +94,13 @@ upperB = \absolute {
     <bes bes' bes, d d' d'' f>4-> r4 <a a' bes bes' d f>8.-> r4 r16 |
     <a c' f f' f''>4-> r4 <a c' c'' f' f''>8.-> r4 r16 |
     <c c' c'' d' d'' e g>4-> r4 <a a' c' c'' e g>8.-> r4 r16
-      }
+  }
       \new Voice { \voiceTwo
     d'16-. a'16-. f'16-. d''16-. a'16-. f'16-. d'16-. a'16-. f'16-. d''16-. a'16-. d'16-. f'16-. a'16-. d''16-. f'16-. |
     bes16-. f'16-. d'16-. bes'16-. f'16-. d'16-. bes16-. f'16-. d'16-. bes'16-. f'16-. bes16-. d'16-. f'16-. bes'16-. d'16-. |
     f'16-. c''16-. a'16-. f''16-. c''16-. a'16-. f'16-. c''16-. a'16-. f''16-. c''16-. f'16-. a'16-. c''16-. f''16-. a'16-. |
     c'16-. g'16-. e'16-. c''16-. g'16-. e'16-. c'16-. g'16-. e'16-. c''16-. g'16-. c'16-. e'16-. g'16-. c''16-. e'16-.
-      }
+  }
     >>
   }
 }
@@ -115,13 +115,13 @@ lowerB = \absolute {
     \sustainOn <bes, bes,,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes bes,>8 \sustainOff |
     \sustainOn <f f,>8 <f f,>8 <f f'>8 <c c'>8 <f f,>8 <f f'>8 <c c'>8 <f f'>8 \sustainOff |
     \sustainOn <c c,>8 <c c,>8 <c c'>8 <g g,>8 <c c,>8 <c c'>8 <g g,>8 <c c'>8 \sustainOff
-      }
+  }
       \new Voice { \voiceTwo
     r1 |
     <bes,, bes,,,>2 r2 |
     r1 |
     <c, c,,>2 r2
-      }
+  }
     >>
   }
 }
@@ -146,13 +146,13 @@ upperC = \absolute {
     <bes bes' bes, d f f'>4-> r4 <bes bes' d d' f>8.-> r4 r16 |
     <a a' c' f f' f''>4-> r4 <a c' f f' f''>8.-> r4 r16 |
     <c c' c'' e g>4-> r4 <c' c'' d d' e g>8.-> r4 r16
-      }
+  }
       \new Voice { \voiceTwo
     d'16-. a'16-. f'16-. d''16-. a'16-. f'16-. d'16-. a'16-. f'16-. d''16-. a'16-. d'16-. f'16-. a'16-. d''16-. f'16-. |
     bes16-. f'16-. d'16-. bes'16-. f'16-. d'16-. bes16-. f'16-. d'16-. bes'16-. f'16-. bes16-. d'16-. f'16-. bes'16-. d'16-. |
     f'16-. c''16-. a'16-. f''16-. c''16-. a'16-. f'16-. c''16-. a'16-. f''16-. c''16-. f'16-. a'16-. c''16-. f''16-. a'16-. |
     c'16-. g'16-. e'16-. c''16-. g'16-. e'16-. c'16-. g'16-. e'16-. c''16-. g'16-. c'16-. e'16-. g'16-. c''16-. e'16-.
-      }
+  }
     >>
   }
 }
@@ -167,13 +167,13 @@ lowerC = \absolute {
     \sustainOn <bes, bes,,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes bes,>8 \sustainOff |
     \sustainOn <f f,>8 <f f,>8 <f f'>8 <c c'>8 <f f,>8 <f f'>8 <c c'>8 <f f'>8 \sustainOff |
     \sustainOn <c c,>8 <c c,>8 <c c'>8 <g g,>8 <c c,>8 <c c'>8 <g g,>8 <c c'>8 \sustainOff
-      }
+  }
       \new Voice { \voiceTwo
     r1 |
     <bes,, bes,,,>2 r2 |
     r1 |
     <c, c,,>2 r2
-      }
+  }
     >>
   }
 }
@@ -198,13 +198,13 @@ upperD = \absolute {
     <bes bes' bes, d d' d'' f>4-> r4 <a a' bes bes' d f>8.-> r4 r16 |
     <a c' f f' f''>4-> r4 <a c' f f' f''>8.-> r4 r16 |
     <c c' c'' e g>4-> r4 <c' c'' d d' e g>8.-> r4 r16
-      }
+  }
       \new Voice { \voiceTwo
     d'16-. a'16-. f'16-. d''16-. a'16-. f'16-. d'16-. a'16-. f'16-. d''16-. a'16-. d'16-. f'16-. a'16-. d''16-. f'16-. |
     bes16-. f'16-. d'16-. bes'16-. f'16-. d'16-. bes16-. f'16-. d'16-. bes'16-. f'16-. bes16-. d'16-. f'16-. bes'16-. d'16-. |
     f'16-. c''16-. a'16-. f''16-. c''16-. a'16-. f'16-. c''16-. a'16-. f''16-. c''16-. f'16-. a'16-. c''16-. f''16-. a'16-. |
     c'16-. g'16-. e'16-. c''16-. g'16-. e'16-. c'16-. g'16-. e'16-. c''16-. g'16-. c'16-. e'16-. g'16-. c''16-. e'16-.
-      }
+  }
     >>
   }
 }
@@ -219,13 +219,13 @@ lowerD = \absolute {
     \sustainOn <bes, bes,,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes bes,>8 \sustainOff |
     \sustainOn <f f,>8 <f f,>8 <f f'>8 <c c'>8 <f f,>8 <f f'>8 <c c'>8 <f f'>8 \sustainOff |
     \sustainOn <c c,>8 <c c,>8 <c c'>8 <g g,>8 <c c,>8 <c c'>8 <g g,>8 <c c'>8 \sustainOff
-      }
+  }
       \new Voice { \voiceTwo
     r1 |
     <bes,, bes,,,>2 r2 |
     r1 |
     <c, c,,>2 r2
-      }
+  }
     >>
   }
 }
