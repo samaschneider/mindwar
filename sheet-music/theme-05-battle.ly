@@ -39,14 +39,14 @@ upperA = \absolute {
       \new Voice { \voiceOne
     <a a' a'' c' e' e''>4-> r4 <a' a'' c' c'' e'>8.-> r4 r16 |
     <a c' d' d'' e' e'' f>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
-    <a c' c'' d d' d'' f>4-> r4 <a d' d'' f g g'>8.-> r4 r16 |
-    <b b' e e' e'' g>4-> r4 <b e e' e'' g>8.-> r4 r16
+    <c c' c'' e g>4-> r4 <c' c'' e g g'>8.-> r4 r16 |
+    <b b' d' g g' g''>4-> r4 <b d' e e' g' g''>8.-> r4 r16
   }
       \new Voice { \voiceTwo
     a''16-. e''16-. c''16-. a'16-. e''16-. c''16-. a'16-. e''16-. a''16-. e''16-. c''16-. a'16-. c''16-. e''16-. c''16-. a'16-. |
     e''16-. c''16-. a'16-. f'16-. c''16-. a'16-. f'16-. c''16-. e''16-. c''16-. a'16-. f'16-. a'16-. c''16-. a'16-. f'16-. |
-    d''16-. a'16-. f'16-. d'16-. a'16-. f'16-. d'16-. a'16-. d''16-. a'16-. f'16-. d'16-. f'16-. a'16-. f'16-. d'16-. |
-    e''16-. b'16-. g'16-. e'16-. b'16-. g'16-. e'16-. b'16-. e''16-. b'16-. g'16-. e'16-. g'16-. b'16-. g'16-. e'16-.
+    c''16-. g'16-. e'16-. c'16-. g'16-. e'16-. c'16-. g'16-. c''16-. g'16-. e'16-. c'16-. e'16-. g'16-. e'16-. c'16-. |
+    g''16-. d''16-. b'16-. g'16-. d''16-. b'16-. g'16-. d''16-. g''16-. d''16-. b'16-. g'16-. b'16-. d''16-. b'16-. g'16-.
   }
     >>
   }
@@ -60,14 +60,14 @@ lowerA = \absolute {
       \new Voice { \voiceOne
     \sustainOn <a a,>8 <a a,>8 <a a'>8 <e e'>8 <a a,>8 <a a'>8 <e e'>8 <a a'>8 \sustainOff |
     \sustainOn <f f,>8 <f f,>8 <f f'>8 <c c'>8 <f f,>8 <f f'>8 <c c'>8 <f f'>8 \sustainOff |
-    \sustainOn <d d,>8 <d d,>8 <d d'>8 <a a,>8 <d d,>8 <d d'>8 <a a,>8 <d d'>8 \sustainOff |
-    \sustainOn <e e,>8 <e e,>8 <e e'>8 <b b,>8 <e e,>8 <e e'>8 <b b,>8 <e e'>8 \sustainOff
+    \sustainOn <c c'>8 <c c'>8 <c' c''>8 <g g'>8 <c c'>8 <c' c''>8 <g g'>8 <c' c''>8 \sustainOff |
+    \sustainOn <g g,>8 <g g,>8 <g g'>8 <d d'>8 <g g,>8 <g g'>8 <d d'>8 <g g'>8 \sustainOff
   }
       \new Voice { \voiceTwo
     r1 |
     <f, f,,>2 r2 |
     r1 |
-    <e, e,,>2 r2
+    <g, g,,>2 r2
   }
     >>
   }
@@ -76,7 +76,7 @@ lowerA = \absolute {
 \markup { \bold "1. Assault" }
 \score {
   \new PianoStaff \with { instrumentName = "Piano" } <<
-    \new ChordNames \chordmode { a1:m f1:maj7 d1:m e1:m }
+    \new ChordNames \chordmode { a1:m f1 c1 g1 }
     \new Staff = "upperA" \upperA
     \new Staff = "lowerA" \lowerA
   >>
@@ -92,14 +92,14 @@ upperB = \absolute {
       \new Voice { \voiceOne
     <a a' a'' c' c'' e'>4-> r4 <a a' a'' c' e'>8.-> r4 r16 |
     <a c' e' e'' f f' f''>4-> r4 <a c' c'' e' e''>8.-> r4 r16 |
-    <a d d' d'' f>4-> r4 <a a' d' d'' f>8.-> r4 r16 |
-    <b b' e e' e'' g>4-> r4 <b e' e'' g g'>8.-> r4 r16
+    <c c' c'' d' d'' e g>4-> r4 <a a' c' c'' e g>8.-> r4 r16 |
+    <b b' d' g g' g''>4-> r4 <b d' g g' g''>8.-> r4 r16
   }
       \new Voice { \voiceTwo
     a''16-. e''16-. c''16-. a'16-. e''16-. c''16-. a'16-. e''16-. a''16-. e''16-. c''16-. a'16-. c''16-. e''16-. c''16-. a'16-. |
     e''16-. c''16-. a'16-. f'16-. c''16-. a'16-. f'16-. c''16-. e''16-. c''16-. a'16-. f'16-. a'16-. c''16-. a'16-. f'16-. |
-    d''16-. a'16-. f'16-. d'16-. a'16-. f'16-. d'16-. a'16-. d''16-. a'16-. f'16-. d'16-. f'16-. a'16-. f'16-. d'16-. |
-    e''16-. b'16-. g'16-. e'16-. b'16-. g'16-. e'16-. b'16-. e''16-. b'16-. g'16-. e'16-. g'16-. b'16-. g'16-. e'16-.
+    c''16-. g'16-. e'16-. c'16-. g'16-. e'16-. c'16-. g'16-. c''16-. g'16-. e'16-. c'16-. e'16-. g'16-. e'16-. c'16-. |
+    g''16-. d''16-. b'16-. g'16-. d''16-. b'16-. g'16-. d''16-. g''16-. d''16-. b'16-. g'16-. b'16-. d''16-. b'16-. g'16-.
   }
     >>
   }
@@ -113,14 +113,14 @@ lowerB = \absolute {
       \new Voice { \voiceOne
     \sustainOn <a a,>8 <a a,>8 <a a'>8 <e e'>8 <a a,>8 <a a'>8 <e e'>8 <a a'>8 \sustainOff |
     \sustainOn <f f,>8 <f f,>8 <f f'>8 <c c'>8 <f f,>8 <f f'>8 <c c'>8 <f f'>8 \sustainOff |
-    \sustainOn <d d,>8 <d d,>8 <d d'>8 <a a,>8 <d d,>8 <d d'>8 <a a,>8 <d d'>8 \sustainOff |
-    \sustainOn <e e,>8 <e e,>8 <e e'>8 <b b,>8 <e e,>8 <e e'>8 <b b,>8 <e e'>8 \sustainOff
+    \sustainOn <c c'>8 <c c'>8 <c' c''>8 <g g'>8 <c c'>8 <c' c''>8 <g g'>8 <c' c''>8 \sustainOff |
+    \sustainOn <g g,>8 <g g,>8 <g g'>8 <d d'>8 <g g,>8 <g g'>8 <d d'>8 <g g'>8 \sustainOff
   }
       \new Voice { \voiceTwo
     r1 |
     <f, f,,>2 r2 |
     r1 |
-    <e, e,,>2 r2
+    <g, g,,>2 r2
   }
     >>
   }
@@ -144,14 +144,14 @@ upperC = \absolute {
       \new Voice { \voiceOne
     <a a' a'' c' e'>4-> r4 <a' a'' c' e' f f'>8.-> r4 r16 |
     <a c' c'' e' e'' f>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
-    <a d d' d'' f>4-> r4 <a c' c'' d' d'' f>8.-> r4 r16 |
-    <b e e' e'' g>4-> r4 <b b' e' e'' g>8.-> r4 r16
+    <c c' c'' d' d'' e g>4-> r4 <c' c'' e g>8.-> r4 r16 |
+    <b d' e' e'' g g' g''>4-> r4 <b b' d' g' g''>8.-> r4 r16
   }
       \new Voice { \voiceTwo
     a''16-. e''16-. c''16-. a'16-. e''16-. c''16-. a'16-. e''16-. a''16-. e''16-. c''16-. a'16-. c''16-. e''16-. c''16-. a'16-. |
     e''16-. c''16-. a'16-. f'16-. c''16-. a'16-. f'16-. c''16-. e''16-. c''16-. a'16-. f'16-. a'16-. c''16-. a'16-. f'16-. |
-    d''16-. a'16-. f'16-. d'16-. a'16-. f'16-. d'16-. a'16-. d''16-. a'16-. f'16-. d'16-. f'16-. a'16-. f'16-. d'16-. |
-    e''16-. b'16-. g'16-. e'16-. b'16-. g'16-. e'16-. b'16-. e''16-. b'16-. g'16-. e'16-. g'16-. b'16-. g'16-. e'16-.
+    c''16-. g'16-. e'16-. c'16-. g'16-. e'16-. c'16-. g'16-. c''16-. g'16-. e'16-. c'16-. e'16-. g'16-. e'16-. c'16-. |
+    g''16-. d''16-. b'16-. g'16-. d''16-. b'16-. g'16-. d''16-. g''16-. d''16-. b'16-. g'16-. b'16-. d''16-. b'16-. g'16-.
   }
     >>
   }
@@ -165,14 +165,14 @@ lowerC = \absolute {
       \new Voice { \voiceOne
     \sustainOn <a a,>8 <a a,>8 <a a'>8 <e e'>8 <a a,>8 <a a'>8 <e e'>8 <a a'>8 \sustainOff |
     \sustainOn <f f,>8 <f f,>8 <f f'>8 <c c'>8 <f f,>8 <f f'>8 <c c'>8 <f f'>8 \sustainOff |
-    \sustainOn <d d,>8 <d d,>8 <d d'>8 <a a,>8 <d d,>8 <d d'>8 <a a,>8 <d d'>8 \sustainOff |
-    \sustainOn <e e,>8 <e e,>8 <e e'>8 <b b,>8 <e e,>8 <e e'>8 <b b,>8 <e e'>8 \sustainOff
+    \sustainOn <c c'>8 <c c'>8 <c' c''>8 <g g'>8 <c c'>8 <c' c''>8 <g g'>8 <c' c''>8 \sustainOff |
+    \sustainOn <g g,>8 <g g,>8 <g g'>8 <d d'>8 <g g,>8 <g g'>8 <d d'>8 <g g'>8 \sustainOff
   }
       \new Voice { \voiceTwo
     r1 |
     <f, f,,>2 r2 |
     r1 |
-    <e, e,,>2 r2
+    <g, g,,>2 r2
   }
     >>
   }
@@ -196,14 +196,14 @@ upperD = \absolute {
       \new Voice { \voiceOne
     <a a' a'' c' c'' e'>4-> r4 <a a' a'' c' e'>8.-> r4 r16 |
     <a c' c'' e' e'' f>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
-    <a d d' d'' f>4-> r4 <a d' d'' f g g'>8.-> r4 r16 |
-    <b b' e e' e'' g>4-> r4 <b e e' e'' g>8.-> r4 r16
+    <c c' c'' d' d'' e g>4-> r4 <c' c'' e g g'>8.-> r4 r16 |
+    <b b' d' g g' g''>4-> r4 <b d' e e' g' g''>8.-> r4 r16
   }
       \new Voice { \voiceTwo
     a''16-. e''16-. c''16-. a'16-. e''16-. c''16-. a'16-. e''16-. a''16-. e''16-. c''16-. a'16-. c''16-. e''16-. c''16-. a'16-. |
     e''16-. c''16-. a'16-. f'16-. c''16-. a'16-. f'16-. c''16-. e''16-. c''16-. a'16-. f'16-. a'16-. c''16-. a'16-. f'16-. |
-    d''16-. a'16-. f'16-. d'16-. a'16-. f'16-. d'16-. a'16-. d''16-. a'16-. f'16-. d'16-. f'16-. a'16-. f'16-. d'16-. |
-    e''16-. b'16-. g'16-. e'16-. b'16-. g'16-. e'16-. b'16-. e''16-. b'16-. g'16-. e'16-. g'16-. b'16-. g'16-. e'16-.
+    c''16-. g'16-. e'16-. c'16-. g'16-. e'16-. c'16-. g'16-. c''16-. g'16-. e'16-. c'16-. e'16-. g'16-. e'16-. c'16-. |
+    g''16-. d''16-. b'16-. g'16-. d''16-. b'16-. g'16-. d''16-. g''16-. d''16-. b'16-. g'16-. b'16-. d''16-. b'16-. g'16-.
   }
     >>
   }
@@ -217,14 +217,14 @@ lowerD = \absolute {
       \new Voice { \voiceOne
     \sustainOn <a a,>8 <a a,>8 <a a'>8 <e e'>8 <a a,>8 <a a'>8 <e e'>8 <a a'>8 \sustainOff |
     \sustainOn <f f,>8 <f f,>8 <f f'>8 <c c'>8 <f f,>8 <f f'>8 <c c'>8 <f f'>8 \sustainOff |
-    \sustainOn <d d,>8 <d d,>8 <d d'>8 <a a,>8 <d d,>8 <d d'>8 <a a,>8 <d d'>8 \sustainOff |
-    \sustainOn <e e,>8 <e e,>8 <e e'>8 <b b,>8 <e e,>8 <e e'>8 <b b,>8 <e e'>8 \sustainOff
+    \sustainOn <c c'>8 <c c'>8 <c' c''>8 <g g'>8 <c c'>8 <c' c''>8 <g g'>8 <c' c''>8 \sustainOff |
+    \sustainOn <g g,>8 <g g,>8 <g g'>8 <d d'>8 <g g,>8 <g g'>8 <d d'>8 <g g'>8 \sustainOff
   }
       \new Voice { \voiceTwo
     r1 |
     <f, f,,>2 r2 |
     r1 |
-    <e, e,,>2 r2
+    <g, g,,>2 r2
   }
     >>
   }

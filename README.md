@@ -364,32 +364,36 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
 - Pause, death/redeploy, victory and continue-operation flows.
 - Procedural audio: every gunshot, reload, pickup, alarm and footstep is synthesised with
   WebAudio. No asset files are used.
-- **Piano-only score with regional exploration themes**. The title theme is a soft 66 BPM piano
-  piece in A minor / Fmaj7 / Dm / Em. Every four-bar pass randomly chooses one of four lead
-  melodies (including a rising second theme), one of four broken-chord shapes and one of four
-  left-hand root/fifth patterns, so the loop keeps changing and the lead never repeats twice in
-  a row. Exploration uses three regional themes: **Harrow County** at 60 BPM (open Em–C–G–D),
-  **Cedar's Vill** at 72 BPM (colder Dm–B♭–F–C), and **Meridian**, which uses **Vex's darker,
-  50 BPM chromatic Dm–B♭–A♭–A theme** with a low register and dark cutoff. Each region rotates
-  three arrangements of its own material every four bars — Harrow County's **Open Sky**,
-  **Hymnal** and **Frost**; Cedar's Vill's **Empty Street**, **Colder** and **Static**; Meridian's
-  **Low Toll**, **Chromatic** and **Hollow** — so the area loop keeps changing without losing the
-  region's key or instrumentation. Vex's Meridian material is mixed far above the other exploration
-  themes and adds a sustained sub-octave pedal, a mid-register chord pad, a piercing high
-  minor-second siren and a slow root/fifth heartbeat, so the city feels like it is talking over you.
+- **Piano-only score with regional exploration themes**. The title theme is a hymn-like 66 BPM
+  piano piece in A minor with an Am–F–C–G loop. Every four-bar pass randomly chooses one of four
+  lead melodies (including a rising second theme), one of four broken-chord shapes and one of four
+  left-hand root/fifth patterns, so the loop keeps changing. The plagal F–C motion, a warm chorale
+  pad and a bell at each bar give it a hopeful, church-like lift.
+  Exploration uses three regional themes: **Harrow County** at 60 BPM (open Em–C–G–D), **Cedar's
+  Vill** at 72 BPM (Dm–B♭–F–C), and **Meridian**, which uses **Vex's darker, 64 BPM chromatic
+  Dm–B♭–A♭–A theme**. Harrow County and Cedar's Vill add bright bells over their plagal cadences.
+  Each region rotates three arrangements of its own material every four bars — Harrow County's
+  **Open Sky**, **Hymnal** and **Frost**; Cedar's Vill's **Empty Street**, **Colder** and **Static**;
+  Meridian's **Low Toll**, **Chromatic** and **Hollow** — so the area loop keeps changing without
+  losing the region's key or instrumentation. Vex's Meridian material is quieter than before but
+  faster and more crowded: a grinding 16th-note ostinato, a sour minor-second/tritone cluster and a
+  high, airless arpeggio, so the city feels like it is talking over you.
   **The Beginning** uses the title theme during its two training stages, and **The Warfront**
   shares Meridian's theme as the approach to the capital. Each normal battle randomly selects one
-  of two arrangements: the 118 BPM Am battle or a 124 BPM Dm–B♭–F–C **Battle II**, each with four
-  lead/answer phrases and a driving left-hand ostinato; the tutorial fights use the first battle
-  theme. Area-to-area changes breathe across a 2.7 s crossfade, with a filtered air swell and a
+  of two arrangements: the 118 BPM **Am–F–C–G battle** or the 124 BPM **F–C–Dm–B♭ Battle II**,
+  both built on hopeful vi–IV–I–V / I–V–vi–IV cadences, with four lead/answer phrases, a driving
+  left-hand ostinato and a high bell on each bar. The tutorial fights use the first battle theme.
+  Area-to-area changes breathe across a 2.7 s crossfade, with a filtered air swell and a
   quiet low preview of the incoming key so the two regions never hard-cut. Battle entries arrive
   in under a second with a noise riser and low thud, and battle exits let the drums close and the
   next area theme swell in over 2.9 s. The last two checkpoints —
-  **Voss's Gate** and **The Director** — use a separate **126 BPM epic final battle theme**: a
-  broad D–F–G–A lead with octave doubling, high bells, a heavy ostinato and low tolling octaves,
-  built from Vex's material. The finale rotates four arrangements every four bars —
-  **Last Stand**, **Vex's Choir**, **Breaking Sky** and **The Architect** — changing the lead,
-  answer, arpeggio and ostinato while holding the same harmony. No drums or synth pads are used.
+  **Voss's Gate** and **The Director** — use a separate **144 BPM dark final battle theme**: a
+  broad D–F–G–A lead with octave doubling, high bells, a relentless 16th-note grudge ostinato with
+  tritone and minor-second steps, and low tolling octaves, built from Vex's material. The finale
+  rotates four arrangements every four bars — **Last Stand**, **Vex's Choir**, **Breaking Sky** and
+  **The Architect** — changing the lead, answer and arpeggio while holding the same harmony and
+  grudge bass. It sits beneath the campaign themes in loudness, but is faster and more crowded,
+  with no sense of resolution. No drums or synth pads are used.
   Every piano note carries a tiny random onset (±6 ms) and detune (about ±2 cents) so repeated
   passes breathe instead of sounding machine-quantised.
   The title theme starts as soon as the page loads where the browser allows autoplay, and falls
@@ -617,14 +621,14 @@ The game was driven in Chromium at 1600 x 900 during development:
   11.25%/21.25% on Recruit, 9%/17% on Soldier, 0.5%/4.05% on Veteran (explicit chances) and
   0%/6.8% on Nightmare;
 - regional score verified: The Beginning set the title theme, Harrow County set the 60 BPM farm
-  theme, Rustgate switched to the 72 BPM suburb theme, Neon Docks switched to Vex's darker 50 BPM
+  theme, Rustgate switched to the 72 BPM suburb theme, Neon Docks switched to Vex's darker 64 BPM
   city theme, a normal checkpoint activated the 118 BPM battle theme, Battle II ran at 124 BPM,
-  and zone 33 activated the 126 BPM final battle theme; all switches ran without console errors;
+  and zone 33 activated the 144 BPM final battle theme; all switches ran without console errors;
 - area variations verified: the region themes rotated Open Sky/Hymnal/Frost, Empty
   Street/Colder/Static and Low Toll/Chromatic/Hollow without immediate repeats, and the score
   player's NOW PLAYING panel replaced the old area label with the active variation name; Vex's
-  theme was raised from 2.4 to 3.2 gain with a stronger melody, echo and arpeggio mix;
-- final battle variations verified: the 126 BPM finale rotated Last Stand, Vex's Choir, Breaking
+  theme settled at 3.6 gain, quieter than its earlier 4.4, with a denser 16th-note mix;
+- final battle variations verified: the 144 BPM finale rotated Last Stand, Vex's Choir, Breaking
   Sky and The Architect without immediate repeats, and the score player showed the active
   arrangement in its NOW PLAYING panel;
 - 35-checkpoint tutorial verified: The Beginning deployed four conscripts in stage 1 and six in

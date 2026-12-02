@@ -45,8 +45,8 @@ upperA = \absolute {
       \new Voice { \voiceTwo
     <a' a''>8 <e' e''>8 <c' c''>8 <a a'>8 <e' e''>8 <c' c''>8 <a a'>8 <e' e''>8 |
     <e' e''>8 <c' c''>8 <a a'>8 <f f'>8 <c' c''>8 <a a'>8 <f f'>8 <c' c''>8 |
-    <d' d''>8 <a a'>8 <f f'>8 <d d'>8 <a a'>8 <f f'>8 <d d'>8 <a a'>8 |
-    <e' e''>8 <b b'>8 <g g'>8 <e e'>8 <b b'>8 <g g'>8 <e e'>8 <b b'>8
+    <c' c''>8 <g g'>8 <e e'>8 <c c'>8 <g g'>8 <e e'>8 <c c'>8 <g g'>8 |
+    <g' g''>8 <d' d''>8 <b b'>8 <g g'>8 <d' d''>8 <b b'>8 <g g'>8 <d' d''>8
   }
     >>
   }
@@ -60,8 +60,8 @@ lowerA = \absolute {
       \new Voice { \voiceOne
     \sustainOn <a a, e e'>2 <a, a,,>2 \sustainOff |
     \sustainOn <c c' f f,>2 <f, f,,>2 \sustainOff |
-    \sustainOn <a a, d d,>2 <d, d,,>2 \sustainOff |
-    \sustainOn <b b, e e,>2 <e, e,,>2 \sustainOff
+    \sustainOn <c c' g g'>2 <c c,>2 \sustainOff |
+    \sustainOn <d d' g g,>2 <g, g,,>2 \sustainOff
   }
     >>
   }
@@ -70,7 +70,7 @@ lowerA = \absolute {
 \markup { \bold "1. Descent" }
 \score {
   \new PianoStaff \with { instrumentName = "Piano" } <<
-    \new ChordNames \chordmode { a1:m f1:maj7 d1:m e1:m }
+    \new ChordNames \chordmode { a1:m f1 c1 g1 }
     \new Staff = "upperA" \upperA
     \new Staff = "lowerA" \lowerA
   >>
@@ -92,8 +92,8 @@ upperB = \absolute {
       \new Voice { \voiceTwo
     <e' e''>8 <a' a''>8 <c' c''>8 <a a'>8 <a' a''>8 <e' e''>8 <c' c''>8 <a a'>8 |
     <c' c''>8 <e' e''>8 <a a'>8 <f f'>8 <e' e''>8 <c' c''>8 <a a'>8 <f f'>8 |
-    <a a'>8 <d' d''>8 <f f'>8 <d d'>8 <d' d''>8 <a a'>8 <f f'>8 <d d'>8 |
-    <b b'>8 <e' e''>8 <g g'>8 <e e'>8 <e' e''>8 <b b'>8 <g g'>8 <e e'>8
+    <g g'>8 <c' c''>8 <e e'>8 <c c'>8 <c' c''>8 <g g'>8 <e e'>8 <c c'>8 |
+    <d' d''>8 <g' g''>8 <b b'>8 <g g'>8 <g' g''>8 <d' d''>8 <b b'>8 <g g'>8
   }
     >>
   }
@@ -107,8 +107,8 @@ lowerB = \absolute {
       \new Voice { \voiceOne
     \sustainOn <a a,>4 <e e'>4 <a, a,,>4 <e e'>4 \sustainOff |
     \sustainOn <f f,>4 <c c'>4 <f, f,,>4 <c c'>4 \sustainOff |
-    \sustainOn <d d,>4 <a a,>4 <d, d,,>4 <a a,>4 \sustainOff |
-    \sustainOn <e e,>4 <b b,>4 <e, e,,>4 <b b,>4 \sustainOff
+    \sustainOn <c c'>4 <g g'>4 <c c,>4 <g g'>4 \sustainOff |
+    \sustainOn <g g,>4 <d d'>4 <g, g,,>4 <d d'>4 \sustainOff
   }
     >>
   }
@@ -138,8 +138,8 @@ upperC = \absolute {
       \new Voice { \voiceTwo
     <c' c''>8 <e' e''>8 <a' a''>8 <e' e''>8 <a a'>8 <c' c''>8 <e' e''>8 <c' c''>8 |
     <a a'>8 <c' c''>8 <e' e''>8 <c' c''>8 <f f'>8 <a a'>8 <c' c''>8 <a a'>8 |
-    <f f'>8 <a a'>8 <d' d''>8 <a a'>8 <d d'>8 <f f'>8 <a a'>8 <f f'>8 |
-    <g g'>8 <b b'>8 <e' e''>8 <b b'>8 <e e'>8 <g g'>8 <b b'>8 <g g'>8
+    <e e'>8 <g g'>8 <c' c''>8 <g g'>8 <c c'>8 <e e'>8 <g g'>8 <e e'>8 |
+    <b b'>8 <d' d''>8 <g' g''>8 <d' d''>8 <g g'>8 <b b'>8 <d' d''>8 <b b'>8
   }
     >>
   }
@@ -153,8 +153,8 @@ lowerC = \absolute {
       \new Voice { \voiceOne
     \sustainOn <a a,>4. <a, a,,>2~ <a, a,,>8 \sustainOff |
     \sustainOn <f f,>4. <f, f,,>2~ <f, f,,>8 \sustainOff |
-    \sustainOn <d d,>4. <d, d,,>2~ <d, d,,>8 \sustainOff |
-    \sustainOn <e e,>4. <e, e,,>2~ <e, e,,>8 \sustainOff
+    \sustainOn <c c'>4. <c c,>2~ <c c,>8 \sustainOff |
+    \sustainOn <g g,>4. <g, g,,>2~ <g, g,,>8 \sustainOff
   }
     >>
   }
@@ -184,8 +184,8 @@ upperD = \absolute {
       \new Voice { \voiceTwo
     <a' a''>8 <c' c''>8 <e' e''>8 <a a'>8 <e' e''>8 <a a'>8 <c' c''>8 <e' e''>8 |
     <e' e''>8 <a a'>8 <c' c''>8 <f f'>8 <c' c''>8 <f f'>8 <a a'>8 <c' c''>8 |
-    <d' d''>8 <f f'>8 <a a'>8 <d d'>8 <a a'>8 <d d'>8 <f f'>8 <a a'>8 |
-    <e' e''>8 <g g'>8 <b b'>8 <e e'>8 <b b'>8 <e e'>8 <g g'>8 <b b'>8
+    <c' c''>8 <e e'>8 <g g'>8 <c c'>8 <g g'>8 <c c'>8 <e e'>8 <g g'>8 |
+    <g' g''>8 <b b'>8 <d' d''>8 <g g'>8 <d' d''>8 <g g'>8 <b b'>8 <d' d''>8
   }
     >>
   }
@@ -199,8 +199,8 @@ lowerD = \absolute {
       \new Voice { \voiceOne
     \sustainOn <a a,>2 <e e'>2 \sustainOff |
     \sustainOn <f f,>2 <c c'>2 \sustainOff |
-    \sustainOn <d d,>2 <a a,>2 \sustainOff |
-    \sustainOn <e e,>2 <b b,>2 \sustainOff
+    \sustainOn <c c'>2 <g g'>2 \sustainOff |
+    \sustainOn <g g,>2 <d d'>2 \sustainOff
   }
     >>
   }

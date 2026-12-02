@@ -9,20 +9,20 @@ Advanced grand-staff piano transcriptions of every theme variation in MINDWAR's 
 | 01 | Title Theme | Descent, Ascent, Low, Wide | 66 BPM / A minor |
 | 02 | Harrow County | Open Sky, Hymnal, Frost | 60 BPM / E minor |
 | 03 | Cedar's Vill | Empty Street, Colder, Static | 72 BPM / D minor |
-| 04 | Vex's Theme | Low Toll, Chromatic, Hollow | 50 BPM / D minor |
+| 04 | Vex's Theme | Low Toll, Chromatic, Hollow | 64 BPM / D minor |
 | 05 | Battle Theme | Assault, Counter, Rise, Hammer | 118 BPM / A minor |
 | 06 | Battle II | Charge, Drive, Low, Hammer | 124 BPM / D minor |
-| 07 | Final Battle | Last Stand, Vex's Choir, Breaking Sky, The Architect | 126 BPM / D minor |
+| 07 | Final Battle | Last Stand, Vex's Choir, Breaking Sky, The Architect | 144 BPM / D minor |
 
 Each theme also has its own `.pdf`, `.png` preview and `.ly` LilyPond source.
 
 ## Arrangement notes
 
-- **Advanced piano arrangement.** The melody, arpeggio and bass notes are doubled at the octave, with fuller chord voicings, pedal markings, accents, staccato and dynamic shaping. The added notes are octave doublings and chord tones already present in the harmony. No melody note or chord was rewritten or transposed.
-- **Vex's Theme** adds its coercive low pedal, mid-register chord pad, high minor-second siren and slow root/fifth heartbeat as extra piano voices and bass pulses.
-- The four Title sheets pair the four title melodies with different arpeggio and bass patterns from the game's title pool. The other themes use their named in-game arrangements.
-- Pitches, harmony, tempo, key and attack rhythm follow `src/audio.js` and `public/score.html`. Sustained WebAudio tails are written as standard piano note values.
-- Each variation is a **four-bar loop**, marked with repeat signs; play it ad lib.
+- **Advanced piano arrangement.** The hymn-like themes double the melody and bass at the octave, with fuller chord voicings, pedal markings, accents, staccato and dynamic shaping. The added notes are octave doublings and chord tones already present in the harmony. No melody note or chord was rewritten or transposed.
+- **Hymn-like hope.** The title, Harrow County, Cedar's Vill and both battle themes use major-key or plagal (Amen) cadences, warm chorale pads and church-bell tones. **Vex's Theme** and **Final Battle** are the dark exception: grinding 16th-note ostinatos, minor-second/tritone clusters and no sense of resolution.
+- **Vex's Theme** adds a sustained low pedal, a chord pad with a minor-second/tritone cluster, high bells, a grudge eighth-note bass and a non-stop 16th-note arpeggio.
+- **Final Battle** adds a 16th-note grudge bass, low minor-second/tritone clusters and tolling octaves under the four lead arrangements.
+- **Layout.** One page per theme: 17 pt for the slow themes, 14 pt for Vex and the two battle themes, and 11.5 pt for the four-variation Final Battle page so every variation stays on one page.
 
 ## Rebuilding
 

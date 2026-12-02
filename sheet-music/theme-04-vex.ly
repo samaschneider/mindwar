@@ -12,12 +12,12 @@
   #(set-paper-size "a4")
   indent = 15\mm
   ragged-right = ##f
-  top-margin = 12\mm
-  bottom-margin = 12\mm
-  system-system-spacing = #'((basic-distance . 10) (minimum-distance . 6) (padding . 2))
+  top-margin = 10\mm
+  bottom-margin = 10\mm
+  system-system-spacing = #'((basic-distance . 8) (minimum-distance . 4) (padding . 2))
 }
 
-#(set-global-staff-size 17)
+#(set-global-staff-size 14)
 
 global = {
   \key d \minor
@@ -32,27 +32,33 @@ globalNoTime = {
 upperA = \absolute {
   \clef treble
   \global
-  \tempo 4 = 50
+  \tempo 4 = 64
   \mp
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    <d d'>2 ees'4. r8 |
-    <bes bes'>2 b4. r8 |
-    <aes aes'>2 a'4. r8 |
-    <cis cis'>2 bes'4. r8
+    d'4.~ d'16 r4 r16 a4 |
+    bes4.~ bes16 r4 r16 f4 |
+    aes4.~ aes16 r4 r16 ees4 |
+    cis'4.~ cis'16 r4 r16 e4
   }
       \new Voice { \voiceTwo
-    <d d'>8 <a a'>8 <f f'>8 <d d'>8 <d d'>8 <a a'>8 <f f'>8 <a a'>8 |
-    <bes bes,>8 <f f'>8 <d d'>8 <bes bes'>8 <bes bes,>8 <f f'>8 <d d'>8 <f f'>8 |
-    <aes aes,>8 <ees ees'>8 <c c'>8 <aes aes'>8 <aes aes,>8 <ees ees'>8 <c c'>8 <ees ees'>8 |
-    <a a,>8 <e e'>8 <cis cis'>8 <a a'>8 <a a,>8 <e e'>8 <cis cis'>8 <e e'>8
+    d16-. a16-. f'16-. d'16-. d16-. a16-. f'16-. a16-. d16-. a16-. f'16-. d'16-. d16-. a16-. f'16-. a16-. |
+    bes,16-. f16-. d'16-. bes16-. bes,16-. f16-. d'16-. f16-. bes,16-. f16-. d'16-. bes16-. bes,16-. f16-. d'16-. f16-. |
+    aes,16-. ees16-. c'16-. aes16-. aes,16-. ees16-. c'16-. ees16-. aes,16-. ees16-. c'16-. aes16-. aes,16-. ees16-. c'16-. ees16-. |
+    a,16-. e16-. cis'16-. a16-. a,16-. e16-. cis'16-. e16-. a,16-. e16-. cis'16-. a16-. a,16-. e16-. cis'16-. e16-.
   }
       \new Voice { \voiceThree
-    <a' d' d'' f'>2. r4 |
-    <bes bes' d' f'>2. r4 |
-    <aes aes' c' ees'>2. r4 |
-    <a a' cis' e'>2. r4
+    <a' aes d' d'' ees f'>2. r4 |
+    <b, bes bes' d' e f'>2. r4 |
+    <a aes aes' c' d' ees'>2. r4 |
+    <a a' bes cis' e' ees'>2. r4
+  }
+      \new Voice { \voiceFour
+    ees'4. r8 aes'4. r8 |
+    b4. r8 e'4. r8 |
+    a'4. r8 d''4. r8 |
+    bes'4. r8 ees''4. r8
   }
     >>
   }
@@ -64,16 +70,28 @@ lowerA = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn <d d,>2 <d, d,,>4 <d d,>4 \sustainOff |
-    \sustainOn <bes, bes,,>2 <bes,, bes,,,>4 <bes, bes,,>4 \sustainOff |
-    \sustainOn <aes aes,>2 <aes, aes,,>4 <aes aes,>4 \sustainOff |
-    \sustainOn <a a,>2 <a, a,,>4 <a a,>4 \sustainOff
+    \sustainOn d,2 d,,4 d,4 \sustainOff |
+    \sustainOn bes,,2 bes,,,4 bes,,4 \sustainOff |
+    \sustainOn aes,2 aes,,4 aes,4 \sustainOff |
+    \sustainOn a,2 a,,4 a,4 \sustainOff
   }
       \new Voice { \voiceTwo
-    d,,4 a,,8. r4 r16 a,,8. r16 |
-    bes,,,4 f,,8. r4 r16 f,,8. r16 |
-    aes,,4 ees,8. r4 r16 ees,8. r16 |
-    a,,4 e,8. r4 r16 e,8. r16
+    d,,1 |
+    bes,,,1 |
+    aes,,1 |
+    a,,1
+  }
+      \new Voice { \voiceThree
+    d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 |
+    bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 |
+    aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 |
+    a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16 a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16
+  }
+      \new Voice { \voiceFour
+    r4 a,,8. r4 r16 aes,,8. r16 |
+    r4 f,,8. r4 r16 e,,8. r16 |
+    r4 ees,8. r4 r16 d,8. r16 |
+    r4 e,8. r4 r16 ees,8. r16
   }
     >>
   }
@@ -86,7 +104,7 @@ lowerA = \absolute {
     \new Staff = "upperA" \upperA
     \new Staff = "lowerA" \lowerA
   >>
-  \layout { system-count = 1 }
+  \layout { }
 }
 %% Variation 2: Chromatic
 upperB = \absolute {
@@ -96,22 +114,28 @@ upperB = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    <cis cis'>2 ees'4. r8 |
-    <c c'>2 b4. r8 |
-    <bes bes'>2 a'4. r8 |
-    <a a'>2 bes'4. r8
+    cis'4.~ cis'16 r4 r16 aes4 |
+    c'4.~ c'16 r4 r16 g4 |
+    bes4.~ bes16 r4 r16 f4 |
+    a4.~ a16 r4 r16 e4
   }
       \new Voice { \voiceTwo
-    <f f'>8 <a a'>8 <d d'>8 <f f'>8 <d d'>8 <a a'>8 <f f'>8 <d d'>8 |
-    <d d'>8 <f f'>8 <bes bes,>8 <d d'>8 <bes bes'>8 <f f'>8 <d d'>8 <bes bes,>8 |
-    <c c'>8 <ees ees'>8 <aes aes,>8 <c c'>8 <aes aes'>8 <ees ees'>8 <c c'>8 <aes aes,>8 |
-    <cis cis'>8 <e e'>8 <a a,>8 <cis cis'>8 <a a'>8 <e e'>8 <cis cis'>8 <a a,>8
+    f16-. a16-. d'16-. f16-. d'16-. a16-. f'16-. d16-. f16-. a16-. d'16-. f16-. d'16-. a16-. f'16-. d16-. |
+    d16-. f16-. bes16-. d16-. bes16-. f16-. d'16-. bes,16-. d16-. f16-. bes16-. d16-. bes16-. f16-. d'16-. bes,16-. |
+    c16-. ees16-. aes16-. c16-. aes16-. ees16-. c'16-. aes,16-. c16-. ees16-. aes16-. c16-. aes16-. ees16-. c'16-. aes,16-. |
+    cis16-. e16-. a16-. cis16-. a16-. e16-. cis'16-. a,16-. cis16-. e16-. a16-. cis16-. a16-. e16-. cis'16-. a,16-.
   }
       \new Voice { \voiceThree
-    <a' d' d'' f'>2. r4 |
-    <bes bes' d' f'>2. r4 |
-    <aes aes' c' ees'>2. r4 |
-    <a a' cis' e'>2. r4
+    <a' aes d' d'' ees f'>2. r4 |
+    <b, bes bes' d' e f'>2. r4 |
+    <a aes aes' c' d' ees'>2. r4 |
+    <a a' bes cis' e' ees'>2. r4
+  }
+      \new Voice { \voiceFour
+    ees'4. r8 aes'4. r8 |
+    b4. r8 e'4. r8 |
+    a'4. r8 d''4. r8 |
+    bes'4. r8 ees''4. r8
   }
     >>
   }
@@ -123,16 +147,28 @@ lowerB = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn <d d,>2 <cis cis,>4 <d, d,,>4 \sustainOff |
-    \sustainOn <bes, bes,,>2 <a, a,,>4 <bes,, bes,,,>4 \sustainOff |
-    \sustainOn <aes aes,>2 <g g,>4 <aes, aes,,>4 \sustainOff |
-    \sustainOn <a a,>2 <aes aes,>4 <a, a,,>4 \sustainOff
+    \sustainOn d,2 cis,4 d,,4 \sustainOff |
+    \sustainOn bes,,2 a,,4 bes,,,4 \sustainOff |
+    \sustainOn aes,2 g,4 aes,,4 \sustainOff |
+    \sustainOn a,2 aes,4 a,,4 \sustainOff
   }
       \new Voice { \voiceTwo
-    d,,4 a,,8. r4 r16 a,,8. r16 |
-    bes,,,4 f,,8. r4 r16 f,,8. r16 |
-    aes,,4 ees,8. r4 r16 ees,8. r16 |
-    a,,4 e,8. r4 r16 e,8. r16
+    d,,1 |
+    bes,,,1 |
+    aes,,1 |
+    a,,1
+  }
+      \new Voice { \voiceThree
+    d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 |
+    bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 |
+    aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 |
+    a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16 a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16
+  }
+      \new Voice { \voiceFour
+    r4 a,,8. r4 r16 aes,,8. r16 |
+    r4 f,,8. r4 r16 e,,8. r16 |
+    r4 ees,8. r4 r16 d,8. r16 |
+    r4 e,8. r4 r16 ees,8. r16
   }
     >>
   }
@@ -144,7 +180,7 @@ lowerB = \absolute {
     \new Staff = "upperB" \upperB
     \new Staff = "lowerB" \lowerB
   >>
-  \layout { system-count = 1 }
+  \layout { }
 }
 %% Variation 3: Hollow
 upperC = \absolute {
@@ -154,22 +190,28 @@ upperC = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    <d d'>2 ees'4. r8 |
-    <f f'>2 b4. r8 |
-    <aes aes'>2 a'4. r8 |
-    <bes bes'>2 bes'4. r8
+    d4.~ d16 r4 r16 a,4 |
+    f4.~ f16 r4 r16 c4 |
+    aes4.~ aes16 r4 r16 ees4 |
+    bes4.~ bes16 r4 r16 f4
   }
       \new Voice { \voiceTwo
-    <d d'>8 <f f'>8 <d d'>8 <a a'>8 <d d'>8 <f f'>8 <d d'>8 <a a'>8 |
-    <bes bes,>8 <d d'>8 <bes bes,>8 <f f'>8 <bes bes,>8 <d d'>8 <bes bes,>8 <f f'>8 |
-    <aes aes,>8 <c c'>8 <aes aes,>8 <ees ees'>8 <aes aes,>8 <c c'>8 <aes aes,>8 <ees ees'>8 |
-    <a a,>8 <cis cis'>8 <a a,>8 <e e'>8 <a a,>8 <cis cis'>8 <a a,>8 <e e'>8
+    d16-. f16-. d'16-. a16-. d16-. f16-. d'16-. a16-. d16-. f16-. d'16-. a16-. d16-. f16-. d'16-. a16-. |
+    bes,16-. d16-. bes16-. f16-. bes,16-. d16-. bes16-. f16-. bes,16-. d16-. bes16-. f16-. bes,16-. d16-. bes16-. f16-. |
+    aes,16-. c16-. aes16-. ees16-. aes,16-. c16-. aes16-. ees16-. aes,16-. c16-. aes16-. ees16-. aes,16-. c16-. aes16-. ees16-. |
+    a,16-. cis16-. a16-. e16-. a,16-. cis16-. a16-. e16-. a,16-. cis16-. a16-. e16-. a,16-. cis16-. a16-. e16-.
   }
       \new Voice { \voiceThree
-    <a' d' d'' f'>2. r4 |
-    <bes bes' d' f'>2. r4 |
-    <aes aes' c' ees'>2. r4 |
-    <a a' cis' e'>2. r4
+    <a' aes d' d'' ees f'>2. r4 |
+    <b, bes bes' d' e f'>2. r4 |
+    <a aes aes' c' d' ees'>2. r4 |
+    <a a' bes cis' e' ees'>2. r4
+  }
+      \new Voice { \voiceFour
+    ees'4. r8 aes'4. r8 |
+    b4. r8 e'4. r8 |
+    a'4. r8 d''4. r8 |
+    bes'4. r8 ees''4. r8
   }
     >>
   }
@@ -181,16 +223,28 @@ lowerC = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn <d d,>2 <d, d,,>4 <a a,>4 \sustainOff |
-    \sustainOn <bes, bes,,>2 <bes,, bes,,,>4 <f f,>4 \sustainOff |
-    \sustainOn <aes aes,>2 <aes, aes,,>4 <ees ees'>4 \sustainOff |
-    \sustainOn <a a,>2 <a, a,,>4 <e e'>4 \sustainOff
+    \sustainOn d,2 d,,4 a,4 \sustainOff |
+    \sustainOn bes,,2 bes,,,4 f,4 \sustainOff |
+    \sustainOn aes,2 aes,,4 ees4 \sustainOff |
+    \sustainOn a,2 a,,4 e4 \sustainOff
   }
       \new Voice { \voiceTwo
-    d,,4 a,,8. r4 r16 a,,8. r16 |
-    bes,,,4 f,,8. r4 r16 f,,8. r16 |
-    aes,,4 ees,8. r4 r16 ees,8. r16 |
-    a,,4 e,8. r4 r16 e,8. r16
+    d,,1 |
+    bes,,,1 |
+    aes,,1 |
+    a,,1
+  }
+      \new Voice { \voiceThree
+    d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 |
+    bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 |
+    aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 |
+    a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16 a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16
+  }
+      \new Voice { \voiceFour
+    r4 a,,8. r4 r16 aes,,8. r16 |
+    r4 f,,8. r4 r16 e,,8. r16 |
+    r4 ees,8. r4 r16 d,8. r16 |
+    r4 e,8. r4 r16 ees,8. r16
   }
     >>
   }
@@ -202,5 +256,5 @@ lowerC = \absolute {
     \new Staff = "upperC" \upperC
     \new Staff = "lowerC" \lowerC
   >>
-  \layout { system-count = 1 }
+  \layout { }
 }

@@ -5,11 +5,12 @@
 const MUSIC_TITLE_GAIN = 1.7;
 const MUSIC_BATTLE_GAIN = 1.5;
 const MUSIC_FINAL_GAIN = 1.6;
-const MUSIC_CITY_GAIN = 4.4;
+const MUSIC_CITY_GAIN = 3.6;
 const MUSIC_DUCKED_GAIN = 0.5;
 
-// Title-theme material. The harmony stays A minor / Fmaj7 / D minor / E minor,
-// but each four-bar pass picks a different lead melody, broken-chord shape and
+// Title-theme material. The harmony stays A minor / F / C / G, a hopeful
+// vi-IV-I-V loop with a plagal F-C lift.
+// Each four-bar pass picks a different lead melody, broken-chord shape and
 // left-hand pattern, so the loop does not repeat the same eight bars forever.
 const TITLE_MELODIES = [
   { name: "descent", lead: [76, 74, 72, 71], echo: [72, 69, 67, 64] },
@@ -144,39 +145,39 @@ const EXPLORE_THEMES = {
     ]
   },
   city: {
-    bpm: 50,
+    bpm: 64,
     chords: [[50, 53, 57, 62], [46, 50, 53, 58], [44, 48, 51, 56], [45, 49, 52, 57]],
     roots: [38, 34, 44, 45],
-    arpLift: 0, arpVol: 0.058, melodyVol: 0.085, echoVol: 0.048,
+    arpLift: 0, arpVol: 0.035, melodyVol: 0.075, echoVol: 0.04,
     variations: [
       {
         id: "low", name: "Low Toll",
         melody: [62, 58, 56, 61], echo: [57, 53, 51, 52],
-        arp: [0, 2, 1, 3, 0, 2, 1, 2], arpVol: 0.058,
+        arp: [0, 2, 1, 3, 0, 2, 1, 2], arpVol: 0.035,
         bass: [
-          { step: 0, note: 0, dur: 16, vol: 0.115, dark: 0.7 },
-          { step: 8, note: -12, dur: 10, vol: 0.082, dark: 0.75 },
-          { step: 12, note: 0, dur: 6, vol: 0.052, dark: 0.7 }
+          { step: 0, note: 0, dur: 16, vol: 0.085, dark: 0.8 },
+          { step: 8, note: -12, dur: 10, vol: 0.06, dark: 0.85 },
+          { step: 12, note: 0, dur: 6, vol: 0.04, dark: 0.8 }
         ]
       },
       {
         id: "chromatic", name: "Chromatic",
         melody: [61, 60, 58, 57], echo: [56, 55, 53, 52],
-        arp: [1, 2, 0, 1, 3, 2, 1, 0], arpVol: 0.055,
+        arp: [1, 2, 0, 1, 3, 2, 1, 0], arpVol: 0.033,
         bass: [
-          { step: 0, note: 0, dur: 14, vol: 0.108, dark: 0.75 },
-          { step: 8, note: -1, dur: 9, vol: 0.078, dark: 0.8 },
-          { step: 12, note: -12, dur: 7, vol: 0.058, dark: 0.75 }
+          { step: 0, note: 0, dur: 14, vol: 0.08, dark: 0.85 },
+          { step: 8, note: -1, dur: 9, vol: 0.058, dark: 0.9 },
+          { step: 12, note: -12, dur: 7, vol: 0.042, dark: 0.85 }
         ]
       },
       {
         id: "hollow", name: "Hollow",
         melody: [50, 53, 56, 58], echo: [45, 48, 51, 53],
-        arp: [0, 1, 0, 2, 0, 1, 0, 2], arpVol: 0.052,
+        arp: [0, 1, 0, 2, 0, 1, 0, 2], arpVol: 0.031,
         bass: [
-          { step: 0, note: 0, dur: 18, vol: 0.102, dark: 0.8 },
-          { step: 8, note: -12, dur: 12, vol: 0.078, dark: 0.85 },
-          { step: 12, note: 7, dur: 5, vol: 0.038, dark: 0.77 }
+          { step: 0, note: 0, dur: 18, vol: 0.075, dark: 0.9 },
+          { step: 8, note: -12, dur: 12, vol: 0.058, dark: 0.92 },
+          { step: 12, note: 7, dur: 5, vol: 0.03, dark: 0.88 }
         ]
       }
     ]
@@ -184,7 +185,7 @@ const EXPLORE_THEMES = {
 };
 
 const FINAL_THEME = {
-  bpm: 126,
+  bpm: 144,
   chords: [[50, 53, 57, 62], [46, 50, 53, 58], [43, 46, 50, 55], [45, 49, 52, 57]],
   roots: [38, 34, 43, 33],
   variations: [
@@ -215,7 +216,7 @@ const FINAL_THEME = {
   ]
 };
 
-const MUSIC_BPM = { title: 66, battle: 118, battle2: 124, farm: 60, suburb: 72, city: 50, final: 126 };
+const MUSIC_BPM = { title: 66, battle: 118, battle2: 124, farm: 60, suburb: 72, city: 64, final: 144 };
 
 // Two different crossfades: area-to-area changes breathe slowly behind a
 // filtered air swell, while combat entries slam in and battle exits unwind.
@@ -686,36 +687,54 @@ export class AudioEngine {
       this.pianoNote(this.mtof(root + hit.note), t0, stepDur * hit.dur, hit.vol, null, hit.dark);
     }
     if (city) {
-      // Vex's theme: a coercive low pedal, a mid-register chord pad, a high
-      // minor-second siren and a slow root/fifth heartbeat. It should feel
-      // like the city is talking over you rather than accompanying you.
+      // Vex's theme: no warmth left. A grinding low ostinato, a sour
+      // minor-second/tritone cluster, and a non-stop 16th arpeggio.
       if (s === 0) {
-        this.pianoNote(this.mtof(root - 12), t0, stepDur * 16, 0.105, null, 0.9);
+        this.pianoNote(this.mtof(root - 12), t0, stepDur * 16, 0.08, null, 0.95);
         for (const note of chord) {
-          this.pianoNote(this.mtof(note + 12), t0, stepDur * 12, 0.038, null, 0.55);
+          this.pianoNote(this.mtof(note + 12), t0, stepDur * 12, 0.03, null, 0.65);
         }
-        this.pianoNote(this.mtof(variation.melody[bar] + 12), t0, stepDur * 7.4, 0.03, this.arpBus, 0.25);
+        this.pianoNote(this.mtof(root + 13), t0, stepDur * 12, 0.022, null, 0.9);
+        this.pianoNote(this.mtof(root + 18), t0, stepDur * 12, 0.022, null, 0.9);
+        this.pianoNote(this.mtof(variation.melody[bar] + 12), t0, stepDur * 7.4, 0.025, this.arpBus, 0.4);
       }
-      if (s === 0 || s === 8) {
-        this.pianoNote(this.mtof(root + 25), t0, stepDur * 6, 0.024, this.arpBus, 0.15);
+      if (s === 0) {
+        this.pianoNote(this.mtof(root + 25), t0, stepDur * 6, 0.02, this.arpBus, 0.2);
       }
-      if (s === 4 || s === 12) {
-        this.pianoNote(this.mtof(root - 5), t0, stepDur * 3, 0.062, null, 0.85);
+      if (s === 8) {
+        this.pianoNote(this.mtof(root + 30), t0, stepDur * 6, 0.02, this.arpBus, 0.2);
       }
-    }
-    if (s % 2 === 0) {
+      if (s === 4) {
+        this.pianoNote(this.mtof(root - 5), t0, stepDur * 3, 0.045, null, 0.95);
+      }
+      if (s === 12) {
+        this.pianoNote(this.mtof(root - 6), t0, stepDur * 3, 0.045, null, 0.95);
+      }
+      if (s % 2 === 0) {
+        const grudge = [0, 0, 6, 1][(s / 2) % 4];
+        this.pianoNote(this.mtof(root - 12 + grudge), t0, stepDur * 1.2, 0.05, null, 0.95);
+      }
+      const lift = variation.arpLift ?? config.arpLift ?? 12;
+      const vol = variation.arpVol ?? config.arpVol ?? 0.035;
+      const arpNote = chord[variation.arp[s % 8]] + lift + (s % 4 === 2 ? 12 : 0);
+      this.pianoNote(this.mtof(arpNote), t0, stepDur * 0.9, vol, this.arpBus, 0.6);
+    } else if (s % 2 === 0) {
       const arp = variation.arp;
       const lift = variation.arpLift ?? config.arpLift ?? 12;
       const vol = variation.arpVol ?? config.arpVol ?? 0.04;
-      this.pianoNote(this.mtof(chord[arp[s / 2]] + lift), t0, stepDur * 3.4, vol, this.arpBus, city ? 0.34 : 0.18);
+      this.pianoNote(this.mtof(chord[arp[s / 2]] + lift), t0, stepDur * 3.4, vol, this.arpBus, 0.18);
+    }
+    if (!city && (theme === "farm" || theme === "suburb") && s === 0) {
+      // A single bright bell over the plagal IV-I motion.
+      this.pianoNote(this.mtof(root + 24), t0, stepDur * 8, 0.012, this.arpBus, 0.1);
     }
     if (s === 0) {
       const vol = variation.melodyVol ?? config.melodyVol ?? 0.04;
-      this.pianoNote(this.mtof(variation.melody[bar]), t0, stepDur * 7.4, vol, this.arpBus, city ? 0.3 : 0.16);
+      this.pianoNote(this.mtof(variation.melody[bar]), t0, stepDur * 7.4, vol, this.arpBus, city ? 0.5 : 0.16);
     }
     if (s === 12) {
       const vol = variation.echoVol ?? config.echoVol ?? 0.026;
-      this.pianoNote(this.mtof(variation.echo[bar]), t0, stepDur * 4.6, vol, this.arpBus, city ? 0.42 : 0.24);
+      this.pianoNote(this.mtof(variation.echo[bar]), t0, stepDur * 4.6, vol, this.arpBus, city ? 0.65 : 0.24);
     }
   }
 
@@ -727,31 +746,34 @@ export class AudioEngine {
     const chord = FINAL_THEME.chords[bar];
     const root = FINAL_THEME.roots[bar];
 
-    if (s % 2 === 0) {
-      const offsets = variation.ostinato;
-      this.pianoNote(this.mtof(root + offsets[s / 2]), t0, stepDur * 1.5, 0.12, null, 0.55);
-    }
+    // 16th-note grudge ostinato: the old root/octave/fifth drive with
+    // tritone and minor-second steps pushed into it.
+    const grudge = [0, 0, 12, 7, 0, 12, 7, 12, 0, 1, 12, 6, 0, 12, 1, 7];
+    this.pianoNote(this.mtof(root - 12 + grudge[s]), t0, stepDur * 0.75, 0.07, null, 0.9);
     const arp = variation.arp;
-    this.pianoNote(this.mtof(chord[arp[s]] + 12), t0, stepDur * 0.8, 0.05, this.arpBus, 0.4);
+    this.pianoNote(this.mtof(chord[arp[s]] + 12), t0, stepDur * 0.7, 0.032, this.arpBus, 0.55);
 
     if (s === 0) {
       for (const note of chord) {
-        this.pianoNote(this.mtof(note), t0, stepDur * 4.6, 0.05, null, 0.5);
+        this.pianoNote(this.mtof(note), t0, stepDur * 4.6, 0.04, null, 0.7);
       }
-      // High bell and octave-doubled lead give the finale its scale.
-      this.pianoNote(this.mtof(chord[3] + 24), t0, stepDur * 3.6, 0.018, this.arpBus, 0.15);
-      this.pianoNote(this.mtof(variation.lead[bar]), t0, stepDur * 3.2, 0.06, this.arpBus, 0.2);
-      this.pianoNote(this.mtof(variation.lead[bar] - 12), t0, stepDur * 3.2, 0.032, this.arpBus, 0.35);
+      // Sour cluster: minor second and tritone against the chord.
+      this.pianoNote(this.mtof(root + 1), t0, stepDur * 4.6, 0.02, null, 0.95);
+      this.pianoNote(this.mtof(root + 6), t0, stepDur * 4.6, 0.02, null, 0.95);
+      this.pianoNote(this.mtof(chord[3] + 24), t0, stepDur * 3.6, 0.014, this.arpBus, 0.25);
+      this.pianoNote(this.mtof(variation.lead[bar]), t0, stepDur * 3.2, 0.045, this.arpBus, 0.35);
+      this.pianoNote(this.mtof(variation.lead[bar] - 12), t0, stepDur * 3.2, 0.026, this.arpBus, 0.5);
     }
     if (s === 8) {
       for (const note of chord.slice(1, 4)) {
-        this.pianoNote(this.mtof(note), t0, stepDur * 2.4, 0.038, null, 0.5);
+        this.pianoNote(this.mtof(note), t0, stepDur * 2.4, 0.03, null, 0.65);
       }
-      this.pianoNote(this.mtof(variation.answer[bar]), t0, stepDur * 2.6, 0.05, this.arpBus, 0.35);
-      this.pianoNote(this.mtof(variation.answer[bar] - 12), t0, stepDur * 2.6, 0.028, this.arpBus, 0.45);
+      this.pianoNote(this.mtof(variation.answer[bar]), t0, stepDur * 2.6, 0.04, this.arpBus, 0.45);
+      this.pianoNote(this.mtof(variation.answer[bar] - 12), t0, stepDur * 2.6, 0.022, this.arpBus, 0.55);
+      this.pianoNote(this.mtof(root + 1), t0, stepDur * 2.4, 0.016, null, 0.95);
     }
     if ((bar === 1 || bar === 3) && s === 0) {
-      this.pianoNote(this.mtof(root - 12), t0, stepDur * 8, 0.08, null, 0.6);
+      this.pianoNote(this.mtof(root - 12), t0, stepDur * 8, 0.062, null, 0.9);
     }
   }
 
@@ -789,11 +811,11 @@ export class AudioEngine {
     const s = step % 16;
     const chords = [
       [57, 60, 64, 69],   // Am
-      [53, 57, 60, 64],   // Fmaj7
-      [50, 53, 57, 62],   // Dm
-      [52, 55, 59, 64]    // Em
+      [53, 57, 60, 64],   // F
+      [48, 52, 55, 60],   // C
+      [55, 59, 62, 67]    // G
     ];
-    const bassRoots = [45, 41, 38, 40];
+    const bassRoots = [45, 41, 48, 43];
     const chord = chords[bar];
     const root = bassRoots[bar];
     const melody = this.titleMelody || TITLE_MELODIES[0];
@@ -809,6 +831,15 @@ export class AudioEngine {
     // Right hand: a broken chord that changes shape between passes.
     if (s % 2 === 0) {
       this.pianoNote(this.mtof(chord[arp[s / 2]] + 12), t0, stepDur * 3.8, 0.045, this.arpBus, 0.15);
+    }
+
+    // A warm hymn-like pad and a bell at the top of each bar. The plagal
+    // F-C motion in bars 2-3 gives the loop its hopeful, church-like lift.
+    if (s === 0) {
+      for (const note of chord) {
+        this.pianoNote(this.mtof(note + 12), t0, stepDur * 12, 0.022, this.arpBus, 0.2);
+      }
+      this.pianoNote(this.mtof(root + 24), t0, stepDur * 8, 0.012, this.arpBus, 0.05);
     }
 
     // Sparse lead and answer. The lead melody rotates between four phrases,
@@ -841,11 +872,11 @@ export class AudioEngine {
     // harmony, but one of four lead phrases and a hard-driven arrangement.
     const chords = [
       [57, 60, 64, 69],   // Am
-      [53, 57, 60, 64],   // Fmaj7
-      [50, 53, 57, 62],   // Dm
-      [52, 55, 59, 64]    // Em
+      [53, 57, 60, 64],   // F
+      [48, 52, 55, 60],   // C
+      [55, 59, 62, 67]    // G
     ];
-    const bassRoots = [45, 41, 38, 40];
+    const bassRoots = [45, 41, 48, 43];
     const chord = chords[bar];
     const root = bassRoots[bar];
     const melody = this.battleMelody || BATTLE_MELODIES[0];
@@ -865,6 +896,8 @@ export class AudioEngine {
       for (const note of chord) {
         this.pianoNote(this.mtof(note), t0, stepDur * 4.8, 0.042, null, 0.45);
       }
+      // Church-like bell over the major-key progression.
+      this.pianoNote(this.mtof(root + 24), t0, stepDur * 4.0, 0.014, this.arpBus, 0.1);
       // One of four battle lead phrases, played with more attack.
       this.pianoNote(this.mtof(melody.lead[bar]), t0, stepDur * 3.6, 0.052, this.arpBus, 0.2);
     }
@@ -909,15 +942,15 @@ export class AudioEngine {
     if (step === 0) this.pickBattle2Variation();
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
-    // Second battle theme: Dm - Bb - F - C, brighter and more martial than the
-    // Am battle loop, but still minor and hard-driven.
+    // Second battle theme: F - C - Dm - Bb, a hopeful I-V-vi-IV
+    // progression that lands on IV and returns to I.
     const chords = [
-      [50, 53, 57, 62],   // Dm
-      [46, 50, 53, 58],   // Bb
       [53, 57, 60, 65],   // F
-      [48, 52, 55, 60]    // C
+      [48, 52, 55, 60],   // C
+      [50, 53, 57, 62],   // Dm
+      [46, 50, 53, 58]    // Bb
     ];
-    const bassRoots = [38, 34, 41, 36];
+    const bassRoots = [41, 36, 38, 34];
     const chord = chords[bar];
     const root = bassRoots[bar];
     const melody = this.battle2Melody || BATTLE2_MELODIES[0];
@@ -933,6 +966,7 @@ export class AudioEngine {
       for (const note of chord) {
         this.pianoNote(this.mtof(note), t0, stepDur * 4.6, 0.042, null, 0.4);
       }
+      this.pianoNote(this.mtof(root + 24), t0, stepDur * 4.0, 0.014, this.arpBus, 0.1);
       this.pianoNote(this.mtof(melody.lead[bar]), t0, stepDur * 3.5, 0.054, this.arpBus, 0.18);
     }
     if (s === 8) {
