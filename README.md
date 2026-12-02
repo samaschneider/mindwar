@@ -376,8 +376,8 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   **Open Sky**, **Hymnal** and **Frost**; Cedar's Vill's **Empty Street**, **Colder** and **Static**;
   Meridian's **Low Toll**, **Chromatic** and **Hollow** — so the area loop keeps changing without
   losing the region's key or instrumentation. Vex's Meridian material is quieter than before but
-  faster and more crowded: a grinding 16th-note ostinato, a sour minor-second/tritone cluster and a
-  high, airless arpeggio, so the city feels like it is talking over you.
+  faster and more crowded: a sustained low pedal, a cold chord pad and a high, airless 16th
+  arpeggio, with no percussive low hits, so the city feels like it is talking over you.
   **The Beginning** uses the title theme during its two training stages, and **The Warfront**
   shares Meridian's theme as the approach to the capital. Each normal battle randomly selects one
   of two arrangements: the 118 BPM **Am–F–C–G battle** or the 124 BPM **F–C–Dm–B♭ Battle II**,
@@ -388,12 +388,12 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   in under a second with a noise riser and low thud, and battle exits let the drums close and the
   next area theme swell in over 2.9 s. The last two checkpoints —
   **Voss's Gate** and **The Director** — use a separate **144 BPM dark final battle theme**: a
-  broad D–F–G–A lead with octave doubling, high bells, a relentless 16th-note grudge ostinato with
-  tritone and minor-second steps, and low tolling octaves, built from Vex's material. The finale
-  rotates four arrangements every four bars — **Last Stand**, **Vex's Choir**, **Breaking Sky** and
-  **The Architect** — changing the lead, answer and arpeggio while holding the same harmony and
-  grudge bass. It sits beneath the campaign themes in loudness, but is faster and more crowded,
-  with no sense of resolution. No drums or synth pads are used.
+  broad D–F–G–A lead with octave doubling, high bells, a fast 16th arpeggio and sustained low
+  tolling octaves, built from Vex's material. The finale rotates four arrangements every four
+  bars — **Last Stand**, **Vex's Choir**, **Breaking Sky** and **The Architect** — changing the
+  lead, answer and arpeggio while holding the same harmony. It sits beneath the campaign themes in
+  loudness, but is faster and more crowded, with no sense of resolution. No drums or synth pads
+  are used.
   Every piano note carries a tiny random onset (±6 ms) and detune (about ±2 cents) so repeated
   passes breathe instead of sounding machine-quantised.
   The title theme starts as soon as the page loads where the browser allows autoplay, and falls

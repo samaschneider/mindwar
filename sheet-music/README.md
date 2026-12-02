@@ -19,9 +19,9 @@ Each theme also has its own `.pdf`, `.png` preview and `.ly` LilyPond source.
 ## Arrangement notes
 
 - **Advanced piano arrangement.** The hymn-like themes double the melody and bass at the octave, with fuller chord voicings, pedal markings, accents, staccato and dynamic shaping. The added notes are octave doublings and chord tones already present in the harmony. No melody note or chord was rewritten or transposed.
-- **Hymn-like hope.** The title, Harrow County, Cedar's Vill and both battle themes use major-key or plagal (Amen) cadences, warm chorale pads and church-bell tones. **Vex's Theme** and **Final Battle** are the dark exception: grinding 16th-note ostinatos, minor-second/tritone clusters and no sense of resolution.
-- **Vex's Theme** adds a sustained low pedal, a chord pad with a minor-second/tritone cluster, high bells, a grudge eighth-note bass and a non-stop 16th-note arpeggio.
-- **Final Battle** adds a 16th-note grudge bass, low minor-second/tritone clusters and tolling octaves under the four lead arrangements.
+- **Hymn-like hope.** The title, Harrow County, Cedar's Vill and both battle themes use major-key or plagal (Amen) cadences, warm chorale pads and church-bell tones. **Vex's Theme** and **Final Battle** are the dark exception: sustained low pedals, cold chord pads and unbroken 16th arpeggios, with no sense of resolution.
+- **Vex's Theme** adds a sustained low pedal, a cold chord pad, high bells and a non-stop 16th-note arpeggio.
+- **Final Battle** adds sustained low tolling octaves and a fast 16th-note arpeggio under the four lead arrangements.
 - **Layout.** One page per theme: 17 pt for the slow themes, 14 pt for Vex and the two battle themes, and 11.5 pt for the four-variation Final Battle page so every variation stays on one page.
 
 ## Rebuilding

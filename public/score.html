@@ -112,9 +112,9 @@
     A hymn-like piano score for the campaign, turning dark at Meridian. The title theme is 66 BPM
     in A minor with a plagal F–C lift and a church-bell pad. Harrow County at 60 BPM and Cedar's
     Vill at 72 BPM add bright bells over their major-key cadences. Battle I and Battle II use
-    hopeful vi-IV-I-V and I-V-vi-IV progressions; Meridian's Vex theme is a 64 BPM 16th-note
-    grudge ostinato with a minor-second/tritone cluster, and the final two gates use a 144 BPM
-    dark final battle theme. Everything is generated in WebAudio at runtime; no audio files.
+    hopeful vi-IV-I-V and I-V-vi-IV progressions; Meridian's Vex theme is a 64 BPM cold chord
+    pad with a non-stop 16th arpeggio, and the final two gates use a 144 BPM dark final battle
+    theme. Everything is generated in WebAudio at runtime; no audio files.
   </p>
   <div class="buttons">
     <button id="title" class="primary">Play title theme</button>
@@ -371,12 +371,12 @@ const THEME_TEXT = {
   city: {
     area: "Meridian",
     bpm: 64, key: "D MINOR", defaultVariation: "low",
-    copy: "Vex's chromatic Dm–B♭–A♭–A theme at 64 BPM: a grinding 16th-note ostinato, sour minor-second/tritone cluster and no air.",
+    copy: "Vex's chromatic Dm–B♭–A♭–A theme at 64 BPM: a sustained low pedal, a cold chord pad, high bells and no air.",
     meta: "64 BPM // D MINOR // EXPLORATION"
   },
   final: {
     title: "Final Battle // Vex's Last Stand",
-    copy: "144 BPM dark finale: a broad D–F–G–A lead, high bells, a 16th-note grudge ostinato and low tolling octaves for Voss's Gate and The Director.",
+    copy: "144 BPM dark finale: a broad D–F–G–A lead, high bells, a fast 16th arpeggio and low tolling octaves for Voss's Gate and The Director.",
     meta: "144 BPM // D MINOR // LAST TWO GATES"
   }
 };
@@ -480,11 +480,11 @@ const VARIATION_TEXT = {
   final: {
     last: {
       title: "Last Stand",
-      copy: "The original finale: a broad D–F–G–A lead, 16th-note grudge ostinato and tolling octaves over the last two gates."
+      copy: "The original finale: a broad D–F–G–A lead, a fast 16th arpeggio and tolling octaves over the last two gates."
     },
     choir: {
       title: "Vex's Choir",
-      copy: "The lead climbs higher while the ostinato keeps grinding like a choir that will not stop."
+      copy: "The lead climbs higher while the arpeggio keeps climbing like a choir that will not stop."
     },
     sky: {
       title: "Breaking Sky",
@@ -719,8 +719,6 @@ class ScoreEngine {
         for (const note of chord) {
           this.pianoNote(this.mtof(note + 12), t0, stepDur * 12, 0.03, null, 0.65);
         }
-        this.pianoNote(this.mtof(root + 13), t0, stepDur * 12, 0.022, null, 0.9);
-        this.pianoNote(this.mtof(root + 18), t0, stepDur * 12, 0.022, null, 0.9);
         this.pianoNote(this.mtof(variation.melody[bar] + 12), t0, stepDur * 7.4, 0.025, this.arpBus, 0.4);
       }
       if (s === 0) {
@@ -728,16 +726,6 @@ class ScoreEngine {
       }
       if (s === 8) {
         this.pianoNote(this.mtof(root + 30), t0, stepDur * 6, 0.02, this.arpBus, 0.2);
-      }
-      if (s === 4) {
-        this.pianoNote(this.mtof(root - 5), t0, stepDur * 3, 0.045, null, 0.95);
-      }
-      if (s === 12) {
-        this.pianoNote(this.mtof(root - 6), t0, stepDur * 3, 0.045, null, 0.95);
-      }
-      if (s % 2 === 0) {
-        const grudge = [0, 0, 6, 1][(s / 2) % 4];
-        this.pianoNote(this.mtof(root - 12 + grudge), t0, stepDur * 1.2, 0.05, null, 0.95);
       }
       const lift = variation.arpLift ?? config.arpLift ?? 12;
       const vol = variation.arpVol ?? config.arpVol ?? 0.035;
@@ -783,10 +771,6 @@ class ScoreEngine {
     const chord = FINAL_THEME.chords[bar];
     const root = FINAL_THEME.roots[bar];
 
-    // 16th-note grudge ostinato: the old root/octave/fifth drive with
-    // tritone and minor-second steps pushed into it.
-    const grudge = [0, 0, 12, 7, 0, 12, 7, 12, 0, 1, 12, 6, 0, 12, 1, 7];
-    this.pianoNote(this.mtof(root - 12 + grudge[s]), t0, stepDur * 0.75, 0.07, null, 0.9);
     const arp = variation.arp;
     this.pianoNote(this.mtof(chord[arp[s]] + 12), t0, stepDur * 0.7, 0.032, this.arpBus, 0.55);
 
@@ -794,8 +778,6 @@ class ScoreEngine {
       for (const note of chord) {
         this.pianoNote(this.mtof(note), t0, stepDur * 4.6, 0.04, null, 0.7);
       }
-      this.pianoNote(this.mtof(root + 1), t0, stepDur * 4.6, 0.02, null, 0.95);
-      this.pianoNote(this.mtof(root + 6), t0, stepDur * 4.6, 0.02, null, 0.95);
       this.pianoNote(this.mtof(chord[3] + 24), t0, stepDur * 3.6, 0.014, this.arpBus, 0.25);
       this.pianoNote(this.mtof(variation.lead[bar]), t0, stepDur * 3.2, 0.045, this.arpBus, 0.35);
       this.pianoNote(this.mtof(variation.lead[bar] - 12), t0, stepDur * 3.2, 0.026, this.arpBus, 0.5);
@@ -806,7 +788,6 @@ class ScoreEngine {
       }
       this.pianoNote(this.mtof(variation.answer[bar]), t0, stepDur * 2.6, 0.04, this.arpBus, 0.45);
       this.pianoNote(this.mtof(variation.answer[bar] - 12), t0, stepDur * 2.6, 0.022, this.arpBus, 0.55);
-      this.pianoNote(this.mtof(root + 1), t0, stepDur * 2.4, 0.016, null, 0.95);
     }
     if ((bar === 1 || bar === 3) && s === 0) {
       this.pianoNote(this.mtof(root - 12), t0, stepDur * 8, 0.062, null, 0.9);

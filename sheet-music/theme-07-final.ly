@@ -12,12 +12,12 @@
   #(set-paper-size "a4")
   indent = 15\mm
   ragged-right = ##f
-  top-margin = 6\mm
-  bottom-margin = 6\mm
-  system-system-spacing = #'((basic-distance . 5) (minimum-distance . 4) (padding . 2))
+  top-margin = 10\mm
+  bottom-margin = 10\mm
+  system-system-spacing = #'((basic-distance . 8) (minimum-distance . 4) (padding . 2))
 }
 
-#(set-global-staff-size 11.5)
+#(set-global-staff-size 14)
 
 global = {
   \key d \minor
@@ -58,22 +58,10 @@ lowerA = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn d,,16 d,,16 d,16 a,,16 d,,16 d,16 a,,16 d,16 d,,16 ees,,16 d,16 aes,,16 d,,16 d,16 ees,,16 a,,16 \sustainOff |
-    \sustainOn bes,,,16 bes,,,16 bes,,16 f,,16 bes,,,16 bes,,16 f,,16 bes,,16 bes,,,16 b,,,16 bes,,16 e,,16 bes,,,16 bes,,16 b,,,16 f,,16 \sustainOff |
-    \sustainOn g,,16 g,,16 g,16 d,16 g,,16 g,16 d,16 g,16 g,,16 aes,,16 g,16 cis,16 g,,16 g,16 aes,,16 d,16 \sustainOff |
-    \sustainOn a,,,16 a,,,16 a,,16 e,,16 a,,,16 a,,16 e,,16 a,,16 a,,,16 bes,,,16 a,,16 ees,,16 a,,,16 a,,16 bes,,,16 e,,16 \sustainOff
-  }
-      \new Voice { \voiceTwo
-    r1 |
-    bes,,,2 r2 |
-    r1 |
-    a,,,2 r2
-  }
-      \new Voice { \voiceThree
-    <aes, ees,>4~ <aes, ees,>16 r8. ees,8 r4. |
-    <b,, e,>4~ <b,, e,>16 r8. b,,8 r4. |
-    <aes, cis>4~ <aes, cis>16 r8. aes,8 r4. |
-    <bes,, ees,>4~ <bes,, ees,>16 r8. bes,,8 r4.
+    \sustainOn r1 \sustainOff |
+    \sustainOn bes,,,2 r2 \sustainOff |
+    \sustainOn r1 \sustainOff |
+    \sustainOn a,,,2 r2 \sustainOff
   }
     >>
   }
@@ -117,22 +105,10 @@ lowerB = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn d,,16 d,,16 d,16 a,,16 d,,16 d,16 a,,16 d,16 d,,16 ees,,16 d,16 aes,,16 d,,16 d,16 ees,,16 a,,16 \sustainOff |
-    \sustainOn bes,,,16 bes,,,16 bes,,16 f,,16 bes,,,16 bes,,16 f,,16 bes,,16 bes,,,16 b,,,16 bes,,16 e,,16 bes,,,16 bes,,16 b,,,16 f,,16 \sustainOff |
-    \sustainOn g,,16 g,,16 g,16 d,16 g,,16 g,16 d,16 g,16 g,,16 aes,,16 g,16 cis,16 g,,16 g,16 aes,,16 d,16 \sustainOff |
-    \sustainOn a,,,16 a,,,16 a,,16 e,,16 a,,,16 a,,16 e,,16 a,,16 a,,,16 bes,,,16 a,,16 ees,,16 a,,,16 a,,16 bes,,,16 e,,16 \sustainOff
-  }
-      \new Voice { \voiceTwo
-    r1 |
-    bes,,,2 r2 |
-    r1 |
-    a,,,2 r2
-  }
-      \new Voice { \voiceThree
-    <aes, ees,>4~ <aes, ees,>16 r8. ees,8 r4. |
-    <b,, e,>4~ <b,, e,>16 r8. b,,8 r4. |
-    <aes, cis>4~ <aes, cis>16 r8. aes,8 r4. |
-    <bes,, ees,>4~ <bes,, ees,>16 r8. bes,,8 r4.
+    \sustainOn r1 \sustainOff |
+    \sustainOn bes,,,2 r2 \sustainOff |
+    \sustainOn r1 \sustainOff |
+    \sustainOn a,,,2 r2 \sustainOff
   }
     >>
   }
@@ -175,22 +151,10 @@ lowerC = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn d,,16 d,,16 d,16 a,,16 d,,16 d,16 a,,16 d,16 d,,16 ees,,16 d,16 aes,,16 d,,16 d,16 ees,,16 a,,16 \sustainOff |
-    \sustainOn bes,,,16 bes,,,16 bes,,16 f,,16 bes,,,16 bes,,16 f,,16 bes,,16 bes,,,16 b,,,16 bes,,16 e,,16 bes,,,16 bes,,16 b,,,16 f,,16 \sustainOff |
-    \sustainOn g,,16 g,,16 g,16 d,16 g,,16 g,16 d,16 g,16 g,,16 aes,,16 g,16 cis,16 g,,16 g,16 aes,,16 d,16 \sustainOff |
-    \sustainOn a,,,16 a,,,16 a,,16 e,,16 a,,,16 a,,16 e,,16 a,,16 a,,,16 bes,,,16 a,,16 ees,,16 a,,,16 a,,16 bes,,,16 e,,16 \sustainOff
-  }
-      \new Voice { \voiceTwo
-    r1 |
-    bes,,,2 r2 |
-    r1 |
-    a,,,2 r2
-  }
-      \new Voice { \voiceThree
-    <aes, ees,>4~ <aes, ees,>16 r8. ees,8 r4. |
-    <b,, e,>4~ <b,, e,>16 r8. b,,8 r4. |
-    <aes, cis>4~ <aes, cis>16 r8. aes,8 r4. |
-    <bes,, ees,>4~ <bes,, ees,>16 r8. bes,,8 r4.
+    \sustainOn r1 \sustainOff |
+    \sustainOn bes,,,2 r2 \sustainOff |
+    \sustainOn r1 \sustainOff |
+    \sustainOn a,,,2 r2 \sustainOff
   }
     >>
   }
@@ -233,22 +197,10 @@ lowerD = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn d,,16 d,,16 d,16 a,,16 d,,16 d,16 a,,16 d,16 d,,16 ees,,16 d,16 aes,,16 d,,16 d,16 ees,,16 a,,16 \sustainOff |
-    \sustainOn bes,,,16 bes,,,16 bes,,16 f,,16 bes,,,16 bes,,16 f,,16 bes,,16 bes,,,16 b,,,16 bes,,16 e,,16 bes,,,16 bes,,16 b,,,16 f,,16 \sustainOff |
-    \sustainOn g,,16 g,,16 g,16 d,16 g,,16 g,16 d,16 g,16 g,,16 aes,,16 g,16 cis,16 g,,16 g,16 aes,,16 d,16 \sustainOff |
-    \sustainOn a,,,16 a,,,16 a,,16 e,,16 a,,,16 a,,16 e,,16 a,,16 a,,,16 bes,,,16 a,,16 ees,,16 a,,,16 a,,16 bes,,,16 e,,16 \sustainOff
-  }
-      \new Voice { \voiceTwo
-    r1 |
-    bes,,,2 r2 |
-    r1 |
-    a,,,2 r2
-  }
-      \new Voice { \voiceThree
-    <aes, ees,>4~ <aes, ees,>16 r8. ees,8 r4. |
-    <b,, e,>4~ <b,, e,>16 r8. b,,8 r4. |
-    <aes, cis>4~ <aes, cis>16 r8. aes,8 r4. |
-    <bes,, ees,>4~ <bes,, ees,>16 r8. bes,,8 r4.
+    \sustainOn r1 \sustainOff |
+    \sustainOn bes,,,2 r2 \sustainOff |
+    \sustainOn r1 \sustainOff |
+    \sustainOn a,,,2 r2 \sustainOff
   }
     >>
   }

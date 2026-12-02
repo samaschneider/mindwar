@@ -49,10 +49,10 @@ upperA = \absolute {
     a,16-. e16-. cis'16-. a16-. a,16-. e16-. cis'16-. e16-. a,16-. e16-. cis'16-. a16-. a,16-. e16-. cis'16-. e16-.
   }
       \new Voice { \voiceThree
-    <a' aes d' d'' ees f'>2. r4 |
-    <b, bes bes' d' e f'>2. r4 |
-    <a aes aes' c' d' ees'>2. r4 |
-    <a a' bes cis' e' ees'>2. r4
+    <a' d' d'' f'>2. r4 |
+    <bes bes' d' f'>2. r4 |
+    <aes aes' c' ees'>2. r4 |
+    <a a' cis' e'>2. r4
   }
       \new Voice { \voiceFour
     ees'4. r8 aes'4. r8 |
@@ -80,18 +80,6 @@ lowerA = \absolute {
     bes,,,1 |
     aes,,1 |
     a,,1
-  }
-      \new Voice { \voiceThree
-    d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 |
-    bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 |
-    aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 |
-    a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16 a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16
-  }
-      \new Voice { \voiceFour
-    r4 a,,8. r4 r16 aes,,8. r16 |
-    r4 f,,8. r4 r16 e,,8. r16 |
-    r4 ees,8. r4 r16 d,8. r16 |
-    r4 e,8. r4 r16 ees,8. r16
   }
     >>
   }
@@ -126,10 +114,10 @@ upperB = \absolute {
     cis16-. e16-. a16-. cis16-. a16-. e16-. cis'16-. a,16-. cis16-. e16-. a16-. cis16-. a16-. e16-. cis'16-. a,16-.
   }
       \new Voice { \voiceThree
-    <a' aes d' d'' ees f'>2. r4 |
-    <b, bes bes' d' e f'>2. r4 |
-    <a aes aes' c' d' ees'>2. r4 |
-    <a a' bes cis' e' ees'>2. r4
+    <a' d' d'' f'>2. r4 |
+    <bes bes' d' f'>2. r4 |
+    <aes aes' c' ees'>2. r4 |
+    <a a' cis' e'>2. r4
   }
       \new Voice { \voiceFour
     ees'4. r8 aes'4. r8 |
@@ -157,18 +145,6 @@ lowerB = \absolute {
     bes,,,1 |
     aes,,1 |
     a,,1
-  }
-      \new Voice { \voiceThree
-    d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 |
-    bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 |
-    aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 |
-    a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16 a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16
-  }
-      \new Voice { \voiceFour
-    r4 a,,8. r4 r16 aes,,8. r16 |
-    r4 f,,8. r4 r16 e,,8. r16 |
-    r4 ees,8. r4 r16 d,8. r16 |
-    r4 e,8. r4 r16 ees,8. r16
   }
     >>
   }
@@ -202,10 +178,10 @@ upperC = \absolute {
     a,16-. cis16-. a16-. e16-. a,16-. cis16-. a16-. e16-. a,16-. cis16-. a16-. e16-. a,16-. cis16-. a16-. e16-.
   }
       \new Voice { \voiceThree
-    <a' aes d' d'' ees f'>2. r4 |
-    <b, bes bes' d' e f'>2. r4 |
-    <a aes aes' c' d' ees'>2. r4 |
-    <a a' bes cis' e' ees'>2. r4
+    <a' d' d'' f'>2. r4 |
+    <bes bes' d' f'>2. r4 |
+    <aes aes' c' ees'>2. r4 |
+    <a a' cis' e'>2. r4
   }
       \new Voice { \voiceFour
     ees'4. r8 aes'4. r8 |
@@ -233,18 +209,6 @@ lowerC = \absolute {
     bes,,,1 |
     aes,,1 |
     a,,1
-  }
-      \new Voice { \voiceThree
-    d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 d,,16 r16 d,,16 r16 aes,,16 r16 ees,,16 r16 |
-    bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 bes,,,16 r16 bes,,,16 r16 e,,16 r16 b,,,16 r16 |
-    aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 aes,,16 r16 aes,,16 r16 d,16 r16 a,,16 r16 |
-    a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16 a,,16 r16 a,,16 r16 ees,16 r16 bes,,16 r16
-  }
-      \new Voice { \voiceFour
-    r4 a,,8. r4 r16 aes,,8. r16 |
-    r4 f,,8. r4 r16 e,,8. r16 |
-    r4 ees,8. r4 r16 d,8. r16 |
-    r4 e,8. r4 r16 ees,8. r16
   }
     >>
   }

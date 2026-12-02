@@ -687,15 +687,13 @@ export class AudioEngine {
       this.pianoNote(this.mtof(root + hit.note), t0, stepDur * hit.dur, hit.vol, null, hit.dark);
     }
     if (city) {
-      // Vex's theme: no warmth left. A grinding low ostinato, a sour
-      // minor-second/tritone cluster, and a non-stop 16th arpeggio.
+      // Vex's theme: no warmth left. A sustained low pedal, a cold chord
+      // pad and a non-stop 16th arpeggio, with no percussive low hits.
       if (s === 0) {
         this.pianoNote(this.mtof(root - 12), t0, stepDur * 16, 0.08, null, 0.95);
         for (const note of chord) {
           this.pianoNote(this.mtof(note + 12), t0, stepDur * 12, 0.03, null, 0.65);
         }
-        this.pianoNote(this.mtof(root + 13), t0, stepDur * 12, 0.022, null, 0.9);
-        this.pianoNote(this.mtof(root + 18), t0, stepDur * 12, 0.022, null, 0.9);
         this.pianoNote(this.mtof(variation.melody[bar] + 12), t0, stepDur * 7.4, 0.025, this.arpBus, 0.4);
       }
       if (s === 0) {
@@ -703,16 +701,6 @@ export class AudioEngine {
       }
       if (s === 8) {
         this.pianoNote(this.mtof(root + 30), t0, stepDur * 6, 0.02, this.arpBus, 0.2);
-      }
-      if (s === 4) {
-        this.pianoNote(this.mtof(root - 5), t0, stepDur * 3, 0.045, null, 0.95);
-      }
-      if (s === 12) {
-        this.pianoNote(this.mtof(root - 6), t0, stepDur * 3, 0.045, null, 0.95);
-      }
-      if (s % 2 === 0) {
-        const grudge = [0, 0, 6, 1][(s / 2) % 4];
-        this.pianoNote(this.mtof(root - 12 + grudge), t0, stepDur * 1.2, 0.05, null, 0.95);
       }
       const lift = variation.arpLift ?? config.arpLift ?? 12;
       const vol = variation.arpVol ?? config.arpVol ?? 0.035;
@@ -746,10 +734,8 @@ export class AudioEngine {
     const chord = FINAL_THEME.chords[bar];
     const root = FINAL_THEME.roots[bar];
 
-    // 16th-note grudge ostinato: the old root/octave/fifth drive with
-    // tritone and minor-second steps pushed into it.
-    const grudge = [0, 0, 12, 7, 0, 12, 7, 12, 0, 1, 12, 6, 0, 12, 1, 7];
-    this.pianoNote(this.mtof(root - 12 + grudge[s]), t0, stepDur * 0.75, 0.07, null, 0.9);
+    // The finale keeps its weight from sustained low tolls and the chord
+    // pad rather than short, percussive low hits.
     const arp = variation.arp;
     this.pianoNote(this.mtof(chord[arp[s]] + 12), t0, stepDur * 0.7, 0.032, this.arpBus, 0.55);
 
@@ -757,9 +743,6 @@ export class AudioEngine {
       for (const note of chord) {
         this.pianoNote(this.mtof(note), t0, stepDur * 4.6, 0.04, null, 0.7);
       }
-      // Sour cluster: minor second and tritone against the chord.
-      this.pianoNote(this.mtof(root + 1), t0, stepDur * 4.6, 0.02, null, 0.95);
-      this.pianoNote(this.mtof(root + 6), t0, stepDur * 4.6, 0.02, null, 0.95);
       this.pianoNote(this.mtof(chord[3] + 24), t0, stepDur * 3.6, 0.014, this.arpBus, 0.25);
       this.pianoNote(this.mtof(variation.lead[bar]), t0, stepDur * 3.2, 0.045, this.arpBus, 0.35);
       this.pianoNote(this.mtof(variation.lead[bar] - 12), t0, stepDur * 3.2, 0.026, this.arpBus, 0.5);
@@ -770,7 +753,6 @@ export class AudioEngine {
       }
       this.pianoNote(this.mtof(variation.answer[bar]), t0, stepDur * 2.6, 0.04, this.arpBus, 0.45);
       this.pianoNote(this.mtof(variation.answer[bar] - 12), t0, stepDur * 2.6, 0.022, this.arpBus, 0.55);
-      this.pianoNote(this.mtof(root + 1), t0, stepDur * 2.4, 0.016, null, 0.95);
     }
     if ((bar === 1 || bar === 3) && s === 0) {
       this.pianoNote(this.mtof(root - 12), t0, stepDur * 8, 0.062, null, 0.9);
