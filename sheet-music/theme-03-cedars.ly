@@ -2,7 +2,7 @@
 
 \header {
   title = "MINDWAR - Cedar's Vill"
-  subtitle = "3 variations"
+  subtitle = "Official score - 3 variations"
   composer = "MINDWAR score"
   copyright = "© 2026 MINDWAR. All rights reserved."
   tagline = ##f
@@ -47,12 +47,6 @@ upperA = \absolute {
     <d d'>8 <f f'>8 <bes bes'>8 <d d'>8 <f f'>8 <bes bes'>8 <d d'>8 <f f'>8 |
     <a a'>8 <c' c''>8 <f f'>8 <a a'>8 <c' c''>8 <f f'>8 <a a'>8 <c' c''>8 |
     <e e'>8 <g g'>8 <c c'>8 <e e'>8 <g g'>8 <c c'>8 <e e'>8 <g g'>8
-  }
-      \new Voice { \voiceThree
-    d'2 r2 |
-    bes2 r2 |
-    f'2 r2 |
-    c'2 r2
   }
     >>
   }
@@ -101,12 +95,6 @@ upperB = \absolute {
     <c' c''>8 <a a'>8 <f f'>8 <c' c''>8 <f f'>8 <a a'>8 <c' c''>8 <a a'>8 |
     <g g'>8 <e e'>8 <c c'>8 <g g'>8 <c c'>8 <e e'>8 <g g'>8 <e e'>8
   }
-      \new Voice { \voiceThree
-    d'2 r2 |
-    bes2 r2 |
-    f'2 r2 |
-    c'2 r2
-  }
     >>
   }
 }
@@ -152,12 +140,6 @@ upperC = \absolute {
     <d d'>8 <f f'>8 <bes bes'>8 <d d'>8 <f f'>8 <bes bes'>8 <bes bes'>8 <d d'>8 |
     <a a'>8 <c' c''>8 <f' f''>8 <a a'>8 <c' c''>8 <f' f''>8 <f f'>8 <a a'>8 |
     <e e'>8 <g g'>8 <c' c''>8 <e e'>8 <g g'>8 <c' c''>8 <c c'>8 <e e'>8
-  }
-      \new Voice { \voiceThree
-    d'2 r2 |
-    bes2 r2 |
-    f'2 r2 |
-    c'2 r2
   }
     >>
   }

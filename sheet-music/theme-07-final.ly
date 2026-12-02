@@ -2,7 +2,7 @@
 
 \header {
   title = "MINDWAR - Final Battle"
-  subtitle = "4 variations"
+  subtitle = "Official score - 4 variations"
   composer = "MINDWAR score"
   copyright = "© 2026 MINDWAR. All rights reserved."
   tagline = ##f
@@ -32,7 +32,7 @@ globalNoTime = {
 upperA = \absolute {
   \clef treble
   \global
-  \tempo 4 = 144
+  \tempo 4 = 126
   \mf
   \repeat volta 2 {
     <<
@@ -58,10 +58,16 @@ lowerA = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn r1 \sustainOff |
-    \sustainOn bes,,,2 r2 \sustainOff |
-    \sustainOn r1 \sustainOff |
-    \sustainOn a,,,2 r2 \sustainOff
+    \sustainOn <d d,>8 <d d,>8 <d d'>8 <a a,>8 <d d,>8 <d d'>8 <a a,>8 <d d'>8 \sustainOff |
+    \sustainOn <bes, bes,,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes bes,>8 \sustainOff |
+    \sustainOn <g g,>8 <g g,>8 <g g'>8 <d d'>8 <g g,>8 <g g'>8 <d d'>8 <g g'>8 \sustainOff |
+    \sustainOn <a, a,,>8 <a, a,,>8 <a a,>8 <e e,>8 <a, a,,>8 <a a,>8 <e e,>8 <a a,>8 \sustainOff
+  }
+      \new Voice { \voiceTwo
+    r1 |
+    bes,,,2 r2 |
+    r1 |
+    a,,,2 r2
   }
     >>
   }
@@ -105,10 +111,16 @@ lowerB = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn r1 \sustainOff |
-    \sustainOn bes,,,2 r2 \sustainOff |
-    \sustainOn r1 \sustainOff |
-    \sustainOn a,,,2 r2 \sustainOff
+    \sustainOn <d d,>8 <a a,>8 <d d'>8 <a a,>8 <d d,>8 <d d'>8 <a a,>8 <d d'>8 \sustainOff |
+    \sustainOn <bes, bes,,>8 <f f,>8 <bes bes,>8 <f f,>8 <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes bes,>8 \sustainOff |
+    \sustainOn <g g,>8 <d d'>8 <g g'>8 <d d'>8 <g g,>8 <g g'>8 <d d'>8 <g g'>8 \sustainOff |
+    \sustainOn <a, a,,>8 <e e,>8 <a a,>8 <e e,>8 <a, a,,>8 <a a,>8 <e e,>8 <a a,>8 \sustainOff
+  }
+      \new Voice { \voiceTwo
+    r1 |
+    bes,,,2 r2 |
+    r1 |
+    a,,,2 r2
   }
     >>
   }
@@ -151,10 +163,16 @@ lowerC = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn r1 \sustainOff |
-    \sustainOn bes,,,2 r2 \sustainOff |
-    \sustainOn r1 \sustainOff |
-    \sustainOn a,,,2 r2 \sustainOff
+    \sustainOn <d d,>8 <d d'>8 <a a,>8 <d d'>8 <d d,>8 <a a,>8 <d d'>8 <d d,>8 \sustainOff |
+    \sustainOn <bes, bes,,>8 <bes bes,>8 <f f,>8 <bes bes,>8 <bes, bes,,>8 <f f,>8 <bes bes,>8 <bes, bes,,>8 \sustainOff |
+    \sustainOn <g g,>8 <g g'>8 <d d'>8 <g g'>8 <g g,>8 <d d'>8 <g g'>8 <g g,>8 \sustainOff |
+    \sustainOn <a, a,,>8 <a a,>8 <e e,>8 <a a,>8 <a, a,,>8 <e e,>8 <a a,>8 <a, a,,>8 \sustainOff
+  }
+      \new Voice { \voiceTwo
+    r1 |
+    bes,,,2 r2 |
+    r1 |
+    a,,,2 r2
   }
     >>
   }
@@ -197,10 +215,16 @@ lowerD = \absolute {
   \repeat volta 2 {
     <<
       \new Voice { \voiceOne
-    \sustainOn r1 \sustainOff |
-    \sustainOn bes,,,2 r2 \sustainOff |
-    \sustainOn r1 \sustainOff |
-    \sustainOn a,,,2 r2 \sustainOff
+    \sustainOn <d d,>8 <d d,>8 <g g,>8 <a a,>8 <d d,>8 <g g,>8 <a a,>8 <d d'>8 \sustainOff |
+    \sustainOn <bes, bes,,>8 <bes, bes,,>8 <ees ees,>8 <f f,>8 <bes, bes,,>8 <ees ees,>8 <f f,>8 <bes bes,>8 \sustainOff |
+    \sustainOn <g g,>8 <g g,>8 <c c'>8 <d d'>8 <g g,>8 <c c'>8 <d d'>8 <g g'>8 \sustainOff |
+    \sustainOn <a, a,,>8 <a, a,,>8 <d d,>8 <e e,>8 <a, a,,>8 <d d,>8 <e e,>8 <a a,>8 \sustainOff
+  }
+      \new Voice { \voiceTwo
+    r1 |
+    bes,,,2 r2 |
+    r1 |
+    a,,,2 r2
   }
     >>
   }

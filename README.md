@@ -407,9 +407,9 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   the current movement or variant, showing a name, a short description and BPM/key/arrangement
   details (e.g. `HARROW COUNTY // OPEN SKY`, `TITLE // ASCENT`, `BATTLE // HAMMER`,
   `FINAL BATTLE // VEX'S CHOIR`). The complete **25-variation piano score** is in
-  **`sheet-music/`** with a two-section main score — `MINDWAR-Piano-Score-Complete.pdf` — plus
-  the separate all-new and all-original editions, individual theme sheets, PNG previews and
-  LilyPond sources.
+  **`sheet-music/`** contains the **official piano score**,
+  `MINDWAR-Piano-Score-Complete.pdf` — one page per theme with all of its variations, plus
+  individual theme sheets, PNG previews and LilyPond sources.
   **The Official edition is the default.** It keeps the original arrangements for the title,
   Harrow County, Cedar's Vill, Battle, Battle II and Final Battle, but uses the new 64 BPM Vex
   theme. The **Other Set** uses the new arrangements everywhere and the original 50 BPM Vex theme.
