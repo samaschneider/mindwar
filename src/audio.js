@@ -262,7 +262,7 @@ const FINAL_THEME = {
 
 const MUSIC_BPM_ORIGINAL = { title: 66, battle: 118, battle2: 124, farm: 60, suburb: 72, city: 50, final: 126 };
 const MUSIC_BPM_NEW = { title: 66, battle: 118, battle2: 124, farm: 60, suburb: 72, city: 64, final: 144 };
-const SCORE_VERSIONS = new Set(["original", "new"]);
+const SCORE_EDITIONS = new Set(["official", "other"]);
 
 // Two different crossfades: area-to-area changes breathe slowly behind a
 // filtered air swell, while combat entries slam in and battle exits unwind.
@@ -328,7 +328,7 @@ export class AudioEngine {
     this.musicBpm = 102;
     this.musicMode = "title";
     this.musicDucked = false;
-    this.scoreVersion = "original";
+    this.scoreEdition = "official";
     this.titleVariation = -1;
     this.titleMelodyIndex = -1;
     this.titleVariationName = "";
@@ -720,7 +720,7 @@ export class AudioEngine {
   }
 
   scheduleRegionStep(step, t0, stepDur, theme) {
-    const original = this.scoreVersion === "original";
+    const original = this.themeVersion(theme) === "original";
     const config = theme === "city" && original
       ? CITY_ORIGINAL
       : (EXPLORE_THEMES[theme] || EXPLORE_THEMES.farm);
@@ -809,7 +809,7 @@ export class AudioEngine {
     const chord = FINAL_THEME.chords[bar];
     const root = FINAL_THEME.roots[bar];
 
-    if (this.scoreVersion === "original") {
+    if (this.themeVersion("final") === "original") {
       if (s % 2 === 0) {
         const offsets = variation.ostinato;
         this.pianoNote(this.mtof(root + offsets[s / 2]), t0, stepDur * 1.5, 0.12, null, 0.55);
@@ -894,7 +894,7 @@ export class AudioEngine {
 
   scheduleTitleStep(step, t0, stepDur) {
     if (step === 0) this.pickTitleVariation();
-    const original = this.scoreVersion === "original";
+    const original = this.themeVersion("title") === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
     const chords = original
@@ -961,7 +961,7 @@ export class AudioEngine {
 
   scheduleBattleStep(step, t0, stepDur) {
     if (step === 0) this.pickBattleVariation();
-    const original = this.scoreVersion === "original";
+    const original = this.themeVersion("battle") === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
     // The battle track is the same sad theme under pressure: same minor
@@ -1043,7 +1043,7 @@ export class AudioEngine {
 
   scheduleBattle2Step(step, t0, stepDur) {
     if (step === 0) this.pickBattle2Variation();
-    const original = this.scoreVersion === "original";
+    const original = this.themeVersion("battle2") === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
     // Second battle theme: the new version is F - C - Dm - Bb, a hopeful
@@ -1133,20 +1133,26 @@ export class AudioEngine {
     return { gain, filter, arp, delay, feedback, wet };
   }
 
+  themeVersion(mode) {
+    const official = this.scoreEdition !== "other";
+    if (mode === "city") return official ? "new" : "original";
+    return official ? "original" : "new";
+  }
+
   bpmFor(mode) {
-    const map = this.scoreVersion === "new" ? MUSIC_BPM_NEW : MUSIC_BPM_ORIGINAL;
+    const map = this.themeVersion(mode) === "new" ? MUSIC_BPM_NEW : MUSIC_BPM_ORIGINAL;
     return map[mode] || 66;
   }
 
   gainFor(mode) {
-    return musicGainFor(mode, this.scoreVersion);
+    return musicGainFor(mode, this.themeVersion(mode));
   }
 
-  setScoreVersion(version) {
-    if (!SCORE_VERSIONS.has(version) || this.scoreVersion === version) return this.scoreVersion;
-    this.scoreVersion = version;
+  setScoreEdition(edition) {
+    if (!SCORE_EDITIONS.has(edition) || this.scoreEdition === edition) return this.scoreEdition;
+    this.scoreEdition = edition;
     if (this.musicStarted) this.setMusicMode(this.musicMode, { force: true, kind: "menu", fx: false });
-    return this.scoreVersion;
+    return this.scoreEdition;
   }
 
   startMusic(mode = "title") {
@@ -1199,7 +1205,7 @@ export class AudioEngine {
     // Each transition kind gets its own timing. Area changes start almost
     // silent and swell under the old theme; combat entries arrive fast, while
     // battle exits let the old drums close and the next area breathe in.
-    const target = this.musicDucked ? MUSIC_DUCKED_GAIN : musicGainFor(mode, this.scoreVersion);
+    const target = this.musicDucked ? MUSIC_DUCKED_GAIN : this.gainFor(mode);
     const gain = newBus.gain.gain;
     gain.setValueAtTime(Math.max(0.0001, target * cfg.newStart), now);
     // Linear gain ramps keep the summed level steady through the long area
@@ -1240,7 +1246,7 @@ export class AudioEngine {
   setMusicDucked(ducked) {
     this.musicDucked = ducked;
     if (!this.ctx || !this.musicGain) return;
-    const target = ducked ? MUSIC_DUCKED_GAIN : musicGainFor(this.musicMode, this.scoreVersion);
+    const target = ducked ? MUSIC_DUCKED_GAIN : this.gainFor(this.musicMode);
     const g = this.musicGain.gain;
     const now = this.ctx.currentTime;
     // Cancel any mode-crossfade ramp so the duck state always wins.

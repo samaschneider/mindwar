@@ -2410,9 +2410,9 @@ window.addEventListener("keydown", (e) => {
       break;
     case "KeyV": {
       audio.ensure();
-      const next = audio.scoreVersion === "original" ? "new" : "original";
-      audio.setScoreVersion(next);
-      hud.toast("SCORE", next === "original" ? "ORIGINAL" : "NEW", "amber");
+      const next = audio.scoreEdition === "official" ? "other" : "official";
+      audio.setScoreEdition(next);
+      hud.toast("SCORE", next === "official" ? "OFFICIAL" : "OTHER SET", "amber");
       break;
     }
     case "Digit1":

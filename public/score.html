@@ -111,14 +111,11 @@
     <div id="now-meta" class="now-meta">66 BPM // A MINOR</div>
   </div>
   <p>
-    A hymn-like piano score for the campaign, turning dark at Meridian. The title theme is 66 BPM
-    in A minor with a plagal F–C lift and a church-bell pad. Harrow County at 60 BPM and Cedar's
-    Vill at 72 BPM add bright bells over their major-key cadences. Battle I and Battle II use
-    hopeful vi-IV-I-V and I-V-vi-IV progressions; Meridian's Vex theme is a 64 BPM cold chord
-    pad with a non-stop 16th arpeggio, and the final two gates use a 144 BPM dark final battle
-    theme. Both the original arrangements and this later rework are available: switch
-    <strong>Score version</strong> below. Everything is generated in WebAudio at runtime; no audio
-    files.
+    A hymn-like piano score for the campaign, turning dark at Meridian. The <strong>Official</strong>
+    edition keeps the original title, Harrow County, Cedar's Vill, Battle, Battle II and Final Battle
+    arrangements, with Vex's new 64 BPM theme. The <strong>Other Set</strong> uses the new
+    arrangements everywhere, with the original 50 BPM Vex theme. Switch <strong>Score edition</strong>
+    below. Everything is generated in WebAudio at runtime; no audio files.
   </p>
   <div class="buttons">
     <button id="title" class="primary">Play title theme</button>
@@ -131,16 +128,16 @@
     <button id="stop" class="ghost">Stop</button>
   </div>
   <div class="row version-row">
-    <span class="sub">Score version</span>
-    <button id="ver-original" class="chip primary">Original</button>
-    <button id="ver-new" class="chip">New</button>
+    <span class="sub">Score edition</span>
+    <button id="ver-official" class="chip primary">Official</button>
+    <button id="ver-other" class="chip">Other set</button>
   </div>
   <div class="row">
     <label class="sub" for="vol">Volume</label>
     <input id="vol" type="range" min="0" max="1" step="0.01" value="0.85" />
   </div>
   <div id="status" class="status">Click a theme to start.</div>
-  <div class="hint">Same piano voice, echo bus and chord schedule as the game. Press V in the game to switch versions.</div>
+  <div class="hint">Same piano voice, echo bus and chord schedule as the game. Press V in the game to switch editions.</div>
   <div class="copyright">© 2026 MINDWAR. All rights reserved.</div>
 </main>
 
@@ -561,7 +558,7 @@ class ScoreEngine {
     this.arpBus = null;
     this.started = false;
     this.mode = "title";
-    this.version = "original";
+    this.edition = "official";
     this.step = 0;
     this.next = 0;
     this.timer = null;
@@ -667,7 +664,7 @@ class ScoreEngine {
 
   scheduleTitleStep(step, t0, stepDur) {
     if (step === 0) this.pickTitleVariation();
-    const original = this.version === "original";
+    const original = this.themeVersion("title") === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
     const chords = original
@@ -727,7 +724,7 @@ class ScoreEngine {
 
   scheduleBattleStep(step, t0, stepDur) {
     if (step === 0) this.pickBattleVariation();
-    const original = this.version === "original";
+    const original = this.themeVersion("battle") === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
     const chords = original
@@ -774,7 +771,7 @@ class ScoreEngine {
   }
 
   scheduleRegionStep(step, t0, stepDur, theme) {
-    const original = this.version === "original";
+    const original = this.themeVersion(theme) === "original";
     const config = theme === "city" && original
       ? CITY_ORIGINAL
       : (EXPLORE_THEMES[theme] || EXPLORE_THEMES.farm);
@@ -871,7 +868,7 @@ class ScoreEngine {
     const chord = FINAL_THEME.chords[bar];
     const root = FINAL_THEME.roots[bar];
 
-    if (this.version === "original") {
+    if (this.themeVersion("final") === "original") {
       if (s % 2 === 0) {
         const offsets = variation.ostinato;
         this.pianoNote(this.mtof(root + offsets[s / 2]), t0, stepDur * 1.5, 0.12, null, 0.55);
@@ -950,7 +947,7 @@ class ScoreEngine {
 
   scheduleBattle2Step(step, t0, stepDur) {
     if (step === 0) this.pickBattle2Variation();
-    const original = this.version === "original";
+    const original = this.themeVersion("battle2") === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
     const chords = original
@@ -1039,19 +1036,25 @@ class ScoreEngine {
     return { gain, filter, arp, delay, feedback, wet };
   }
 
+  themeVersion(mode) {
+    const official = this.edition !== "other";
+    if (mode === "city") return official ? "new" : "original";
+    return official ? "original" : "new";
+  }
+
   bpmFor(mode) {
-    const map = this.version === "new" ? MUSIC_BPM_NEW : MUSIC_BPM_ORIGINAL;
+    const map = this.themeVersion(mode) === "new" ? MUSIC_BPM_NEW : MUSIC_BPM_ORIGINAL;
     return map[mode] || 66;
   }
 
   gainFor(mode) {
-    const map = this.version === "new" ? PLAYER_GAIN_NEW : PLAYER_GAIN_ORIGINAL;
+    const map = this.themeVersion(mode) === "new" ? PLAYER_GAIN_NEW : PLAYER_GAIN_ORIGINAL;
     return map[mode] || 2.0;
   }
 
-  setVersion(version) {
-    if (!["original", "new"].includes(version) || this.version === version) return;
-    this.version = version;
+  setEdition(edition) {
+    if (!["official", "other"].includes(edition) || this.edition === edition) return;
+    this.edition = edition;
     if (this.started) this.start(this.mode, true);
   }
 
@@ -1208,14 +1211,15 @@ const canvas = document.getElementById("scope");
 const g2d = canvas.getContext("2d");
 
 function showVariation(mode, source) {
-  const original = engine.version === "original";
-  const version = original ? "ORIGINAL" : "NEW";
+  const original = engine.themeVersion(mode) === "original";
+  const edition = engine.edition === "other" ? "OTHER SET" : "OFFICIAL";
+  const arrangement = original ? "ORIGINAL" : "NEW";
   if (mode === "final") {
     const id = source.finalVariationId || "last";
     const data = (VARIATION_TEXT.final || {})[id] || VARIATION_TEXT.final.last;
     nowTitle.textContent = `Final Battle // ${data.title}`;
     nowCopy.textContent = original && data.copyOriginal ? data.copyOriginal : data.copy;
-    nowMeta.textContent = `${version} // ${engine.bpmFor("final")} BPM // D MINOR // LAST TWO GATES`;
+    nowMeta.textContent = `${edition} // ${arrangement} // ${engine.bpmFor("final")} BPM // D MINOR // LAST TWO GATES`;
     return;
   }
   if (mode === "farm" || mode === "suburb" || mode === "city") {
@@ -1224,7 +1228,7 @@ function showVariation(mode, source) {
     const data = (VARIATION_TEXT[mode] || {})[id] || { title: "Unknown", copy: "" };
     nowTitle.textContent = `${base.area} // ${data.title}`;
     nowCopy.textContent = original && data.copyOriginal ? data.copyOriginal : data.copy;
-    nowMeta.textContent = `${version} // ${engine.bpmFor(mode)} BPM // ${base.key} // EXPLORATION`;
+    nowMeta.textContent = `${edition} // ${arrangement} // ${engine.bpmFor(mode)} BPM // ${base.key} // EXPLORATION`;
     return;
   }
   const isBattle2 = mode === "battle2";
@@ -1241,7 +1245,7 @@ function showVariation(mode, source) {
   nowTitle.textContent = `${prefix} // ${data.title}`;
   nowCopy.textContent = original && data.copyOriginal ? data.copyOriginal : data.copy;
   const bpm = engine.bpmFor(mode);
-  let meta = `${version} // ${bpm} BPM // ${isBattle2 ? "D MINOR" : "A MINOR"}`;
+  let meta = `${edition} // ${arrangement} // ${bpm} BPM // ${isBattle2 ? "D MINOR" : "A MINOR"}`;
   if (mode === "title") {
     const arp = (Number(parts[1]) || 0) + 1;
     const bass = (Number(parts[2]) || 0) + 1;
@@ -1285,8 +1289,9 @@ const STATUS_LABEL = {
 };
 
 function statusFor(mode) {
-  const version = engine.version === "original" ? "ORIGINAL" : "NEW";
-  return `PLAYING // ${STATUS_LABEL[mode] || STATUS_LABEL.title} // ${version} // ${engine.bpmFor(mode)} BPM`;
+  const edition = engine.edition === "other" ? "OTHER SET" : "OFFICIAL";
+  const arrangement = engine.themeVersion(mode) === "original" ? "ORIGINAL" : "NEW";
+  return `PLAYING // ${STATUS_LABEL[mode] || STATUS_LABEL.title} // ${edition} // ${arrangement} // ${engine.bpmFor(mode)} BPM`;
 }
 
 function setActiveButton(mode) {
@@ -1313,21 +1318,21 @@ document.getElementById("stop").addEventListener("click", () => {
 });
 document.getElementById("vol").addEventListener("input", e => engine.setVolume(parseFloat(e.target.value)));
 
-function selectVersion(version) {
-  engine.setVersion(version);
-  document.getElementById("ver-original").classList.toggle("primary", version === "original");
-  document.getElementById("ver-new").classList.toggle("primary", version === "new");
+function selectEdition(edition) {
+  engine.setEdition(edition);
+  document.getElementById("ver-official").classList.toggle("primary", edition === "official");
+  document.getElementById("ver-other").classList.toggle("primary", edition === "other");
   if (engine.started) {
     status.textContent = statusFor(engine.mode);
     if (THEME_TEXT[engine.mode]) showTheme(engine.mode);
     else showVariation(engine.mode, engine);
   } else {
-    status.textContent = `SCORE VERSION // ${version.toUpperCase()} // CLICK A THEME`;
+    status.textContent = `SCORE EDITION // ${edition === "other" ? "OTHER SET" : "OFFICIAL"} // CLICK A THEME`;
   }
 }
 
-document.getElementById("ver-original").addEventListener("click", () => selectVersion("original"));
-document.getElementById("ver-new").addEventListener("click", () => selectVersion("new"));
+document.getElementById("ver-official").addEventListener("click", () => selectEdition("official"));
+document.getElementById("ver-other").addEventListener("click", () => selectEdition("other"));
 
 function draw() {
   requestAnimationFrame(draw);
