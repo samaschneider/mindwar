@@ -38,7 +38,7 @@ upperA = \absolute {
     <<
       \new Voice { \voiceOne
     <a a' a'' c' e' e''>4-> r4 <a' a'' c' c'' e'>8.-> r4 r16 |
-    <a c' d' d'' e' e'' f>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
+    <a c' d' d'' e' e'' f f'>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
     <c c' c'' e g>4-> r4 <c' c'' e g g'>8.-> r4 r16 |
     <b b' d' g g' g''>4-> r4 <b d' e e' g' g''>8.-> r4 r16
   }
@@ -143,7 +143,7 @@ upperC = \absolute {
     <<
       \new Voice { \voiceOne
     <a a' a'' c' e'>4-> r4 <a' a'' c' e' f f'>8.-> r4 r16 |
-    <a c' c'' e' e'' f>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
+    <a c' c'' e' e'' f f'>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
     <c c' c'' d' d'' e g>4-> r4 <c' c'' e g>8.-> r4 r16 |
     <b d' e' e'' g g' g''>4-> r4 <b b' d' g' g''>8.-> r4 r16
   }
@@ -195,7 +195,7 @@ upperD = \absolute {
     <<
       \new Voice { \voiceOne
     <a a' a'' c' c'' e'>4-> r4 <a a' a'' c' e'>8.-> r4 r16 |
-    <a c' c'' e' e'' f>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
+    <a c' c'' e' e'' f f'>4-> r4 <a a' c' e' e''>8.-> r4 r16 |
     <c c' c'' d' d'' e g>4-> r4 <c' c'' e g g'>8.-> r4 r16 |
     <b b' d' g g' g''>4-> r4 <b d' e e' g' g''>8.-> r4 r16
   }

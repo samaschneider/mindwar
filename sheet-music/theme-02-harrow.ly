@@ -48,6 +48,12 @@ upperA = \absolute {
     <d d'>8 <b b'>8 <g g'>8 <d d'>8 <b b'>8 <g g'>8 <d d'>8 <b b'>8 |
     <a a'>8 <fis fis'>8 <d d'>8 <a a'>8 <fis fis'>8 <d d'>8 <a a'>8 <fis fis'>8
   }
+      \new Voice { \voiceThree
+    e'2 r2 |
+    c'2 r2 |
+    g'2 r2 |
+    d'2 r2
+  }
     >>
   }
 }
@@ -95,6 +101,12 @@ upperB = \absolute {
     <g g'>8 <b b'>8 <d d'>8 <g g'>8 <d d'>8 <b b'>8 <g g'>8 <d d'>8 |
     <d d'>8 <fis fis'>8 <a a'>8 <d' d''>8 <a a'>8 <fis fis'>8 <d d'>8 <a a'>8
   }
+      \new Voice { \voiceThree
+    e'2 r2 |
+    c'2 r2 |
+    g'2 r2 |
+    d'2 r2
+  }
     >>
   }
 }
@@ -140,6 +152,12 @@ upperC = \absolute {
     <c' c''>8 <g g'>8 <e e'>8 <c c'>8 <g g'>8 <c c'>8 <e e'>8 <c' c''>8 |
     <g g'>8 <d d'>8 <b b'>8 <g g'>8 <d d'>8 <g g'>8 <b b'>8 <g g'>8 |
     <d' d''>8 <a a'>8 <fis fis'>8 <d d'>8 <a a'>8 <d d'>8 <fis fis'>8 <d' d''>8
+  }
+      \new Voice { \voiceThree
+    e'2 r2 |
+    c'2 r2 |
+    g'2 r2 |
+    d'2 r2
   }
     >>
   }
