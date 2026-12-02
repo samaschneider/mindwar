@@ -2408,6 +2408,13 @@ window.addEventListener("keydown", (e) => {
       audio.ensure();
       hud.toast("AUDIO", audio.toggleMute() ? "MUTED" : "UNMUTED", "amber");
       break;
+    case "KeyV": {
+      audio.ensure();
+      const next = audio.scoreVersion === "original" ? "new" : "original";
+      audio.setScoreVersion(next);
+      hud.toast("SCORE", next === "original" ? "ORIGINAL" : "NEW", "amber");
+      break;
+    }
     case "Digit1":
     case "Digit2":
     case "Digit3":

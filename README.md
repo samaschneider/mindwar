@@ -160,6 +160,7 @@ Node or its dependencies.
 | `F` | Share health and ammo with a nearby co-op teammate |
 | `M` | Tactical map |
 | `N` | Mute / unmute audio |
+| `V` | Switch the score between the original and new arrangements |
 
 **Input:** Mouse + Keyboard is the active control scheme. **Controller support is under
 development** and disabled for now, so a connected pad cannot interfere with mouse or keyboard
@@ -406,8 +407,15 @@ Meridian's blocks are tall enough to hide a sniper on almost every roof:
   the current movement or variant, showing a name, a short description and BPM/key/arrangement
   details (e.g. `HARROW COUNTY // OPEN SKY`, `TITLE // ASCENT`, `BATTLE // HAMMER`,
   `FINAL BATTLE // VEX'S CHOIR`). The complete **25-variation piano score** is in
-  **`sheet-music/`** — one page per theme with all of its variations, plus individual theme
+  **`sheet-music/`** in two editions — `MINDWAR-Piano-Score-Original.pdf` (pre-rework) and
+  `MINDWAR-Piano-Score-Complete.pdf` (new) — each with one page per theme, plus individual theme
   sheets, PNG previews and LilyPond sources.
+  **Both score versions ship together.** The **Original** arrangements are the default: the
+  pre-rework title/battle progressions, `Am–Fmaj7–Dm–Em` and `Dm–B♭–F–C`, the 50 BPM Vex theme at
+  4.4 gain, and the 126 BPM finale. The **New** arrangements are the later rework: the hopeful
+  `Am–F–C–G` / `F–C–Dm–B♭` battle themes, the 64 BPM Vex theme at 3.6 gain, and the 144 BPM finale.
+  Press `V` in game, or use the **Score version** switch in `/score.html`, to change versions
+  without leaving the current theme.
 
 ![Tactical map](shots/mindwar/04_map.png)
 
@@ -621,9 +629,13 @@ The game was driven in Chromium at 1600 x 900 during development:
   11.25%/21.25% on Recruit, 9%/17% on Soldier, 0.5%/4.05% on Veteran (explicit chances) and
   0%/6.8% on Nightmare;
 - regional score verified: The Beginning set the title theme, Harrow County set the 60 BPM farm
-  theme, Rustgate switched to the 72 BPM suburb theme, Neon Docks switched to Vex's darker 64 BPM
-  city theme, a normal checkpoint activated the 118 BPM battle theme, Battle II ran at 124 BPM,
-  and zone 33 activated the 144 BPM final battle theme; all switches ran without console errors;
+  theme, Rustgate switched to the 72 BPM suburb theme, Neon Docks switched to Vex's city theme, a
+  normal checkpoint activated the 118 BPM battle theme, Battle II ran at 124 BPM, and zone 33
+  activated the final battle theme; all switches ran without console errors;
+- score versions verified: the Original arrangements default to Am–Fmaj7–Dm–Em, 50 BPM Vex,
+  126 BPM finale and 4.4 city gain; pressing `V` switched to the New Am–F–C–G, 64 BPM Vex,
+  144 BPM finale and 3.6 city gain, and back, with both score-player versions matching BPM and
+  meta text;
 - area variations verified: the region themes rotated Open Sky/Hymnal/Frost, Empty
   Street/Colder/Static and Low Toll/Chromatic/Hollow without immediate repeats, and the score
   player's NOW PLAYING panel replaced the old area label with the active variation name; Vex's

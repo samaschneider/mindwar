@@ -5,8 +5,12 @@
 const MUSIC_TITLE_GAIN = 1.7;
 const MUSIC_BATTLE_GAIN = 1.5;
 const MUSIC_FINAL_GAIN = 1.6;
-const MUSIC_CITY_GAIN = 3.6;
+const MUSIC_CITY_GAIN_ORIGINAL = 4.4;
+const MUSIC_CITY_GAIN_NEW = 3.6;
 const MUSIC_DUCKED_GAIN = 0.5;
+// Long bass and pad notes release after this many seconds instead of ringing
+// through the whole loop, so their sustain never piles up at the end of a song.
+const PIANO_MAX_RING = 1.1;
 
 // Title-theme material. The harmony stays A minor / F / C / G, a hopeful
 // vi-IV-I-V loop with a plagal F-C lift.
@@ -184,6 +188,46 @@ const EXPLORE_THEMES = {
   }
 };
 
+// The original Vex theme, kept alongside the later rework so both can play.
+const CITY_ORIGINAL = {
+  bpm: 50,
+  chords: [[50, 53, 57, 62], [46, 50, 53, 58], [44, 48, 51, 56], [45, 49, 52, 57]],
+  roots: [38, 34, 44, 45],
+  arpLift: 0, arpVol: 0.058, melodyVol: 0.085, echoVol: 0.048,
+  variations: [
+    {
+      id: "low", name: "Low Toll",
+      melody: [62, 58, 56, 61], echo: [57, 53, 51, 52],
+      arp: [0, 2, 1, 3, 0, 2, 1, 2], arpVol: 0.058,
+      bass: [
+        { step: 0, note: 0, dur: 16, vol: 0.115, dark: 0.7 },
+        { step: 8, note: -12, dur: 10, vol: 0.082, dark: 0.75 },
+        { step: 12, note: 0, dur: 6, vol: 0.052, dark: 0.7 }
+      ]
+    },
+    {
+      id: "chromatic", name: "Chromatic",
+      melody: [61, 60, 58, 57], echo: [56, 55, 53, 52],
+      arp: [1, 2, 0, 1, 3, 2, 1, 0], arpVol: 0.055,
+      bass: [
+        { step: 0, note: 0, dur: 14, vol: 0.108, dark: 0.75 },
+        { step: 8, note: -1, dur: 9, vol: 0.078, dark: 0.8 },
+        { step: 12, note: -12, dur: 7, vol: 0.058, dark: 0.75 }
+      ]
+    },
+    {
+      id: "hollow", name: "Hollow",
+      melody: [50, 53, 56, 58], echo: [45, 48, 51, 53],
+      arp: [0, 1, 0, 2, 0, 1, 0, 2], arpVol: 0.052,
+      bass: [
+        { step: 0, note: 0, dur: 18, vol: 0.102, dark: 0.8 },
+        { step: 8, note: -12, dur: 12, vol: 0.078, dark: 0.85 },
+        { step: 12, note: 7, dur: 5, vol: 0.038, dark: 0.77 }
+      ]
+    }
+  ]
+};
+
 const FINAL_THEME = {
   bpm: 144,
   chords: [[50, 53, 57, 62], [46, 50, 53, 58], [43, 46, 50, 55], [45, 49, 52, 57]],
@@ -216,7 +260,9 @@ const FINAL_THEME = {
   ]
 };
 
-const MUSIC_BPM = { title: 66, battle: 118, battle2: 124, farm: 60, suburb: 72, city: 64, final: 144 };
+const MUSIC_BPM_ORIGINAL = { title: 66, battle: 118, battle2: 124, farm: 60, suburb: 72, city: 50, final: 126 };
+const MUSIC_BPM_NEW = { title: 66, battle: 118, battle2: 124, farm: 60, suburb: 72, city: 64, final: 144 };
+const SCORE_VERSIONS = new Set(["original", "new"]);
 
 // Two different crossfades: area-to-area changes breathe slowly behind a
 // filtered air swell, while combat entries slam in and battle exits unwind.
@@ -258,8 +304,8 @@ function musicTransitionKind(from, to) {
   return "region";
 }
 
-function musicGainFor(mode) {
-  if (mode === "city") return MUSIC_CITY_GAIN;
+function musicGainFor(mode, version = "original") {
+  if (mode === "city") return version === "original" ? MUSIC_CITY_GAIN_ORIGINAL : MUSIC_CITY_GAIN_NEW;
   if (mode === "final") return MUSIC_FINAL_GAIN;
   if (mode === "battle" || mode === "battle2") return MUSIC_BATTLE_GAIN;
   return MUSIC_TITLE_GAIN;
@@ -282,6 +328,7 @@ export class AudioEngine {
     this.musicBpm = 102;
     this.musicMode = "title";
     this.musicDucked = false;
+    this.scoreVersion = "original";
     this.titleVariation = -1;
     this.titleMelodyIndex = -1;
     this.titleVariationName = "";
@@ -542,12 +589,13 @@ export class AudioEngine {
       filt.type = "lowpass";
       filt.frequency.setValueAtTime(cutoff, onset);
       const peak = Math.max(0.0002, vol * amp);
+      const ring = Math.min(dur * decay, PIANO_MAX_RING);
       g.gain.setValueAtTime(0.0001, onset);
       g.gain.exponentialRampToValueAtTime(peak, onset + 0.008);
-      g.gain.exponentialRampToValueAtTime(0.0001, onset + dur * decay);
+      g.gain.exponentialRampToValueAtTime(0.0001, onset + ring);
       osc.connect(filt).connect(g).connect(target);
       osc.start(onset);
-      osc.stop(onset + dur * decay + 0.05);
+      osc.stop(onset + ring + 0.05);
     }
   }
 
@@ -672,7 +720,10 @@ export class AudioEngine {
   }
 
   scheduleRegionStep(step, t0, stepDur, theme) {
-    const config = EXPLORE_THEMES[theme] || EXPLORE_THEMES.farm;
+    const original = this.scoreVersion === "original";
+    const config = theme === "city" && original
+      ? CITY_ORIGINAL
+      : (EXPLORE_THEMES[theme] || EXPLORE_THEMES.farm);
     if (step === 0) this.pickRegionVariation(theme);
     const variation = config.variations?.[this.regionVariations[theme] ?? 0] || config.variations?.[0];
     if (!variation) return;
@@ -686,9 +737,31 @@ export class AudioEngine {
       if (s !== hit.step) continue;
       this.pianoNote(this.mtof(root + hit.note), t0, stepDur * hit.dur, hit.vol, null, hit.dark);
     }
-    if (city) {
-      // Vex's theme: no warmth left. A sustained low pedal, a cold chord
-      // pad and a non-stop 16th arpeggio, with no percussive low hits.
+    if (city && original) {
+      // The original Vex theme: coercive low pedal, chord pad, high
+      // minor-second siren and a slow root/fifth heartbeat.
+      if (s === 0) {
+        this.pianoNote(this.mtof(root - 12), t0, stepDur * 16, 0.105, null, 0.9);
+        for (const note of chord) {
+          this.pianoNote(this.mtof(note + 12), t0, stepDur * 12, 0.038, null, 0.55);
+        }
+        this.pianoNote(this.mtof(variation.melody[bar] + 12), t0, stepDur * 7.4, 0.03, this.arpBus, 0.25);
+      }
+      if (s === 0 || s === 8) {
+        this.pianoNote(this.mtof(root + 25), t0, stepDur * 6, 0.024, this.arpBus, 0.15);
+      }
+      if (s === 4 || s === 12) {
+        this.pianoNote(this.mtof(root - 5), t0, stepDur * 3, 0.062, null, 0.85);
+      }
+      if (s % 2 === 0) {
+        const arp = variation.arp;
+        const lift = variation.arpLift ?? config.arpLift ?? 12;
+        const vol = variation.arpVol ?? config.arpVol ?? 0.04;
+        this.pianoNote(this.mtof(chord[arp[s / 2]] + lift), t0, stepDur * 3.4, vol, this.arpBus, 0.34);
+      }
+    } else if (city) {
+      // The new Vex theme: a sustained low pedal, a cold chord pad and a
+      // non-stop 16th arpeggio, with no percussive low hits.
       if (s === 0) {
         this.pianoNote(this.mtof(root - 12), t0, stepDur * 16, 0.08, null, 0.95);
         for (const note of chord) {
@@ -712,17 +785,19 @@ export class AudioEngine {
       const vol = variation.arpVol ?? config.arpVol ?? 0.04;
       this.pianoNote(this.mtof(chord[arp[s / 2]] + lift), t0, stepDur * 3.4, vol, this.arpBus, 0.18);
     }
-    if (!city && (theme === "farm" || theme === "suburb") && s === 0) {
+    if (!original && !city && (theme === "farm" || theme === "suburb") && s === 0) {
       // A single bright bell over the plagal IV-I motion.
       this.pianoNote(this.mtof(root + 24), t0, stepDur * 8, 0.012, this.arpBus, 0.1);
     }
     if (s === 0) {
       const vol = variation.melodyVol ?? config.melodyVol ?? 0.04;
-      this.pianoNote(this.mtof(variation.melody[bar]), t0, stepDur * 7.4, vol, this.arpBus, city ? 0.5 : 0.16);
+      const dark = city ? (original ? 0.3 : 0.5) : 0.16;
+      this.pianoNote(this.mtof(variation.melody[bar]), t0, stepDur * 7.4, vol, this.arpBus, dark);
     }
     if (s === 12) {
       const vol = variation.echoVol ?? config.echoVol ?? 0.026;
-      this.pianoNote(this.mtof(variation.echo[bar]), t0, stepDur * 4.6, vol, this.arpBus, city ? 0.65 : 0.24);
+      const dark = city ? (original ? 0.42 : 0.65) : 0.24;
+      this.pianoNote(this.mtof(variation.echo[bar]), t0, stepDur * 4.6, vol, this.arpBus, dark);
     }
   }
 
@@ -734,7 +809,37 @@ export class AudioEngine {
     const chord = FINAL_THEME.chords[bar];
     const root = FINAL_THEME.roots[bar];
 
-    // The finale keeps its weight from sustained low tolls and the chord
+    if (this.scoreVersion === "original") {
+      if (s % 2 === 0) {
+        const offsets = variation.ostinato;
+        this.pianoNote(this.mtof(root + offsets[s / 2]), t0, stepDur * 1.5, 0.12, null, 0.55);
+      }
+      const arp = variation.arp;
+      this.pianoNote(this.mtof(chord[arp[s]] + 12), t0, stepDur * 0.8, 0.05, this.arpBus, 0.4);
+
+      if (s === 0) {
+        for (const note of chord) {
+          this.pianoNote(this.mtof(note), t0, stepDur * 4.6, 0.05, null, 0.5);
+        }
+        // High bell and octave-doubled lead give the original finale its scale.
+        this.pianoNote(this.mtof(chord[3] + 24), t0, stepDur * 3.6, 0.018, this.arpBus, 0.15);
+        this.pianoNote(this.mtof(variation.lead[bar]), t0, stepDur * 3.2, 0.06, this.arpBus, 0.2);
+        this.pianoNote(this.mtof(variation.lead[bar] - 12), t0, stepDur * 3.2, 0.032, this.arpBus, 0.35);
+      }
+      if (s === 8) {
+        for (const note of chord.slice(1, 4)) {
+          this.pianoNote(this.mtof(note), t0, stepDur * 2.4, 0.038, null, 0.5);
+        }
+        this.pianoNote(this.mtof(variation.answer[bar]), t0, stepDur * 2.6, 0.05, this.arpBus, 0.35);
+        this.pianoNote(this.mtof(variation.answer[bar] - 12), t0, stepDur * 2.6, 0.028, this.arpBus, 0.45);
+      }
+      if ((bar === 1 || bar === 3) && s === 0) {
+        this.pianoNote(this.mtof(root - 12), t0, stepDur * 8, 0.08, null, 0.6);
+      }
+      return;
+    }
+
+    // The new finale keeps its weight from sustained low tolls and the chord
     // pad rather than short, percussive low hits.
     const arp = variation.arp;
     this.pianoNote(this.mtof(chord[arp[s]] + 12), t0, stepDur * 0.7, 0.032, this.arpBus, 0.55);
@@ -789,15 +894,23 @@ export class AudioEngine {
 
   scheduleTitleStep(step, t0, stepDur) {
     if (step === 0) this.pickTitleVariation();
+    const original = this.scoreVersion === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
-    const chords = [
-      [57, 60, 64, 69],   // Am
-      [53, 57, 60, 64],   // F
-      [48, 52, 55, 60],   // C
-      [55, 59, 62, 67]    // G
-    ];
-    const bassRoots = [45, 41, 48, 43];
+    const chords = original
+      ? [
+          [57, 60, 64, 69],   // Am
+          [53, 57, 60, 64],   // Fmaj7
+          [50, 53, 57, 62],   // Dm
+          [52, 55, 59, 64]    // Em
+        ]
+      : [
+          [57, 60, 64, 69],   // Am
+          [53, 57, 60, 64],   // F
+          [48, 52, 55, 60],   // C
+          [55, 59, 62, 67]    // G
+        ];
+    const bassRoots = original ? [45, 41, 38, 40] : [45, 41, 48, 43];
     const chord = chords[bar];
     const root = bassRoots[bar];
     const melody = this.titleMelody || TITLE_MELODIES[0];
@@ -815,9 +928,9 @@ export class AudioEngine {
       this.pianoNote(this.mtof(chord[arp[s / 2]] + 12), t0, stepDur * 3.8, 0.045, this.arpBus, 0.15);
     }
 
-    // A warm hymn-like pad and a bell at the top of each bar. The plagal
-    // F-C motion in bars 2-3 gives the loop its hopeful, church-like lift.
-    if (s === 0) {
+    // The new version adds a warm hymn-like pad and a bell at the top of each
+    // bar. The plagal F-C motion gives it a hopeful, church-like lift.
+    if (!original && s === 0) {
       for (const note of chord) {
         this.pianoNote(this.mtof(note + 12), t0, stepDur * 12, 0.022, this.arpBus, 0.2);
       }
@@ -848,17 +961,25 @@ export class AudioEngine {
 
   scheduleBattleStep(step, t0, stepDur) {
     if (step === 0) this.pickBattleVariation();
+    const original = this.scoreVersion === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
     // The battle track is the same sad theme under pressure: same minor
     // harmony, but one of four lead phrases and a hard-driven arrangement.
-    const chords = [
-      [57, 60, 64, 69],   // Am
-      [53, 57, 60, 64],   // F
-      [48, 52, 55, 60],   // C
-      [55, 59, 62, 67]    // G
-    ];
-    const bassRoots = [45, 41, 48, 43];
+    const chords = original
+      ? [
+          [57, 60, 64, 69],   // Am
+          [53, 57, 60, 64],   // Fmaj7
+          [50, 53, 57, 62],   // Dm
+          [52, 55, 59, 64]    // Em
+        ]
+      : [
+          [57, 60, 64, 69],   // Am
+          [53, 57, 60, 64],   // F
+          [48, 52, 55, 60],   // C
+          [55, 59, 62, 67]    // G
+        ];
+    const bassRoots = original ? [45, 41, 38, 40] : [45, 41, 48, 43];
     const chord = chords[bar];
     const root = bassRoots[bar];
     const melody = this.battleMelody || BATTLE_MELODIES[0];
@@ -878,8 +999,8 @@ export class AudioEngine {
       for (const note of chord) {
         this.pianoNote(this.mtof(note), t0, stepDur * 4.8, 0.042, null, 0.45);
       }
-      // Church-like bell over the major-key progression.
-      this.pianoNote(this.mtof(root + 24), t0, stepDur * 4.0, 0.014, this.arpBus, 0.1);
+      // The new version adds a church-like bell over its major-key progression.
+      if (!original) this.pianoNote(this.mtof(root + 24), t0, stepDur * 4.0, 0.014, this.arpBus, 0.1);
       // One of four battle lead phrases, played with more attack.
       this.pianoNote(this.mtof(melody.lead[bar]), t0, stepDur * 3.6, 0.052, this.arpBus, 0.2);
     }
@@ -922,17 +1043,25 @@ export class AudioEngine {
 
   scheduleBattle2Step(step, t0, stepDur) {
     if (step === 0) this.pickBattle2Variation();
+    const original = this.scoreVersion === "original";
     const bar = Math.floor(step / 16) % 4;
     const s = step % 16;
-    // Second battle theme: F - C - Dm - Bb, a hopeful I-V-vi-IV
-    // progression that lands on IV and returns to I.
-    const chords = [
-      [53, 57, 60, 65],   // F
-      [48, 52, 55, 60],   // C
-      [50, 53, 57, 62],   // Dm
-      [46, 50, 53, 58]    // Bb
-    ];
-    const bassRoots = [41, 36, 38, 34];
+    // Second battle theme: the new version is F - C - Dm - Bb, a hopeful
+    // I-V-vi-IV progression; the original is Dm - Bb - F - C.
+    const chords = original
+      ? [
+          [50, 53, 57, 62],   // Dm
+          [46, 50, 53, 58],   // Bb
+          [53, 57, 60, 65],   // F
+          [48, 52, 55, 60]    // C
+        ]
+      : [
+          [53, 57, 60, 65],   // F
+          [48, 52, 55, 60],   // C
+          [50, 53, 57, 62],   // Dm
+          [46, 50, 53, 58]    // Bb
+        ];
+    const bassRoots = original ? [38, 34, 41, 36] : [41, 36, 38, 34];
     const chord = chords[bar];
     const root = bassRoots[bar];
     const melody = this.battle2Melody || BATTLE2_MELODIES[0];
@@ -948,7 +1077,7 @@ export class AudioEngine {
       for (const note of chord) {
         this.pianoNote(this.mtof(note), t0, stepDur * 4.6, 0.042, null, 0.4);
       }
-      this.pianoNote(this.mtof(root + 24), t0, stepDur * 4.0, 0.014, this.arpBus, 0.1);
+      if (!original) this.pianoNote(this.mtof(root + 24), t0, stepDur * 4.0, 0.014, this.arpBus, 0.1);
       this.pianoNote(this.mtof(melody.lead[bar]), t0, stepDur * 3.5, 0.054, this.arpBus, 0.18);
     }
     if (s === 8) {
@@ -967,7 +1096,7 @@ export class AudioEngine {
     if (!this.ctx || !this.musicStarted) return;
     const now = this.ctx.currentTime;
     if (this.musicNext < now - 0.4) this.musicNext = now + 0.06;
-    const bpm = MUSIC_BPM[this.musicMode] || 66;
+    const bpm = this.bpmFor(this.musicMode);
     const stepDur = 60 / bpm / 4;
     let guard = 0;
     while (this.musicNext < now + 0.22 && guard++ < 24) {
@@ -1004,6 +1133,22 @@ export class AudioEngine {
     return { gain, filter, arp, delay, feedback, wet };
   }
 
+  bpmFor(mode) {
+    const map = this.scoreVersion === "new" ? MUSIC_BPM_NEW : MUSIC_BPM_ORIGINAL;
+    return map[mode] || 66;
+  }
+
+  gainFor(mode) {
+    return musicGainFor(mode, this.scoreVersion);
+  }
+
+  setScoreVersion(version) {
+    if (!SCORE_VERSIONS.has(version) || this.scoreVersion === version) return this.scoreVersion;
+    this.scoreVersion = version;
+    if (this.musicStarted) this.setMusicMode(this.musicMode, { force: true, kind: "menu", fx: false });
+    return this.scoreVersion;
+  }
+
   startMusic(mode = "title") {
     this.ensure();
     if (!this.ctx) return;
@@ -1021,7 +1166,7 @@ export class AudioEngine {
     this.arpBus = this.musicBus.arp;
 
     const now = this.ctx.currentTime;
-    const target = musicGainFor(mode);
+    const target = this.gainFor(mode);
     this.musicGain.gain.setValueAtTime(0.0001, now);
     this.musicGain.gain.exponentialRampToValueAtTime(target, now + 0.6);
     this.ensureMusicScheduler();
@@ -1038,7 +1183,7 @@ export class AudioEngine {
 
   setMusicMode(mode, options = {}) {
     if (!["title", "battle", "battle2", "farm", "suburb", "city", "final"].includes(mode)) return;
-    if (this.musicMode === mode) return;
+    if (this.musicMode === mode && !options.force) return;
     const from = this.musicMode;
     const kind = options.kind || musicTransitionKind(from, mode);
     const cfg = MUSIC_TRANSITIONS[kind] || MUSIC_TRANSITIONS.default;
@@ -1054,7 +1199,7 @@ export class AudioEngine {
     // Each transition kind gets its own timing. Area changes start almost
     // silent and swell under the old theme; combat entries arrive fast, while
     // battle exits let the old drums close and the next area breathe in.
-    const target = this.musicDucked ? MUSIC_DUCKED_GAIN : musicGainFor(mode);
+    const target = this.musicDucked ? MUSIC_DUCKED_GAIN : musicGainFor(mode, this.scoreVersion);
     const gain = newBus.gain.gain;
     gain.setValueAtTime(Math.max(0.0001, target * cfg.newStart), now);
     // Linear gain ramps keep the summed level steady through the long area
@@ -1095,7 +1240,7 @@ export class AudioEngine {
   setMusicDucked(ducked) {
     this.musicDucked = ducked;
     if (!this.ctx || !this.musicGain) return;
-    const target = ducked ? MUSIC_DUCKED_GAIN : musicGainFor(this.musicMode);
+    const target = ducked ? MUSIC_DUCKED_GAIN : musicGainFor(this.musicMode, this.scoreVersion);
     const g = this.musicGain.gain;
     const now = this.ctx.currentTime;
     // Cancel any mode-crossfade ramp so the duck state always wins.
